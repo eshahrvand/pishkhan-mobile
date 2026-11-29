@@ -100,11 +100,16 @@ class LoanCreditScale extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (final boundary in assessment.creditBoundaries)
-                LoanMoney(
-                  amountRial: boundary,
-                  fontSize: 10,
-                  color: AppPalette.gray600,
-                  fontWeight: FontWeight.w400,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: LoanMoney(
+                      amountRial: boundary,
+                      fontSize: 10,
+                      color: AppPalette.gray600,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
                 ),
             ],
           ),

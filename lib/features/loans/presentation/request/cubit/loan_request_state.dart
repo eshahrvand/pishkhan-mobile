@@ -1,6 +1,9 @@
 part of 'loan_request_cubit.dart';
 
 enum LoanRequestEffect {
+  estimateGuide,
+  estimateDisclaimer,
+  confirmEstimateExit,
   creditInfo,
   installments,
   insurance,
@@ -28,6 +31,10 @@ abstract class LoanRequestState with _$LoanRequestState {
     @Default(RequestStatus.initial) RequestStatus otpStatus,
     @Default(RequestStatus.initial) RequestStatus submissionStatus,
     @Default(RequestStatus.initial) RequestStatus cancellationStatus,
+    @Default(false) bool isEstimateEntry,
+    @Default(false) bool isAdvancedEstimate,
+    @Default(false) bool isRepaymentSelected,
+    @Default(5000000000) int maximumRial,
     LoanCatalog? catalog,
     int? draftRemainingSeconds,
     LoanDeposit? deposit,

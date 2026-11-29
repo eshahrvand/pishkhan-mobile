@@ -424,9 +424,9 @@ void main() {
       );
       await tap(
         tester,
-        find.byKey(Key('app_service_grid_icon_loans-loan-defer')),
+        find.byKey(Key('app_service_grid_icon_loans-loan-consolidate')),
       );
-      expect(ids.last, 'loan-defer');
+      expect(ids.last, 'loan-consolidate');
       // The approved top snackbar temporarily covers the header interaction.
       await dismissAvpSnackBar(tester);
       await tap(tester, find.byKey(Key('dashboard_menu_button')));

@@ -15,7 +15,7 @@ class LoanRepaymentChoices<T> extends StatelessWidget {
     required this.secondLabel,
     required this.onChanged,
   });
-  final T value;
+  final T? value;
   final bool checkMark;
   final TextStyle? labelStyle;
   final T first;

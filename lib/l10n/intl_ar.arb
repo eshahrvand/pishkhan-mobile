@@ -1132,5 +1132,102 @@
         "type": "String"
       }
     }
+  },
+  "loanEstimateLimit": "سقف وام قرض الحسنه برای افراد حقیقی حداکثر پانصد میلیون تومان و اشخاص حقیقی دارای مدرک صنفی، حداکثر یک میلیارد تومان با حداکثر مدت بازپرداخت ۶۰ ماه می باشد.",
+  "loanEstimateAdvanced": "برآورد اعتبار پیشرفته",
+  "loanEstimateContinue": "ادامه و درخواست وام",
+  "loanEstimateDisclaimerTitle": "ضوابط پرداخت وام",
+  "loanEstimateDisclaimer": "بانک برای پرداخت وام هیچگونه شرط و تعهدی نداشته و متقابلا از مشتریان محترم هم شرطی را نخواهد پذیرفت. پرداخت وام بر اساس آیین نامه و ضوابط داخلی بانک می باشد.",
+  "loanEstimateGuideTitle": "راهنمای حالت‌های برآورد اعتبار وام",
+  "loanEstimateUnderstood": "متوجه شدم",
+  "loanEstimateNormalLabel": "حالت عادی:",
+  "loanEstimateNormalBody": " محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.",
+  "loanEstimateAdvancedLabel": "حالت پیشرفته:",
+  "loanEstimateAdvancedBody": " امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).",
+  "loanEstimateGuideBody": "حالت عادی: محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.\nحالت پیشرفته: امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).",
+  "loanEstimateDeposit": "سپرده",
+  "loanEstimateDepositHint": "انتخاب سپرده",
+  "loanEstimateMonths": "مدت بازپرداخت",
+  "loanEstimateConditions": "وضعیت شرایط دریافت وام",
+  "loanEstimateAmountAllowed": "مبلغ انتخابی در محدوده مجاز دریافت وام است.",
+  "loanEstimateScoreEnough": "امتیاز سپرده شما برای این مبلغ کافی است.",
+  "loanEstimateNoCollateral": "دریافت این مبلغ بدون نیاز به ضامن و وثیقه امکان‌پذیر است.",
+  "loanDeferralIntro": "القروض المؤهلة لإعادة الجدولة مدرجة أدناه. بعد اختيار القرض وقبول الشروط، يُرسل طلبك إلى البنك للمراجعة. يمكنك متابعة النتيجة في «طلباتي».",
+  "loanDeferralSubmit": "إرسال طلب إعادة الجدولة",
+  "loanDeferralEmpty": "لا توجد قروض مؤهلة لإعادة الجدولة.",
+  "loanDeferralRetry": "المحاولة مجدداً",
+  "loanDeferralDetails": "معلومات القرض",
+  "loanDeferralTotal": "إجمالي القرض:",
+  "loanDeferralRemaining": "الدين المتبقي:",
+  "loanDeferralInstallment": "مبلغ القسط:",
+  "loanDeferralDuration": "مدة السداد:",
+  "loanDeferralMonths": "{count} أشهر",
+  "loanDeferralReceived": "تاريخ استلام القرض:",
+  "loanDeferralLast": "آخر قسط:",
+  "loanDeferralType": "نوع القرض:",
+  "loanDeferralProduct": "قرض حسن عادي دون رسوم",
+  "loanDeferralNumber": "رقم القرض:",
+  "loanDeferralDeposit": "رقم الوديعة:",
+  "loanDeferralNotYetDue": "بعد الاستحقاق:",
+  "loanDeferralOverdue": "متأخر السداد:",
+  "loanDeferralConsentTitle": "تأكيد التعهد",
+  "loanDeferralConsent": "أنا {name}، صاحب الرقم الوطني {nationalId} والمقترض للقرض رقم ⁦{loanNumber}⁩، أطلب المساعدة في إعادة جدولة هذا القرض بحد أقصى {count} قسطاً. وأتنازل عن حق تقديم أي ادعاء أو اعتراض على بنك قرض الحسنة رسالت بشأن هذا القرض.",
+  "loanDeferralConfirm": "تأكيد التعهد والإرسال",
+  "loanDeferralCancel": "إلغاء",
+  "loanDeferralSuccess": "تم إرسال طلبك بنجاح",
+  "loanDeferralReceipt": "تم إرسال طلب إعادة جدولة القرض رقم ⁦{loanNumber}⁩ لمراجعة البنك. يمكنك متابعة حالته في «طلباتي».",
+  "loanDeferralTracking": "رمز التتبع",
+  "loanDeferralReports": "طلباتي",
+  "loanDeferralCopy": "نسخ رمز التتبع",
+  "@loanDeferralMonths": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@loanDeferralConsent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nationalId": {
+        "type": "String"
+      },
+      "loanNumber": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@loanDeferralReceipt": {
+    "placeholders": {
+      "loanNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "loanDeferralTerms": "الشروط والأحكام",
+  "loanDeferralTermsPrompt": "قرأت شروط الطلب وأوافق عليها.",
+  "loanCorrectionTitle": "تصحيح الأقساط المدفوعة",
+  "loanCorrectionIntro": "الدفعات الزائدة (الأقساط المدفوعة مسبقاً) مدرجة أدناه. حدد الدفعات المطلوبة للتصحيح واسترداد المبلغ. يمكن تقديم الطلب للأقساط المدفوعة بالكامل فقط.",
+  "loanCorrectionCondition": "يشترط عدم وجود طلب قرض نشط في النظام.",
+  "loanCorrectionEmpty": "لم يتم العثور على دفعات زائدة أو أقساط مدفوعة مسبقاً لقروضك.",
+  "loanCorrectionDeposit": "الوديعة المرتبطة:",
+  "loanCorrectionAmount": "المبلغ المدفوع:",
+  "loanCorrectionDate": "تاريخ الدفع:",
+  "loanCorrectionSubmit": "تأكيد الطلب وإرساله",
+  "loanCorrectionReceipt": "تم إرسال طلب تصحيح الأقساط المدفوعة واستردادها. يمكنك متابعة حالته في «طلباتي».",
+  "loanCorrectionBlockedTitle": "لا يمكن إرسال الطلب",
+  "loanCorrectionBlockedBody": "لديك طلب قرض نشط بالرقم ⁦{number}⁩. يجب تحديد حالته أولاً قبل تقديم طلب تصحيح الأقساط.",
+  "loanCorrectionViewActive": "عرض طلب القرض النشط",
+  "@loanCorrectionBlockedBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

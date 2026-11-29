@@ -8,5 +8,6 @@ class AppServiceSheetRoute<T> extends ModalBottomSheetRoute<T> {
     required super.barrierLabel,
     required super.capturedThemes,
     super.enableDrag = false,
+    super.isDismissible,
   }) : super(isScrollControlled: true, backgroundColor: Colors.transparent);
 }

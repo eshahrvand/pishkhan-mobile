@@ -5,6 +5,9 @@ abstract final class AppRoutes {
   static const splash = '/launch/splash';
 
   static const loanRequest = '/loans/request';
+  static const loanCorrection = '/loans/installment-correction';
+  static const loanDeferral = '/loans/deferral';
+  static const loanEstimate = '/loans/estimate';
 
   static const home = '/dashboard/home';
   static const allServices = '/dashboard/services';

@@ -9,10 +9,12 @@ bool openCardFeaturesService(
   VoidCallback? onAssistantPressed,
   String? initialDepositNumber,
   String? initialCardNumber,
+  String? initialLoanNumber,
 }) => ServiceRegistry.openCardService(
   context,
   serviceId,
   onAssistantPressed: onAssistantPressed,
   initialDepositNumber: initialDepositNumber,
   initialCardNumber: initialCardNumber,
+  initialLoanNumber: initialLoanNumber,
 );

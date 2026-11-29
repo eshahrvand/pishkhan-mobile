@@ -8,6 +8,7 @@ Future<T?> showAppServiceSheet<T>(
   BuildContext context,
   Widget panel, {
   Color? scrimColor,
+  bool isDismissible = true,
 }) {
   FocusManager.instance.primaryFocus?.unfocus();
   // The caller may be inside SafeArea, which has removed inherited padding.
@@ -15,6 +16,7 @@ Future<T?> showAppServiceSheet<T>(
   final navigator = Navigator.of(context, rootNavigator: true);
   return navigator.push<T>(
     AppServiceSheetRoute<T>(
+      isDismissible: isDismissible,
       modalBarrierColor:
           scrimColor ?? AppDashboardColors.sheetScrim.withValues(alpha: .64),
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,

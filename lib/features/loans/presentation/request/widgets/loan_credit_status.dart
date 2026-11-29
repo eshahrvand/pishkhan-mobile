@@ -1,12 +1,14 @@
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../cubit/loan_request_cubit.dart';
+
 import 'package:pishkhan_mobile/core/config/constant.dart';
 import 'package:pishkhan_mobile/generated/l10n.dart';
 
 import '../../../domain/entities/loan_application.dart';
 import '../../../domain/entities/loan_credit_assessment.dart';
-import '../cubit/loan_request_cubit.dart';
 import 'loan_credit_scale.dart';
 import 'loan_request_labels.dart';
 import 'loan_value_row.dart';
@@ -34,7 +36,10 @@ class LoanCreditStatus extends StatelessWidget {
                 color: context.colors.textSecondary,
               ),
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
-              backgroundColor: AppPalette.gray25,
+              backgroundColor: state.isEstimateEntry
+                  ? context.colors.primarySubtle
+                  : AppPalette.gray25,
+              bordered: !state.isEstimateEntry,
               valueFontSize: 12,
               valueFontWeight: FontWeight.w600,
               label: S.current.loanRequestTier,
@@ -73,15 +78,26 @@ class LoanCreditStatus extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text(S.current.loanRequestStatusCheck, style: AppTypography.titleSmall),
+        Text(
+          state.isEstimateEntry
+              ? S.current.loanEstimateConditions
+              : S.current.loanRequestStatusCheck,
+          style: AppTypography.titleSmall,
+        ),
         const SizedBox(height: 20),
         LoanStatusCard(
-          label: S.current.loanRequestAvailability,
+          label: state.isEstimateEntry
+              ? S.current.loanEstimateAmountAllowed
+              : S.current.loanRequestAvailability,
+          labelStyle: state.isEstimateEntry ? AppTypography.bodySmall : null,
           approved: true,
         ),
         const SizedBox(height: 8),
         LoanStatusCard(
-          label: S.current.loanRequestCreditEnough,
+          label: state.isEstimateEntry
+              ? S.current.loanEstimateScoreEnough
+              : S.current.loanRequestCreditEnough,
+          labelStyle: state.isEstimateEntry ? AppTypography.bodySmall : null,
           approved: true,
         ),
         const SizedBox(height: 8),
@@ -89,6 +105,7 @@ class LoanCreditStatus extends StatelessWidget {
           label:
               '${S.current.loanRequestTier}: ${loanAssessmentRangeLabel(state.deposit!.creditTier, state.assessment!.range)}',
           approved: state.assessment!.canProceed,
+          labelStyle: state.isEstimateEntry ? AppTypography.bodySmall : null,
           onPressed: context.read<LoanRequestCubit>().toggleCredit,
           expanded: state.isCreditExpanded,
         ),
@@ -106,12 +123,11 @@ class LoanCreditStatus extends StatelessWidget {
               children: [
                 if (state.assessment!.range != LoanCreditRange.unsuitable)
                   Text(
-                    loanCreditExplanation(state.assessment!),
-                    style: AppTypography.bodySmall.copyWith(
-                      fontSize: 12,
-                      height: 1.5,
-                      letterSpacing: 0,
-                    ),
+                    state.isEstimateEntry &&
+                            state.assessment!.range == LoanCreditRange.excellent
+                        ? S.current.loanEstimateNoCollateral
+                        : loanCreditExplanation(state.assessment!),
+                    style: AppTypography.bodySmall.copyWith(letterSpacing: 0),
                   ),
                 if (state.assessment!.range == LoanCreditRange.unknown) ...[
                   const SizedBox(height: 12),

@@ -49,7 +49,9 @@ class LoanRequestContent extends StatelessWidget {
                 state.cancellationStatus == RequestStatus.loading,
             child: Column(
               children: [
-                if (state.step != LoanApplicationStep.introduction)
+                if (state.step != LoanApplicationStep.introduction &&
+                    (!state.isEstimateEntry ||
+                        state.step != LoanApplicationStep.assessment))
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
                     child: AppStepper(

@@ -134,7 +134,11 @@ void main() {
     cubit.toggleAllDraftTypes();
     cubit.toggleDraftType(ReportRequestType.chequeBook);
     cubit.updateTypeQuery('اقساط');
-    expect(cubit.state.visibleTypes, [ReportRequestType.installmentDeposit]);
+    expect(cubit.state.visibleTypes, [
+      ReportRequestType.installmentDeposit,
+      ReportRequestType.loanDeferral,
+      ReportRequestType.loanCorrection,
+    ]);
     cubit.toggleDraftType(ReportRequestType.installmentDeposit);
     cubit.updateTypeQuery('');
     expect(cubit.state.draftFilter!.types, {

@@ -10,11 +10,13 @@ class LoanStatusCard extends StatelessWidget {
     required this.approved,
     this.onPressed,
     this.expanded = false,
+    this.labelStyle,
   });
   final String label;
   final bool approved;
   final VoidCallback? onPressed;
   final bool expanded;
+  final TextStyle? labelStyle;
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -40,12 +42,12 @@ class LoanStatusCard extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: AppTypography.bodySmall.copyWith(
-                  fontSize: 14,
-                  height: 20 / 14,
-                  letterSpacing: 0,
-                  color: context.colors.textSecondary,
-                ),
+                style:
+                    labelStyle ??
+                    AppTypography.bodyMedium.copyWith(
+                      letterSpacing: 0,
+                      color: context.colors.textSecondary,
+                    ),
               ),
             ),
             if (onPressed != null)

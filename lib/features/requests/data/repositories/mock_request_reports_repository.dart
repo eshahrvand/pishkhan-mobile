@@ -1,14 +1,16 @@
 import 'package:pishkhan_mobile/core/result/failure.dart';
 import 'package:pishkhan_mobile/core/result/result.dart';
+import 'package:pishkhan_mobile/core/requests/submitted_request_store.dart';
 
 import '../../domain/entities/request_report.dart';
 import '../../domain/repositories/request_reports_repository.dart';
 
 /// In-memory demonstration data; never cancels a real banking request.
 class MockRequestReportsRepository implements RequestReportsRepository {
-  MockRequestReportsRepository({this.now});
+  MockRequestReportsRepository({this.now, this.submittedRequests});
 
   final DateTime Function()? now;
+  final SubmittedRequestStore? submittedRequests;
   List<RequestReport>? _reports;
   final Map<String, RequestReport> _cancellations = {};
 
@@ -18,6 +20,26 @@ class MockRequestReportsRepository implements RequestReportsRepository {
       await Future<void>.delayed(const Duration(milliseconds: 250));
       final time = (now?.call() ?? DateTime.now()).toUtc();
       _reports ??= _seedReports(time);
+      final knownIds = _reports!.map((report) => report.trackingId).toSet();
+      _reports = [
+        for (final request
+            in submittedRequests?.records ?? <SubmittedRequest>[])
+          if ((request.serviceId == 'loan-defer' ||
+                  request.serviceId == 'loan-correct-installments') &&
+              !knownIds.contains(request.trackingId))
+            RequestReport(
+              trackingId: request.trackingId,
+              type: request.serviceId == 'loan-defer'
+                  ? ReportRequestType.loanDeferral
+                  : ReportRequestType.loanCorrection,
+              createdAt: request.createdAt,
+              status: request.isCancelled
+                  ? ReportRequestStatus.cancelled
+                  : ReportRequestStatus.awaitingApproval,
+              details: request.referenceNumber,
+            ),
+        ..._reports!,
+      ];
       return Success(RequestReportCatalog(reports: _reports!, bankTime: time));
     } catch (_) {
       return const Err(UnexpectedFailure());
@@ -50,6 +72,7 @@ class MockRequestReportsRepository implements RequestReportsRepository {
           if (item.trackingId == trackingId) cancelled else item,
       ];
       _cancellations[idempotencyKey] = cancelled;
+      submittedRequests?.cancel(trackingId);
       return Success(cancelled);
     } catch (_) {
       return const Err(UnexpectedFailure());

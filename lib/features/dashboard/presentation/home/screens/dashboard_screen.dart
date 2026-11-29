@@ -33,6 +33,7 @@ class DashboardScreen extends StatelessWidget {
     String id, {
     String? depositNumber,
     String? cardNumber,
+    String? loanNumber,
   }) {
     final home = context.read<HomeCubit>();
     final opened = openCardFeaturesService(
@@ -40,6 +41,7 @@ class DashboardScreen extends StatelessWidget {
       id,
       initialDepositNumber: depositNumber,
       initialCardNumber: cardNumber,
+      initialLoanNumber: loanNumber,
       onAssistantPressed: home.requestAssistant,
     );
     if (!opened) {
@@ -88,7 +90,11 @@ class DashboardScreen extends StatelessWidget {
         );
       case HomeLoanActionRequested(:final request):
         context.read<HomeCubit>().consumeHomeInteraction();
-        _openService(context, request.action.id);
+        _openService(
+          context,
+          request.action.id,
+          loanNumber: request.loan.number,
+        );
       case HomeCardNumberCopyRequested(:final number):
         context.read<HomeCubit>().consumeHomeInteraction();
         Clipboard.setData(ClipboardData(text: number));

@@ -33,9 +33,11 @@ class AppDecisionSheet extends StatelessWidget {
     this.onCancel,
     this.title,
     this.cancelLabel,
+    this.messageContent,
   });
   final String? title;
   final String message;
+  final Widget? messageContent;
   final String confirmLabel;
   final String? cancelLabel;
   final VoidCallback onConfirm;
@@ -57,12 +59,14 @@ class AppDecisionSheet extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
           child: SizedBox(
             width: double.infinity,
-            child: Text(
-              message,
-              textAlign: TextAlign.start,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w500, letterSpacing: 0),
-            ),
+            child:
+                messageContent ??
+                Text(
+                  message,
+                  textAlign: TextAlign.start,
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w500, letterSpacing: 0),
+                ),
           ),
         ),
         Padding(

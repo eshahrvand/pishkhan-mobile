@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -18,8 +19,10 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
@@ -41,8 +44,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -72,22 +77,12 @@ class S {
 
   /// `بازگشت`
   String get backLabel {
-    return Intl.message(
-      'بازگشت',
-      name: 'backLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بازگشت', name: 'backLabel', desc: '', args: []);
   }
 
   /// `بستن`
   String get closeLabel {
-    return Intl.message(
-      'بستن',
-      name: 'closeLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بستن', name: 'closeLabel', desc: '', args: []);
   }
 
   /// `فهرست خدمات`
@@ -222,12 +217,7 @@ class S {
 
   /// `وارد کردن رمز`
   String get otpHint {
-    return Intl.message(
-      'وارد کردن رمز',
-      name: 'otpHint',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وارد کردن رمز', name: 'otpHint', desc: '', args: []);
   }
 
   /// `ثبت درخواست`
@@ -252,22 +242,12 @@ class S {
 
   /// `ارسال مجدد`
   String get resendOtp {
-    return Intl.message(
-      'ارسال مجدد',
-      name: 'resendOtp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ارسال مجدد', name: 'resendOtp', desc: '', args: []);
   }
 
   /// `لیست خدمات`
   String get servicesList {
-    return Intl.message(
-      'لیست خدمات',
-      name: 'servicesList',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('لیست خدمات', name: 'servicesList', desc: '', args: []);
   }
 
   /// `خدمات بدون نیاز به لاگین`
@@ -282,12 +262,7 @@ class S {
 
   /// `گزارش تمکن`
   String get assetReport {
-    return Intl.message(
-      'گزارش تمکن',
-      name: 'assetReport',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('گزارش تمکن', name: 'assetReport', desc: '', args: []);
   }
 
   /// `تغییر تلفن همراه`
@@ -332,12 +307,7 @@ class S {
 
   /// `همراه بانک`
   String get mobileBank {
-    return Intl.message(
-      'همراه بانک',
-      name: 'mobileBank',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('همراه بانک', name: 'mobileBank', desc: '', args: []);
   }
 
   /// `اینترنت بانک`
@@ -362,12 +332,7 @@ class S {
 
   /// `ام رسالت`
   String get resalatApp {
-    return Intl.message(
-      'ام رسالت',
-      name: 'resalatApp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ام رسالت', name: 'resalatApp', desc: '', args: []);
   }
 
   /// `نکات امنیتی`
@@ -422,12 +387,7 @@ class S {
 
   /// `ریال`
   String get rialCurrency {
-    return Intl.message(
-      'ریال',
-      name: 'rialCurrency',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ریال', name: 'rialCurrency', desc: '', args: []);
   }
 
   /// `۱٬۲۰۰٬۰۰۰`
@@ -492,22 +452,12 @@ class S {
 
   /// `خدمات کارت`
   String get cardServices {
-    return Intl.message(
-      'خدمات کارت',
-      name: 'cardServices',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خدمات کارت', name: 'cardServices', desc: '', args: []);
   }
 
   /// `مسدودی کارت`
   String get blockCard {
-    return Intl.message(
-      'مسدودی کارت',
-      name: 'blockCard',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مسدودی کارت', name: 'blockCard', desc: '', args: []);
   }
 
   /// `تغییر سپرده متصل به کارت`
@@ -542,12 +492,7 @@ class S {
 
   /// `خدمات وام`
   String get loanServices {
-    return Intl.message(
-      'خدمات وام',
-      name: 'loanServices',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خدمات وام', name: 'loanServices', desc: '', args: []);
   }
 
   /// `تغییر سپرده جهت کسر اقساط`
@@ -572,22 +517,12 @@ class S {
 
   /// `معرفی وام`
   String get introduceLoan {
-    return Intl.message(
-      'معرفی وام',
-      name: 'introduceLoan',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('معرفی وام', name: 'introduceLoan', desc: '', args: []);
   }
 
   /// `برآورد وام`
   String get loanEstimate {
-    return Intl.message(
-      'برآورد وام',
-      name: 'loanEstimate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('برآورد وام', name: 'loanEstimate', desc: '', args: []);
   }
 
   /// `خدمات منتخب`
@@ -702,12 +637,7 @@ class S {
 
   /// `پروفایل`
   String get profileLabel {
-    return Intl.message(
-      'پروفایل',
-      name: 'profileLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پروفایل', name: 'profileLabel', desc: '', args: []);
   }
 
   /// `اعلان‌ها`
@@ -832,22 +762,12 @@ class S {
 
   /// `تایید`
   String get dashboardConfirm {
-    return Intl.message(
-      'تایید',
-      name: 'dashboardConfirm',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تایید', name: 'dashboardConfirm', desc: '', args: []);
   }
 
   /// `انصراف`
   String get dashboardCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'dashboardCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'dashboardCancel', desc: '', args: []);
   }
 
   /// `بازنشانی تنظیمات`
@@ -902,22 +822,12 @@ class S {
 
   /// `داشبورد`
   String get dashboardTab {
-    return Intl.message(
-      'داشبورد',
-      name: 'dashboardTab',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('داشبورد', name: 'dashboardTab', desc: '', args: []);
   }
 
   /// `کارت`
   String get dashboardCardsTab {
-    return Intl.message(
-      'کارت',
-      name: 'dashboardCardsTab',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارت', name: 'dashboardCardsTab', desc: '', args: []);
   }
 
   /// `سپرده`
@@ -932,12 +842,7 @@ class S {
 
   /// `وام`
   String get dashboardLoansTab {
-    return Intl.message(
-      'وام',
-      name: 'dashboardLoansTab',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وام', name: 'dashboardLoansTab', desc: '', args: []);
   }
 
   /// `اعلانات`
@@ -1002,12 +907,7 @@ class S {
 
   /// `امروز`
   String get notificationToday {
-    return Intl.message(
-      'امروز',
-      name: 'notificationToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'notificationToday', desc: '', args: []);
   }
 
   /// `دیروز`
@@ -1312,12 +1212,7 @@ class S {
 
   /// `ویرایش`
   String get dashboardEdit {
-    return Intl.message(
-      'ویرایش',
-      name: 'dashboardEdit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ویرایش', name: 'dashboardEdit', desc: '', args: []);
   }
 
   /// `افزودن خدمات منتخب`
@@ -1772,12 +1667,7 @@ class S {
 
   /// `کارت مجازی`
   String get cardsVirtual {
-    return Intl.message(
-      'کارت مجازی',
-      name: 'cardsVirtual',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارت مجازی', name: 'cardsVirtual', desc: '', args: []);
   }
 
   /// `رسالت کارت (جاری)`
@@ -1802,12 +1692,7 @@ class S {
 
   /// `: انقضا`
   String get cardsExpiry {
-    return Intl.message(
-      ': انقضا',
-      name: 'cardsExpiry',
-      desc: '',
-      args: [],
-    );
+    return Intl.message(': انقضا', name: 'cardsExpiry', desc: '', args: []);
   }
 
   /// `کپی شماره کارت`
@@ -2172,22 +2057,12 @@ class S {
 
   /// `وضعیت`
   String get cardFeatureStatus {
-    return Intl.message(
-      'وضعیت',
-      name: 'cardFeatureStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت', name: 'cardFeatureStatus', desc: '', args: []);
   }
 
   /// `فعال`
   String get cardFeatureActive {
-    return Intl.message(
-      'فعال',
-      name: 'cardFeatureActive',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('فعال', name: 'cardFeatureActive', desc: '', args: []);
   }
 
   /// `مسدود`
@@ -2222,12 +2097,7 @@ class S {
 
   /// `فیلتر`
   String get cardFeatureFilter {
-    return Intl.message(
-      'فیلتر',
-      name: 'cardFeatureFilter',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('فیلتر', name: 'cardFeatureFilter', desc: '', args: []);
   }
 
   /// `حذف فیلتر`
@@ -2252,12 +2122,7 @@ class S {
 
   /// `همه`
   String get cardFeatureAll {
-    return Intl.message(
-      'همه',
-      name: 'cardFeatureAll',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('همه', name: 'cardFeatureAll', desc: '', args: []);
   }
 
   /// `کارتی با این مشخصات پیدا نشد`
@@ -2372,12 +2237,7 @@ class S {
 
   /// `پایان`
   String get issuanceEnd {
-    return Intl.message(
-      'پایان',
-      name: 'issuanceEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'issuanceEnd', desc: '', args: []);
   }
 
   /// `انتخاب سپرده`
@@ -2472,22 +2332,12 @@ class S {
 
   /// `مرحله بعد`
   String get issuanceNext {
-    return Intl.message(
-      'مرحله بعد',
-      name: 'issuanceNext',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مرحله بعد', name: 'issuanceNext', desc: '', args: []);
   }
 
   /// `آدرس`
   String get issuanceAddress {
-    return Intl.message(
-      'آدرس',
-      name: 'issuanceAddress',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('آدرس', name: 'issuanceAddress', desc: '', args: []);
   }
 
   /// `انتخاب آدرس`
@@ -2812,12 +2662,7 @@ class S {
 
   /// `بازگشت`
   String get issuanceDone {
-    return Intl.message(
-      'بازگشت',
-      name: 'issuanceDone',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بازگشت', name: 'issuanceDone', desc: '', args: []);
   }
 
   /// `موجودی کیف پول کافی است`
@@ -2912,12 +2757,7 @@ class S {
 
   /// `نوع رمز`
   String get passwordType {
-    return Intl.message(
-      'نوع رمز',
-      name: 'passwordType',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع رمز', name: 'passwordType', desc: '', args: []);
   }
 
   /// `نوع رمز را انتخاب کنید`
@@ -2932,22 +2772,12 @@ class S {
 
   /// `رمز اول`
   String get passwordFirst {
-    return Intl.message(
-      'رمز اول',
-      name: 'passwordFirst',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رمز اول', name: 'passwordFirst', desc: '', args: []);
   }
 
   /// `رمز دوم`
   String get passwordSecond {
-    return Intl.message(
-      'رمز دوم',
-      name: 'passwordSecond',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رمز دوم', name: 'passwordSecond', desc: '', args: []);
   }
 
   /// `این رمز برای انجام تراکنش‌های حضوری مانند برداشت وجه از خودپرداز و خرید از فروشگاه‌ها با دستگاه پوز استفاده می‌شود.`
@@ -3322,12 +3152,7 @@ class S {
 
   /// `نمایش رمز`
   String get passwordShow {
-    return Intl.message(
-      'نمایش رمز',
-      name: 'passwordShow',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نمایش رمز', name: 'passwordShow', desc: '', args: []);
   }
 
   /// `پنهان کردن رمز`
@@ -3562,12 +3387,7 @@ class S {
 
   /// `پخش ویدئو`
   String get passwordPlay {
-    return Intl.message(
-      'پخش ویدئو',
-      name: 'passwordPlay',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پخش ویدئو', name: 'passwordPlay', desc: '', args: []);
   }
 
   /// `توقف ویدئو`
@@ -3582,12 +3402,7 @@ class S {
 
   /// `موقعیت پخش`
   String get passwordSeek {
-    return Intl.message(
-      'موقعیت پخش',
-      name: 'passwordSeek',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('موقعیت پخش', name: 'passwordSeek', desc: '', args: []);
   }
 
   /// `ویدئو در دسترس نیست`
@@ -3632,12 +3447,7 @@ class S {
 
   /// `خروج`
   String get passwordExit {
-    return Intl.message(
-      'خروج',
-      name: 'passwordExit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خروج', name: 'passwordExit', desc: '', args: []);
   }
 
   /// `ادامه عملیات`
@@ -3672,12 +3482,7 @@ class S {
 
   /// `کارت`
   String get cardServiceCard {
-    return Intl.message(
-      'کارت',
-      name: 'cardServiceCard',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارت', name: 'cardServiceCard', desc: '', args: []);
   }
 
   /// `کارت مورد نظر خود را انتخاب کنید`
@@ -3932,12 +3737,7 @@ class S {
 
   /// `پایان`
   String get giftBalanceEnd {
-    return Intl.message(
-      'پایان',
-      name: 'giftBalanceEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'giftBalanceEnd', desc: '', args: []);
   }
 
   /// `لیست کارت‌های انتخاب شده ({count})`
@@ -4002,12 +3802,7 @@ class S {
 
   /// `بسته`
   String get depositListClosed {
-    return Intl.message(
-      'بسته',
-      name: 'depositListClosed',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بسته', name: 'depositListClosed', desc: '', args: []);
   }
 
   /// `جاری حقیقی`
@@ -4082,12 +3877,7 @@ class S {
 
   /// `باز`
   String get depositListOpen {
-    return Intl.message(
-      'باز',
-      name: 'depositListOpen',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('باز', name: 'depositListOpen', desc: '', args: []);
   }
 
   /// `صاحب سپرده`
@@ -4192,12 +3982,7 @@ class S {
 
   /// `وضعیت`
   String get depositListStatus {
-    return Intl.message(
-      'وضعیت',
-      name: 'depositListStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت', name: 'depositListStatus', desc: '', args: []);
   }
 
   /// `آدرس ارسال گواهی را انتخاب کنید`
@@ -4522,12 +4307,7 @@ class S {
 
   /// `مرجع`
   String get financialAuthority {
-    return Intl.message(
-      'مرجع',
-      name: 'financialAuthority',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مرجع', name: 'financialAuthority', desc: '', args: []);
   }
 
   /// `نام دقیق مرجع را بنویسید`
@@ -4592,12 +4372,7 @@ class S {
 
   /// `سفارت`
   String get financialEmbassy {
-    return Intl.message(
-      'سفارت',
-      name: 'financialEmbassy',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سفارت', name: 'financialEmbassy', desc: '', args: []);
   }
 
   /// `سفارت مورد نظر را انتخاب کنید`
@@ -4612,12 +4387,7 @@ class S {
 
   /// `یورو`
   String get financialEur {
-    return Intl.message(
-      'یورو',
-      name: 'financialEur',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('یورو', name: 'financialEur', desc: '', args: []);
   }
 
   /// `درج نرخ برابری روز`
@@ -4662,12 +4432,7 @@ class S {
 
   /// `ریال ایران`
   String get financialIrr {
-    return Intl.message(
-      'ریال ایران',
-      name: 'financialIrr',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ریال ایران', name: 'financialIrr', desc: '', args: []);
   }
 
   /// `Address`
@@ -4722,12 +4487,7 @@ class S {
 
   /// `Name`
   String get financialLatinName {
-    return Intl.message(
-      'Name',
-      name: 'financialLatinName',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Name', name: 'financialLatinName', desc: '', args: []);
   }
 
   /// `Passport No`
@@ -5062,52 +4822,27 @@ class S {
 
   /// `حذف نماینده`
   String get agentRemove {
-    return Intl.message(
-      'حذف نماینده',
-      name: 'agentRemove',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('حذف نماینده', name: 'agentRemove', desc: '', args: []);
   }
 
   /// `نوع نمایندگی`
   String get agentKind {
-    return Intl.message(
-      'نوع نمایندگی',
-      name: 'agentKind',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع نمایندگی', name: 'agentKind', desc: '', args: []);
   }
 
   /// `سپرده`
   String get agentDepositShort {
-    return Intl.message(
-      'سپرده',
-      name: 'agentDepositShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سپرده', name: 'agentDepositShort', desc: '', args: []);
   }
 
   /// `انصراف`
   String get agentCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'agentCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'agentCancel', desc: '', args: []);
   }
 
   /// `ثبت`
   String get agentSave {
-    return Intl.message(
-      'ثبت',
-      name: 'agentSave',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'agentSave', desc: '', args: []);
   }
 
   /// `درخواست آزمایشی ثبت شد؛ هیچ نمایندگی بانکی ایجاد نشده است.`
@@ -5872,12 +5607,7 @@ class S {
 
   /// `نکات`
   String get chequeConsentNotes {
-    return Intl.message(
-      'نکات',
-      name: 'chequeConsentNotes',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نکات', name: 'chequeConsentNotes', desc: '', args: []);
   }
 
   /// `متن تنظیمی جهت رضایت نامه محضری در دفترخانه باید کاملاً مطابق با شرایط پیوست شده باشد در غیر این صورت قابل پذیرش نمی‌باشد.`
@@ -5982,12 +5712,7 @@ class S {
 
   /// `شهر*`
   String get chequeCityLabel {
-    return Intl.message(
-      'شهر*',
-      name: 'chequeCityLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شهر*', name: 'chequeCityLabel', desc: '', args: []);
   }
 
   /// `شهر مورد نظر را انتخاب کنید`
@@ -6012,12 +5737,7 @@ class S {
 
   /// `شهر`
   String get chequeCitySummary {
-    return Intl.message(
-      'شهر',
-      name: 'chequeCitySummary',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شهر', name: 'chequeCitySummary', desc: '', args: []);
   }
 
   /// `جستجو`
@@ -6642,12 +6362,7 @@ class S {
 
   /// `نوع چک`
   String get chequeCancelType {
-    return Intl.message(
-      'نوع چک',
-      name: 'chequeCancelType',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع چک', name: 'chequeCancelType', desc: '', args: []);
   }
 
   /// `نوع چک را انتخاب کنید`
@@ -6662,12 +6377,7 @@ class S {
 
   /// `کاغذی`
   String get chequeCancelPaper {
-    return Intl.message(
-      'کاغذی',
-      name: 'chequeCancelPaper',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کاغذی', name: 'chequeCancelPaper', desc: '', args: []);
   }
 
   /// `دیجیتال`
@@ -7082,12 +6792,7 @@ class S {
 
   /// `مبلغ`
   String get transferAmount {
-    return Intl.message(
-      'مبلغ',
-      name: 'transferAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مبلغ', name: 'transferAmount', desc: '', args: []);
   }
 
   /// `مبلغ (ریال)`
@@ -7152,12 +6857,7 @@ class S {
 
   /// `ساتنا`
   String get transferSatna {
-    return Intl.message(
-      'ساتنا',
-      name: 'transferSatna',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ساتنا', name: 'transferSatna', desc: '', args: []);
   }
 
   /// `شماره شبا را وارد کنید`
@@ -7182,12 +6882,7 @@ class S {
 
   /// `بابت`
   String get transferPurpose {
-    return Intl.message(
-      'بابت',
-      name: 'transferPurpose',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بابت', name: 'transferPurpose', desc: '', args: []);
   }
 
   /// `علت انتقال را انتخاب کنید`
@@ -7242,22 +6937,12 @@ class S {
 
   /// `ثبت`
   String get transferSave {
-    return Intl.message(
-      'ثبت',
-      name: 'transferSave',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'transferSave', desc: '', args: []);
   }
 
   /// `بررسی`
   String get transferReview {
-    return Intl.message(
-      'بررسی',
-      name: 'transferReview',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بررسی', name: 'transferReview', desc: '', args: []);
   }
 
   /// `تایید و مرحله بعد`
@@ -7402,22 +7087,12 @@ class S {
 
   /// `داخلی`
   String get transferInternal {
-    return Intl.message(
-      'داخلی',
-      name: 'transferInternal',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('داخلی', name: 'transferInternal', desc: '', args: []);
   }
 
   /// `پایا`
   String get transferPaya {
-    return Intl.message(
-      'پایا',
-      name: 'transferPaya',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایا', name: 'transferPaya', desc: '', args: []);
   }
 
   /// `حذف فایل`
@@ -7472,42 +7147,22 @@ class S {
 
   /// `تاریخ`
   String get reportDate {
-    return Intl.message(
-      'تاریخ',
-      name: 'reportDate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تاریخ', name: 'reportDate', desc: '', args: []);
   }
 
   /// `وضعیت`
   String get reportStatus {
-    return Intl.message(
-      'وضعیت',
-      name: 'reportStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت', name: 'reportStatus', desc: '', args: []);
   }
 
   /// `شناسه`
   String get reportIdentifier {
-    return Intl.message(
-      'شناسه',
-      name: 'reportIdentifier',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شناسه', name: 'reportIdentifier', desc: '', args: []);
   }
 
   /// `جزئیات`
   String get reportDetails {
-    return Intl.message(
-      'جزئیات',
-      name: 'reportDetails',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('جزئیات', name: 'reportDetails', desc: '', args: []);
   }
 
   /// `شناسه پرداخت`
@@ -7682,12 +7337,7 @@ class S {
 
   /// `امروز`
   String get reportDateToday {
-    return Intl.message(
-      'امروز',
-      name: 'reportDateToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'reportDateToday', desc: '', args: []);
   }
 
   /// `هفته گذشته`
@@ -7992,22 +7642,12 @@ class S {
 
   /// `خانه`
   String get profileHome {
-    return Intl.message(
-      'خانه',
-      name: 'profileHome',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خانه', name: 'profileHome', desc: '', args: []);
   }
 
   /// `محل کار`
   String get profileWork {
-    return Intl.message(
-      'محل کار',
-      name: 'profileWork',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('محل کار', name: 'profileWork', desc: '', args: []);
   }
 
   /// `شماره تلفن:`
@@ -8042,12 +7682,7 @@ class S {
 
   /// `بررسی`
   String get profileReview {
-    return Intl.message(
-      'بررسی',
-      name: 'profileReview',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بررسی', name: 'profileReview', desc: '', args: []);
   }
 
   /// `در حال استعلام ...`
@@ -8062,12 +7697,7 @@ class S {
 
   /// `معتبر`
   String get profileValid {
-    return Intl.message(
-      'معتبر',
-      name: 'profileValid',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('معتبر', name: 'profileValid', desc: '', args: []);
   }
 
   /// `فاقد اسکان و املاک`
@@ -8252,52 +7882,27 @@ class S {
 
   /// `عنوان`
   String get profileTitle {
-    return Intl.message(
-      'عنوان',
-      name: 'profileTitle',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('عنوان', name: 'profileTitle', desc: '', args: []);
   }
 
   /// `شرح`
   String get profileDescription {
-    return Intl.message(
-      'شرح',
-      name: 'profileDescription',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شرح', name: 'profileDescription', desc: '', args: []);
   }
 
   /// `طراح`
   String get profileDesigner {
-    return Intl.message(
-      'طراح',
-      name: 'profileDesigner',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('طراح', name: 'profileDesigner', desc: '', args: []);
   }
 
   /// `مدرس`
   String get profileTeacher {
-    return Intl.message(
-      'مدرس',
-      name: 'profileTeacher',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مدرس', name: 'profileTeacher', desc: '', args: []);
   }
 
   /// `استاد`
   String get profileProfessor {
-    return Intl.message(
-      'استاد',
-      name: 'profileProfessor',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('استاد', name: 'profileProfessor', desc: '', args: []);
   }
 
   /// `خانه‌دار`
@@ -8582,12 +8187,7 @@ class S {
 
   /// `ویرایش`
   String get modernEdit {
-    return Intl.message(
-      'ویرایش',
-      name: 'modernEdit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ویرایش', name: 'modernEdit', desc: '', args: []);
   }
 
   /// `مبلغی بیشتر از صفر و حداکثر تا سقف مجاز وارد کنید.`
@@ -8702,12 +8302,7 @@ class S {
 
   /// `سایر`
   String get modernOtherReason {
-    return Intl.message(
-      'سایر',
-      name: 'modernOtherReason',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سایر', name: 'modernOtherReason', desc: '', args: []);
   }
 
   /// `درخواست غیرفعالسازی در نسخهٔ آزمایشی ثبت شد؛ سرویس بانکی واقعی تغییر نکرده است.`
@@ -8822,12 +8417,7 @@ class S {
 
   /// `کیف پول`
   String get walletTitle {
-    return Intl.message(
-      'کیف پول',
-      name: 'walletTitle',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کیف پول', name: 'walletTitle', desc: '', args: []);
   }
 
   /// `عملیات کیف پول`
@@ -9232,12 +8822,7 @@ class S {
 
   /// `مبلغ`
   String get walletAmount {
-    return Intl.message(
-      'مبلغ',
-      name: 'walletAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مبلغ', name: 'walletAmount', desc: '', args: []);
   }
 
   /// `تاریخ تراکنش`
@@ -9292,22 +8877,12 @@ class S {
 
   /// `تاریخ`
   String get walletDateFilter {
-    return Intl.message(
-      'تاریخ',
-      name: 'walletDateFilter',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تاریخ', name: 'walletDateFilter', desc: '', args: []);
   }
 
   /// `مبلغ`
   String get walletAmountFilter {
-    return Intl.message(
-      'مبلغ',
-      name: 'walletAmountFilter',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مبلغ', name: 'walletAmountFilter', desc: '', args: []);
   }
 
   /// `(انتخاب همه)`
@@ -9322,22 +8897,12 @@ class S {
 
   /// `شارژ`
   String get walletCharge {
-    return Intl.message(
-      'شارژ',
-      name: 'walletCharge',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شارژ', name: 'walletCharge', desc: '', args: []);
   }
 
   /// `دشارژ`
   String get walletWithdraw {
-    return Intl.message(
-      'دشارژ',
-      name: 'walletWithdraw',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('دشارژ', name: 'walletWithdraw', desc: '', args: []);
   }
 
   /// `انتقال کیف به کیف`
@@ -9352,22 +8917,12 @@ class S {
 
   /// `خرید`
   String get walletShopping {
-    return Intl.message(
-      'خرید',
-      name: 'walletShopping',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خرید', name: 'walletShopping', desc: '', args: []);
   }
 
   /// `امروز`
   String get walletToday {
-    return Intl.message(
-      'امروز',
-      name: 'walletToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'walletToday', desc: '', args: []);
   }
 
   /// `هفته گذشته`
@@ -9412,22 +8967,12 @@ class S {
 
   /// `از تاریخ`
   String get walletFromDate {
-    return Intl.message(
-      'از تاریخ',
-      name: 'walletFromDate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('از تاریخ', name: 'walletFromDate', desc: '', args: []);
   }
 
   /// `تا تاریخ`
   String get walletToDate {
-    return Intl.message(
-      'تا تاریخ',
-      name: 'walletToDate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تا تاریخ', name: 'walletToDate', desc: '', args: []);
   }
 
   /// `تاریخ شروع`
@@ -9452,22 +8997,12 @@ class S {
 
   /// `از مبلغ`
   String get walletMinAmount {
-    return Intl.message(
-      'از مبلغ',
-      name: 'walletMinAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('از مبلغ', name: 'walletMinAmount', desc: '', args: []);
   }
 
   /// `تا مبلغ`
   String get walletMaxAmount {
-    return Intl.message(
-      'تا مبلغ',
-      name: 'walletMaxAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تا مبلغ', name: 'walletMaxAmount', desc: '', args: []);
   }
 
   /// `اعمال فیلتر`
@@ -9482,12 +9017,7 @@ class S {
 
   /// `انصراف`
   String get walletCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'walletCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'walletCancel', desc: '', args: []);
   }
 
   /// `ابتدای بازه نباید بیشتر از انتهای آن باشد.`
@@ -9512,12 +9042,7 @@ class S {
 
   /// `تلاش مجدد`
   String get walletRetry {
-    return Intl.message(
-      'تلاش مجدد',
-      name: 'walletRetry',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تلاش مجدد', name: 'walletRetry', desc: '', args: []);
   }
 
   /// `{amount} تومان`
@@ -9732,12 +9257,7 @@ class S {
 
   /// `پایان`
   String get loanRequestEnd {
-    return Intl.message(
-      'پایان',
-      name: 'loanRequestEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'loanRequestEnd', desc: '', args: []);
   }
 
   /// `مرحله بعد`
@@ -9792,12 +9312,7 @@ class S {
 
   /// `یکجا`
   String get loanRequestLumpSum {
-    return Intl.message(
-      'یکجا',
-      name: 'loanRequestLumpSum',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('یکجا', name: 'loanRequestLumpSum', desc: '', args: []);
   }
 
   /// `مبلغ وام`
@@ -10162,12 +9677,7 @@ class S {
 
   /// `بررسی`
   String get loanRequestCheck {
-    return Intl.message(
-      'بررسی',
-      name: 'loanRequestCheck',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بررسی', name: 'loanRequestCheck', desc: '', args: []);
   }
 
   /// `نام ضامن`
@@ -10392,12 +9902,7 @@ class S {
 
   /// `ثبت`
   String get loanRequestSubmit {
-    return Intl.message(
-      'ثبت',
-      name: 'loanRequestSubmit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'loanRequestSubmit', desc: '', args: []);
   }
 
   /// `ارسال مجدد`
@@ -10602,12 +10107,7 @@ class S {
 
   /// `کارمزد`
   String get loanRequestFee {
-    return Intl.message(
-      'کارمزد',
-      name: 'loanRequestFee',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارمزد', name: 'loanRequestFee', desc: '', args: []);
   }
 
   /// `قسط`
@@ -10917,6 +10417,611 @@ class S {
       name: 'loanRequestBothAssessmentHint',
       desc: '',
       args: [amount],
+    );
+  }
+
+  /// `سقف وام قرض الحسنه برای افراد حقیقی حداکثر پانصد میلیون تومان و اشخاص حقیقی دارای مدرک صنفی، حداکثر یک میلیارد تومان با حداکثر مدت بازپرداخت ۶۰ ماه می باشد.`
+  String get loanEstimateLimit {
+    return Intl.message(
+      'سقف وام قرض الحسنه برای افراد حقیقی حداکثر پانصد میلیون تومان و اشخاص حقیقی دارای مدرک صنفی، حداکثر یک میلیارد تومان با حداکثر مدت بازپرداخت ۶۰ ماه می باشد.',
+      name: 'loanEstimateLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برآورد اعتبار پیشرفته`
+  String get loanEstimateAdvanced {
+    return Intl.message(
+      'برآورد اعتبار پیشرفته',
+      name: 'loanEstimateAdvanced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ادامه و درخواست وام`
+  String get loanEstimateContinue {
+    return Intl.message(
+      'ادامه و درخواست وام',
+      name: 'loanEstimateContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ضوابط پرداخت وام`
+  String get loanEstimateDisclaimerTitle {
+    return Intl.message(
+      'ضوابط پرداخت وام',
+      name: 'loanEstimateDisclaimerTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بانک برای پرداخت وام هیچگونه شرط و تعهدی نداشته و متقابلا از مشتریان محترم هم شرطی را نخواهد پذیرفت. پرداخت وام بر اساس آیین نامه و ضوابط داخلی بانک می باشد.`
+  String get loanEstimateDisclaimer {
+    return Intl.message(
+      'بانک برای پرداخت وام هیچگونه شرط و تعهدی نداشته و متقابلا از مشتریان محترم هم شرطی را نخواهد پذیرفت. پرداخت وام بر اساس آیین نامه و ضوابط داخلی بانک می باشد.',
+      name: 'loanEstimateDisclaimer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `راهنمای حالت‌های برآورد اعتبار وام`
+  String get loanEstimateGuideTitle {
+    return Intl.message(
+      'راهنمای حالت‌های برآورد اعتبار وام',
+      name: 'loanEstimateGuideTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `متوجه شدم`
+  String get loanEstimateUnderstood {
+    return Intl.message(
+      'متوجه شدم',
+      name: 'loanEstimateUnderstood',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالت عادی:`
+  String get loanEstimateNormalLabel {
+    return Intl.message(
+      'حالت عادی:',
+      name: 'loanEstimateNormalLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ` محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.`
+  String get loanEstimateNormalBody {
+    return Intl.message(
+      ' محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.',
+      name: 'loanEstimateNormalBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالت پیشرفته:`
+  String get loanEstimateAdvancedLabel {
+    return Intl.message(
+      'حالت پیشرفته:',
+      name: 'loanEstimateAdvancedLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ` امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).`
+  String get loanEstimateAdvancedBody {
+    return Intl.message(
+      ' امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).',
+      name: 'loanEstimateAdvancedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالت عادی: محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.\nحالت پیشرفته: امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).`
+  String get loanEstimateGuideBody {
+    return Intl.message(
+      'حالت عادی: محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.\nحالت پیشرفته: امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).',
+      name: 'loanEstimateGuideBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده`
+  String get loanEstimateDeposit {
+    return Intl.message(
+      'سپرده',
+      name: 'loanEstimateDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب سپرده`
+  String get loanEstimateDepositHint {
+    return Intl.message(
+      'انتخاب سپرده',
+      name: 'loanEstimateDepositHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدت بازپرداخت`
+  String get loanEstimateMonths {
+    return Intl.message(
+      'مدت بازپرداخت',
+      name: 'loanEstimateMonths',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وضعیت شرایط دریافت وام`
+  String get loanEstimateConditions {
+    return Intl.message(
+      'وضعیت شرایط دریافت وام',
+      name: 'loanEstimateConditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ انتخابی در محدوده مجاز دریافت وام است.`
+  String get loanEstimateAmountAllowed {
+    return Intl.message(
+      'مبلغ انتخابی در محدوده مجاز دریافت وام است.',
+      name: 'loanEstimateAmountAllowed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امتیاز سپرده شما برای این مبلغ کافی است.`
+  String get loanEstimateScoreEnough {
+    return Intl.message(
+      'امتیاز سپرده شما برای این مبلغ کافی است.',
+      name: 'loanEstimateScoreEnough',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دریافت این مبلغ بدون نیاز به ضامن و وثیقه امکان‌پذیر است.`
+  String get loanEstimateNoCollateral {
+    return Intl.message(
+      'دریافت این مبلغ بدون نیاز به ضامن و وثیقه امکان‌پذیر است.',
+      name: 'loanEstimateNoCollateral',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وام‌های واجد شرایط امهال (تجدید اقساط) در ادامه فهرست شده‌اند. پس از انتخاب وام و پذیرش قوانین، درخواست شما برای بررسی به کارشناس بانک ارسال می‌شود و نتیجه آن از بخش «گزارش درخواست‌های من» قابل پیگیری است.`
+  String get loanDeferralIntro {
+    return Intl.message(
+      'وام‌های واجد شرایط امهال (تجدید اقساط) در ادامه فهرست شده‌اند. پس از انتخاب وام و پذیرش قوانین، درخواست شما برای بررسی به کارشناس بانک ارسال می‌شود و نتیجه آن از بخش «گزارش درخواست‌های من» قابل پیگیری است.',
+      name: 'loanDeferralIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ثبت درخواست امهال`
+  String get loanDeferralSubmit {
+    return Intl.message(
+      'ثبت درخواست امهال',
+      name: 'loanDeferralSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وام واجد شرایط امهال موجود نیست.`
+  String get loanDeferralEmpty {
+    return Intl.message(
+      'وام واجد شرایط امهال موجود نیست.',
+      name: 'loanDeferralEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تلاش مجدد`
+  String get loanDeferralRetry {
+    return Intl.message(
+      'تلاش مجدد',
+      name: 'loanDeferralRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اطلاعات وام`
+  String get loanDeferralDetails {
+    return Intl.message(
+      'اطلاعات وام',
+      name: 'loanDeferralDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ کل وام:`
+  String get loanDeferralTotal {
+    return Intl.message(
+      'مبلغ کل وام:',
+      name: 'loanDeferralTotal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بدهی باقی‌مانده:`
+  String get loanDeferralRemaining {
+    return Intl.message(
+      'بدهی باقی‌مانده:',
+      name: 'loanDeferralRemaining',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ هر قسط:`
+  String get loanDeferralInstallment {
+    return Intl.message(
+      'مبلغ هر قسط:',
+      name: 'loanDeferralInstallment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدت بازپرداخت:`
+  String get loanDeferralDuration {
+    return Intl.message(
+      'مدت بازپرداخت:',
+      name: 'loanDeferralDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} ماه`
+  String loanDeferralMonths(String count) {
+    return Intl.message(
+      '$count ماه',
+      name: 'loanDeferralMonths',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `تاریخ دریافت وام:`
+  String get loanDeferralReceived {
+    return Intl.message(
+      'تاریخ دریافت وام:',
+      name: 'loanDeferralReceived',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ آخرین قسط:`
+  String get loanDeferralLast {
+    return Intl.message(
+      'تاریخ آخرین قسط:',
+      name: 'loanDeferralLast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع وام:`
+  String get loanDeferralType {
+    return Intl.message(
+      'نوع وام:',
+      name: 'loanDeferralType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تسهیلات قرض الحسنه عادی بدون کارمزد`
+  String get loanDeferralProduct {
+    return Intl.message(
+      'تسهیلات قرض الحسنه عادی بدون کارمزد',
+      name: 'loanDeferralProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره وام:`
+  String get loanDeferralNumber {
+    return Intl.message(
+      'شماره وام:',
+      name: 'loanDeferralNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده:`
+  String get loanDeferralDeposit {
+    return Intl.message(
+      'شماره سپرده:',
+      name: 'loanDeferralDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بعد از سررسید:`
+  String get loanDeferralNotYetDue {
+    return Intl.message(
+      'بعد از سررسید:',
+      name: 'loanDeferralNotYetDue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سررسید گذشته:`
+  String get loanDeferralOverdue {
+    return Intl.message(
+      'سررسید گذشته:',
+      name: 'loanDeferralOverdue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاییدیه تعهدنامه`
+  String get loanDeferralConsentTitle {
+    return Intl.message(
+      'تاییدیه تعهدنامه',
+      name: 'loanDeferralConsentTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اینجانب [{name}] به شماره ملی [{nationalId}] به عنوان وام گیرنده در پرونده وام شماره [⁦{loanNumber}⁩] تقاضای مساعدت در خصوص امهال وام مذکور مبنی بر تجدید اقساط حداکثر در {count} قسط را دارم. ضمناً بدینوسیله حق طرح هرگونه ادعا و اعتراض نسبت به وام دریافتی ذکر شده از بانک قرض الحسنه رسالت را از خود سلب و ساقط می‌نمایم.`
+  String loanDeferralConsent(
+    String name,
+    String nationalId,
+    String loanNumber,
+    String count,
+  ) {
+    return Intl.message(
+      'اینجانب [$name] به شماره ملی [$nationalId] به عنوان وام گیرنده در پرونده وام شماره [⁦$loanNumber⁩] تقاضای مساعدت در خصوص امهال وام مذکور مبنی بر تجدید اقساط حداکثر در $count قسط را دارم. ضمناً بدینوسیله حق طرح هرگونه ادعا و اعتراض نسبت به وام دریافتی ذکر شده از بانک قرض الحسنه رسالت را از خود سلب و ساقط می‌نمایم.',
+      name: 'loanDeferralConsent',
+      desc: '',
+      args: [name, nationalId, loanNumber, count],
+    );
+  }
+
+  /// `تایید تعهدنامه و ثبت نهایی`
+  String get loanDeferralConfirm {
+    return Intl.message(
+      'تایید تعهدنامه و ثبت نهایی',
+      name: 'loanDeferralConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انصراف`
+  String get loanDeferralCancel {
+    return Intl.message(
+      'انصراف',
+      name: 'loanDeferralCancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست شما با موفقیت ثبت شد`
+  String get loanDeferralSuccess {
+    return Intl.message(
+      'درخواست شما با موفقیت ثبت شد',
+      name: 'loanDeferralSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست امهال وام شماره ⁦{loanNumber}⁩ ثبت و برای بررسی کارشناس بانک ارسال شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String loanDeferralReceipt(String loanNumber) {
+    return Intl.message(
+      'درخواست امهال وام شماره ⁦$loanNumber⁩ ثبت و برای بررسی کارشناس بانک ارسال شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'loanDeferralReceipt',
+      desc: '',
+      args: [loanNumber],
+    );
+  }
+
+  /// `کد پیگیری عملیات`
+  String get loanDeferralTracking {
+    return Intl.message(
+      'کد پیگیری عملیات',
+      name: 'loanDeferralTracking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `گزارش درخواست‌های من`
+  String get loanDeferralReports {
+    return Intl.message(
+      'گزارش درخواست‌های من',
+      name: 'loanDeferralReports',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کپی کد پیگیری`
+  String get loanDeferralCopy {
+    return Intl.message(
+      'کپی کد پیگیری',
+      name: 'loanDeferralCopy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ضوابط و شرایط`
+  String get loanDeferralTerms {
+    return Intl.message(
+      'ضوابط و شرایط',
+      name: 'loanDeferralTerms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست را مطالعه کرده و تایید می‌کنم.`
+  String get loanDeferralTermsPrompt {
+    return Intl.message(
+      'درخواست را مطالعه کرده و تایید می‌کنم.',
+      name: 'loanDeferralTermsPrompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اصلاح اقساط پرداختی`
+  String get loanCorrectionTitle {
+    return Intl.message(
+      'اصلاح اقساط پرداختی',
+      name: 'loanCorrectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اسناد پرداختی مازاد (اقساط پرداخت‌شده پیش از موعد) در ادامه فهرست شده‌اند. برای اصلاح و استرداد وجه، موارد مدنظر خود را انتخاب کنید. ثبت این درخواست تنها برای اقساطی امکان‌پذیر است که کامل پرداخت شده باشند.`
+  String get loanCorrectionIntro {
+    return Intl.message(
+      'اسناد پرداختی مازاد (اقساط پرداخت‌شده پیش از موعد) در ادامه فهرست شده‌اند. برای اصلاح و استرداد وجه، موارد مدنظر خود را انتخاب کنید. ثبت این درخواست تنها برای اقساطی امکان‌پذیر است که کامل پرداخت شده باشند.',
+      name: 'loanCorrectionIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `این فرآیند منوط به نداشتن درخواست وام فعال در سیستم است.`
+  String get loanCorrectionCondition {
+    return Intl.message(
+      'این فرآیند منوط به نداشتن درخواست وام فعال در سیستم است.',
+      name: 'loanCorrectionCondition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سند پرداختی مازاد یا قسط پیش از موعدی برای وام‌های شما یافت نشد.`
+  String get loanCorrectionEmpty {
+    return Intl.message(
+      'سند پرداختی مازاد یا قسط پیش از موعدی برای وام‌های شما یافت نشد.',
+      name: 'loanCorrectionEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده متصل:`
+  String get loanCorrectionDeposit {
+    return Intl.message(
+      'سپرده متصل:',
+      name: 'loanCorrectionDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ واریز:`
+  String get loanCorrectionAmount {
+    return Intl.message(
+      'مبلغ واریز:',
+      name: 'loanCorrectionAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ واریز:`
+  String get loanCorrectionDate {
+    return Intl.message(
+      'تاریخ واریز:',
+      name: 'loanCorrectionDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تایید و ثبت درخواست`
+  String get loanCorrectionSubmit {
+    return Intl.message(
+      'تایید و ثبت درخواست',
+      name: 'loanCorrectionSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست اصلاح و استرداد اقساط پرداختی شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String get loanCorrectionReceipt {
+    return Intl.message(
+      'درخواست اصلاح و استرداد اقساط پرداختی شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'loanCorrectionReceipt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امکان ثبت درخواست وجود ندارد`
+  String get loanCorrectionBlockedTitle {
+    return Intl.message(
+      'امکان ثبت درخواست وجود ندارد',
+      name: 'loanCorrectionBlockedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شما یک درخواست وام فعال به شماره ⁦{number}⁩ دارید. برای ثبت درخواست اصلاح اقساط، ابتدا باید وضعیت درخواست وام فعال خود را مشخص کنید.`
+  String loanCorrectionBlockedBody(String number) {
+    return Intl.message(
+      'شما یک درخواست وام فعال به شماره ⁦$number⁩ دارید. برای ثبت درخواست اصلاح اقساط، ابتدا باید وضعیت درخواست وام فعال خود را مشخص کنید.',
+      name: 'loanCorrectionBlockedBody',
+      desc: '',
+      args: [number],
+    );
+  }
+
+  /// `مشاهده درخواست وام فعال`
+  String get loanCorrectionViewActive {
+    return Intl.message(
+      'مشاهده درخواست وام فعال',
+      name: 'loanCorrectionViewActive',
+      desc: '',
+      args: [],
     );
   }
 }

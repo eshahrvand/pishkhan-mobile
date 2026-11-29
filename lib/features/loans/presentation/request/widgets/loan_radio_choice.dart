@@ -24,6 +24,9 @@ class LoanRadioChoice extends StatelessWidget {
       enabled: onPressed != null,
       child: InkWell(
         onTap: selected ? null : onPressed,
+        hoverColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        splashFactory: NoSplash.splashFactory,
         child: Padding(
           padding: EdgeInsets.zero,
           child: Row(

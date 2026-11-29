@@ -27,7 +27,33 @@ abstract final class ServiceRegistry {
     VoidCallback? onAssistantPressed,
     String? initialDepositNumber,
     String? initialCardNumber,
+    String? initialLoanNumber,
   }) {
+    if (id == 'loan-correct-installments') {
+      context.push<void>(
+        AppRoutes.loanCorrection,
+        extra: LoanCorrectionRouteArguments(
+          initialLoanNumber: initialLoanNumber,
+        ),
+      );
+      return true;
+    }
+    if (id == 'loan-defer') {
+      context.push<void>(
+        AppRoutes.loanDeferral,
+        extra: LoanDeferralRouteArguments(initialLoanNumber: initialLoanNumber),
+      );
+      return true;
+    }
+    if (id == 'loan-estimate') {
+      context.push<void>(
+        AppRoutes.loanEstimate,
+        extra: LoanEstimateRouteArguments(
+          initialDepositNumber: initialDepositNumber,
+        ),
+      );
+      return true;
+    }
     if (id == 'loan-request') {
       context.push<void>(AppRoutes.loanRequest);
       return true;

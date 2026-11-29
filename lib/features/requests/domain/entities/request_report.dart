@@ -10,6 +10,8 @@ enum ReportRequestType {
   chequeBook,
   chequeClearance,
   onSiteTransfer,
+  loanDeferral,
+  loanCorrection,
 }
 
 enum ReportRequestStatus {

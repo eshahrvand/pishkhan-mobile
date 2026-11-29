@@ -1,3 +1,6 @@
+import 'package:pishkhan_mobile/features/loans/domain/repositories/loan_correction_repository.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_loan_correction_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/loan_correction_usecase.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/loan_application_repository.dart';
 import 'package:pishkhan_mobile/features/loans/data/repositories/mock_loan_application_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/loan_request_usecase.dart';
@@ -51,6 +54,10 @@ import 'package:pishkhan_mobile/features/deposits/domain/repositories/deposits_r
 import 'package:pishkhan_mobile/features/deposits/domain/repositories/deposit_certificates_repository.dart';
 import 'package:pishkhan_mobile/features/deposits/domain/repositories/financial_certificate_repository.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pishkhan_mobile/core/requests/submitted_request_store.dart';
+import 'package:pishkhan_mobile/features/loans/domain/repositories/loan_deferral_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/loan_deferral_usecase.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_loan_deferral_repository.dart';
 import 'package:pishkhan_mobile/features/modern_banking/domain/repositories/modern_banking_repository.dart';
 import 'package:pishkhan_mobile/features/modern_banking/data/repositories/mock_modern_banking_repository.dart';
 import 'package:pishkhan_mobile/features/deposits/data/repositories/mock_deposit_mandate_repository.dart';
@@ -90,6 +97,33 @@ final getIt = GetIt.instance;
 /// Register once before runApp. Tests may supply an isolated container.
 void configureDependencies({GetIt? container}) {
   final dependencies = container ?? getIt;
+  dependencies.registerLazySingleton<SubmittedRequestStore>(
+    SubmittedRequestStore.new,
+  );
+  dependencies.registerLazySingleton<LoanCorrectionRepository>(
+    () => MockLoanCorrectionRepository(
+      dependencies<SubmittedRequestStore>(),
+      dependencies<LoanApplicationRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<FetchLoanCorrectionCatalogUseCase>(
+    () => FetchLoanCorrectionCatalogUseCase(
+      dependencies<LoanCorrectionRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<SubmitLoanCorrectionUseCase>(
+    () => SubmitLoanCorrectionUseCase(dependencies<LoanCorrectionRepository>()),
+  );
+  dependencies.registerLazySingleton<LoanDeferralRepository>(
+    () => MockLoanDeferralRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<FetchLoanDeferralCatalogUseCase>(
+    () =>
+        FetchLoanDeferralCatalogUseCase(dependencies<LoanDeferralRepository>()),
+  );
+  dependencies.registerLazySingleton<SubmitLoanDeferralUseCase>(
+    () => SubmitLoanDeferralUseCase(dependencies<LoanDeferralRepository>()),
+  );
   dependencies.registerLazySingleton<LoanApplicationRepository>(
     MockLoanApplicationRepository.new,
   );
@@ -353,7 +387,9 @@ void configureDependencies({GetIt? container}) {
     MockPersonalInformationRepository.new,
   );
   dependencies.registerLazySingleton<RequestReportsRepository>(
-    MockRequestReportsRepository.new,
+    () => MockRequestReportsRepository(
+      submittedRequests: dependencies<SubmittedRequestStore>(),
+    ),
   );
   dependencies.registerLazySingleton<OnSiteTransferRepository>(
     MockOnSiteTransferRepository.new,

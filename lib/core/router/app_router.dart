@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/features/loans/presentation/correction/screens/loan_correction_screen.dart';
+import 'package:pishkhan_mobile/features/loans/presentation/deferral/screens/loan_deferral_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/request/screens/loan_request_screen.dart';
 import 'package:pishkhan_mobile/features/cards/domain/entities/card_restriction.dart';
 import 'package:pishkhan_mobile/features/cards/presentation/card_restriction/screens/card_restriction_screen.dart';
@@ -114,8 +116,33 @@ GoRouter createAppRouter({
 
       // Modern banking: feature screens own their Providers and dependencies.
       GoRoute(
+        path: AppRoutes.loanCorrection,
+        builder: (context, state) => LoanCorrectionScreen(
+          initialLoanNumber: state.extra is LoanCorrectionRouteArguments
+              ? (state.extra as LoanCorrectionRouteArguments).initialLoanNumber
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.loanDeferral,
+        builder: (context, state) => LoanDeferralScreen(
+          initialLoanNumber: state.extra is LoanDeferralRouteArguments
+              ? (state.extra as LoanDeferralRouteArguments).initialLoanNumber
+              : null,
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.loanRequest,
         builder: (context, state) => const LoanRequestScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.loanEstimate,
+        builder: (context, state) => LoanRequestScreen(
+          isEstimateEntry: true,
+          initialDepositNumber: state.extra is LoanEstimateRouteArguments
+              ? (state.extra as LoanEstimateRouteArguments).initialDepositNumber
+              : null,
+        ),
       ),
       GoRoute(
         path: AppRoutes.mobileBank,
@@ -474,6 +501,11 @@ class AllServicesRouteArguments {
   final ValueChanged<DashboardService>? onServiceRequested;
 }
 
+class LoanEstimateRouteArguments {
+  const LoanEstimateRouteArguments({this.initialDepositNumber});
+  final String? initialDepositNumber;
+}
+
 class DepositMandateRouteArguments {
   const DepositMandateRouteArguments({
     this.initialDepositNumber,
@@ -591,4 +623,14 @@ class RequestReportsRouteArguments {
 class PersonalInformationRouteArguments {
   const PersonalInformationRouteArguments({this.onAssistantPressed});
   final VoidCallback? onAssistantPressed;
+}
+
+class LoanDeferralRouteArguments {
+  const LoanDeferralRouteArguments({this.initialLoanNumber});
+  final String? initialLoanNumber;
+}
+
+class LoanCorrectionRouteArguments {
+  const LoanCorrectionRouteArguments({this.initialLoanNumber});
+  final String? initialLoanNumber;
 }

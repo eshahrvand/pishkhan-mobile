@@ -1204,5 +1204,102 @@
         "type": "String"
       }
     }
+  },
+  "loanEstimateLimit": "سقف وام قرض الحسنه برای افراد حقیقی حداکثر پانصد میلیون تومان و اشخاص حقیقی دارای مدرک صنفی، حداکثر یک میلیارد تومان با حداکثر مدت بازپرداخت ۶۰ ماه می باشد.",
+  "loanEstimateAdvanced": "برآورد اعتبار پیشرفته",
+  "loanEstimateContinue": "ادامه و درخواست وام",
+  "loanEstimateDisclaimerTitle": "ضوابط پرداخت وام",
+  "loanEstimateDisclaimer": "بانک برای پرداخت وام هیچگونه شرط و تعهدی نداشته و متقابلا از مشتریان محترم هم شرطی را نخواهد پذیرفت. پرداخت وام بر اساس آیین نامه و ضوابط داخلی بانک می باشد.",
+  "loanEstimateGuideTitle": "راهنمای حالت‌های برآورد اعتبار وام",
+  "loanEstimateUnderstood": "متوجه شدم",
+  "loanEstimateNormalLabel": "حالت عادی:",
+  "loanEstimateNormalBody": " محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.",
+  "loanEstimateAdvancedLabel": "حالت پیشرفته:",
+  "loanEstimateAdvancedBody": " امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).",
+  "loanEstimateGuideBody": "حالت عادی: محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.\nحالت پیشرفته: امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).",
+  "loanEstimateDeposit": "سپرده",
+  "loanEstimateDepositHint": "انتخاب سپرده",
+  "loanEstimateMonths": "مدت بازپرداخت",
+  "loanEstimateConditions": "وضعیت شرایط دریافت وام",
+  "loanEstimateAmountAllowed": "مبلغ انتخابی در محدوده مجاز دریافت وام است.",
+  "loanEstimateScoreEnough": "امتیاز سپرده شما برای این مبلغ کافی است.",
+  "loanEstimateNoCollateral": "دریافت این مبلغ بدون نیاز به ضامن و وثیقه امکان‌پذیر است.",
+  "loanDeferralIntro": "Eligible loans for rescheduling are listed below. Select a loan and accept the terms to send your request to the bank for review. You can follow the outcome in My requests.",
+  "loanDeferralSubmit": "Submit rescheduling request",
+  "loanDeferralEmpty": "No eligible loans are available.",
+  "loanDeferralRetry": "Try again",
+  "loanDeferralDetails": "Loan information",
+  "loanDeferralTotal": "Total loan:",
+  "loanDeferralRemaining": "Remaining debt:",
+  "loanDeferralInstallment": "Installment amount:",
+  "loanDeferralDuration": "Repayment period:",
+  "loanDeferralMonths": "{count} months",
+  "loanDeferralReceived": "Disbursement date:",
+  "loanDeferralLast": "Last installment:",
+  "loanDeferralType": "Loan type:",
+  "loanDeferralProduct": "Standard interest-free loan without fees",
+  "loanDeferralNumber": "Loan number:",
+  "loanDeferralDeposit": "Deposit number:",
+  "loanDeferralNotYetDue": "After maturity:",
+  "loanDeferralOverdue": "Past due:",
+  "loanDeferralConsentTitle": "Undertaking confirmation",
+  "loanDeferralConsent": "I, {name}, national ID {nationalId}, as the borrower for loan ⁦{loanNumber}⁩, request assistance to reschedule this loan into a maximum of {count} installments. I hereby waive any claim or objection against Resalat Qard al-Hasan Bank concerning this loan.",
+  "loanDeferralConfirm": "Confirm and submit",
+  "loanDeferralCancel": "Cancel",
+  "loanDeferralSuccess": "Your request was submitted successfully",
+  "loanDeferralReceipt": "The rescheduling request for loan ⁦{loanNumber}⁩ was submitted for bank review. You can follow its status in My requests.",
+  "loanDeferralTracking": "Tracking code",
+  "loanDeferralReports": "My requests",
+  "loanDeferralCopy": "Copy tracking code",
+  "@loanDeferralMonths": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@loanDeferralConsent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nationalId": {
+        "type": "String"
+      },
+      "loanNumber": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@loanDeferralReceipt": {
+    "placeholders": {
+      "loanNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "loanDeferralTerms": "Terms and conditions",
+  "loanDeferralTermsPrompt": "I have read and accept the request terms.",
+  "loanCorrectionTitle": "Paid installment correction",
+  "loanCorrectionIntro": "Excess payments (installments paid in advance) are listed below. Select the payments you want corrected and refunded. Only fully paid installments are eligible.",
+  "loanCorrectionCondition": "You must have no active loan application to use this service.",
+  "loanCorrectionEmpty": "No excess or advance installment payments were found for your loans.",
+  "loanCorrectionDeposit": "Linked deposit:",
+  "loanCorrectionAmount": "Payment amount:",
+  "loanCorrectionDate": "Payment date:",
+  "loanCorrectionSubmit": "Confirm and submit request",
+  "loanCorrectionReceipt": "Your installment correction and refund request was submitted. You can follow its status in My requests.",
+  "loanCorrectionBlockedTitle": "The request cannot be submitted",
+  "loanCorrectionBlockedBody": "You have an active loan application, number ⁦{number}⁩. Resolve its status before submitting an installment correction request.",
+  "loanCorrectionViewActive": "View active loan application",
+  "@loanCorrectionBlockedBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

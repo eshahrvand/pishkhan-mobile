@@ -15,6 +15,8 @@ class DepositRequestFooter extends StatelessWidget {
     required this.isActive,
     this.errorText,
     this.submitLabel,
+    this.termsLabel,
+    this.termsPrompt,
     this.bottomPadding = 20,
   });
   final bool termsAccepted;
@@ -25,6 +27,8 @@ class DepositRequestFooter extends StatelessWidget {
   final bool isActive;
   final String? errorText;
   final String? submitLabel;
+  final String? termsLabel;
+  final String? termsPrompt;
   final double bottomPadding;
   @override
   Widget build(BuildContext context) {
@@ -55,7 +59,7 @@ class DepositRequestFooter extends StatelessWidget {
                       InkWell(
                         onTap: onTermsRequested,
                         child: Text(
-                          S.current.issuanceTerms,
+                          termsLabel ?? S.current.issuanceTerms,
                           style: certificateLabelStyle(context).copyWith(
                             color: context.colors.primaryHover,
                             decoration: TextDecoration.underline,
@@ -63,7 +67,7 @@ class DepositRequestFooter extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        ' ${S.current.issuanceTermsPrompt}',
+                        ' ${termsPrompt ?? S.current.issuanceTermsPrompt}',
                         style: certificateLabelStyle(context).copyWith(
                           color: context.colors.textPrimary,
                           fontWeight: FontWeight.w400,

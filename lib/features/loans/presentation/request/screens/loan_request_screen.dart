@@ -1,4 +1,5 @@
 import '../widgets/loan_request_content.dart';
+import '../widgets/loan_estimate_guide_sheet.dart';
 
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,13 @@ import '../widgets/loan_receipt_sheet.dart';
 import '../widgets/loan_request_labels.dart';
 
 class LoanRequestScreen extends StatefulWidget {
-  const LoanRequestScreen({super.key});
+  const LoanRequestScreen({
+    super.key,
+    this.isEstimateEntry = false,
+    this.initialDepositNumber,
+  });
+  final bool isEstimateEntry;
+  final String? initialDepositNumber;
   @override
   State<LoanRequestScreen> createState() => _LoanRequestScreenState();
 }
@@ -63,6 +70,31 @@ class _LoanRequestScreenState extends State<LoanRequestScreen> {
       context.read<LoanRequestCubit>().consumeInteraction();
     }
     switch (state.effect!) {
+      case LoanRequestEffect.estimateGuide:
+        await showAppServiceSheet<void>(
+          context,
+          const LoanEstimateGuideSheet(),
+        );
+      case LoanRequestEffect.estimateDisclaimer:
+        await showAppServiceSheet<void>(
+          context,
+          AppDecisionSheet(
+            message: S.current.loanEstimateDisclaimer,
+            messageContent: Text(
+              S.current.loanEstimateDisclaimer,
+              style: AppTypography.bodyMedium.copyWith(letterSpacing: 0),
+            ),
+            confirmLabel: S.current.loanEstimateUnderstood,
+            onConfirm: () {
+              Navigator.of(context, rootNavigator: true).pop();
+            },
+          ),
+        );
+      case LoanRequestEffect.confirmEstimateExit:
+        final accepted = await showFlowExitSheet(context);
+        if (context.mounted) {
+          context.read<LoanRequestCubit>().applyEstimateExitResult(accepted);
+        }
       case LoanRequestEffect.copyRequestNumber:
         await Clipboard.setData(
           ClipboardData(text: state.catalog!.latestRecord!.id),
@@ -150,7 +182,10 @@ class _LoanRequestScreenState extends State<LoanRequestScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => LoanRequestCubit()..fetchCatalog(),
+      create: (_) => LoanRequestCubit(
+        isEstimateEntry: widget.isEstimateEntry,
+        initialDepositNumber: widget.initialDepositNumber,
+      )..fetchCatalog(),
       child: MultiBlocListener(
         listeners: [
           BlocListener<LoanRequestCubit, LoanRequestState>(
@@ -241,12 +276,27 @@ class _LoanRequestScreenState extends State<LoanRequestScreen> {
                   child: Column(
                     children: [
                       AppTopBar(
-                        title: S.current.loanRequestTitle,
+                        title:
+                            state.isEstimateEntry &&
+                                state.step == LoanApplicationStep.assessment
+                            ? S.current.dashboardEstimateCredit
+                            : S.current.loanRequestTitle,
                         showLeadingActions: false,
                         leadingAction:
-                            (state.step == LoanApplicationStep.introduction ||
-                                (state.step == LoanApplicationStep.assessment &&
-                                    state.deposit == null))
+                            state.isEstimateEntry &&
+                                state.step == LoanApplicationStep.assessment
+                            ? AppTopBarAction(
+                                asset:
+                                    '${AppConstants.baseImage}loan_estimate_help.svg',
+                                tooltip: S.current.loanEstimateDisclaimerTitle,
+                                onPressed: context
+                                    .read<LoanRequestCubit>()
+                                    .requestEstimateDisclaimer,
+                              )
+                            : (state.step == LoanApplicationStep.introduction ||
+                                  (state.step ==
+                                          LoanApplicationStep.assessment &&
+                                      state.deposit == null))
                             ? AppTopBarAction(
                                 asset:
                                     '${AppConstants.baseImage}loan_request_report.svg',
@@ -285,14 +335,18 @@ class _LoanRequestScreenState extends State<LoanRequestScreen> {
                       ),
                       if (state.catalogStatus == RequestStatus.success &&
                           (state.step != LoanApplicationStep.assessment ||
-                              state.deposit != null))
+                              state.assessment != null))
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                           child: AppButton(
-                            label: loanPrimaryActionLabel(
-                              state.step,
-                              state.assessment?.range,
-                            ),
+                            label:
+                                state.isEstimateEntry &&
+                                    state.step == LoanApplicationStep.assessment
+                                ? S.current.loanEstimateContinue
+                                : loanPrimaryActionLabel(
+                                    state.step,
+                                    state.assessment?.range,
+                                  ),
                             trailingIcon:
                                 state.step == LoanApplicationStep.contract
                                 ? null

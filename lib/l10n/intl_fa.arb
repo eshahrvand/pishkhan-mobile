@@ -1231,5 +1231,102 @@
         "type": "String"
       }
     }
+  },
+  "loanEstimateLimit": "سقف وام قرض الحسنه برای افراد حقیقی حداکثر پانصد میلیون تومان و اشخاص حقیقی دارای مدرک صنفی، حداکثر یک میلیارد تومان با حداکثر مدت بازپرداخت ۶۰ ماه می باشد.",
+  "loanEstimateAdvanced": "برآورد اعتبار پیشرفته",
+  "loanEstimateContinue": "ادامه و درخواست وام",
+  "loanEstimateDisclaimerTitle": "ضوابط پرداخت وام",
+  "loanEstimateDisclaimer": "بانک برای پرداخت وام هیچگونه شرط و تعهدی نداشته و متقابلا از مشتریان محترم هم شرطی را نخواهد پذیرفت. پرداخت وام بر اساس آیین نامه و ضوابط داخلی بانک می باشد.",
+  "loanEstimateGuideTitle": "راهنمای حالت‌های برآورد اعتبار وام",
+  "loanEstimateUnderstood": "متوجه شدم",
+  "loanEstimateNormalLabel": "حالت عادی:",
+  "loanEstimateNormalBody": " محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.",
+  "loanEstimateAdvancedLabel": "حالت پیشرفته:",
+  "loanEstimateAdvancedBody": " امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).",
+  "loanEstimateGuideBody": "حالت عادی: محاسبه سریع بر اساس اعتبار موجود و قطعی سپرده شما.\nحالت پیشرفته: امکان شبیه‌سازی مبالغ دلخواه و بررسی موانع (مانند نیاز به ضامن یا اعتبار تکمیلی).",
+  "loanEstimateDeposit": "سپرده",
+  "loanEstimateDepositHint": "انتخاب سپرده",
+  "loanEstimateMonths": "مدت بازپرداخت",
+  "loanEstimateConditions": "وضعیت شرایط دریافت وام",
+  "loanEstimateAmountAllowed": "مبلغ انتخابی در محدوده مجاز دریافت وام است.",
+  "loanEstimateScoreEnough": "امتیاز سپرده شما برای این مبلغ کافی است.",
+  "loanEstimateNoCollateral": "دریافت این مبلغ بدون نیاز به ضامن و وثیقه امکان‌پذیر است.",
+  "loanDeferralIntro": "وام‌های واجد شرایط امهال (تجدید اقساط) در ادامه فهرست شده‌اند. پس از انتخاب وام و پذیرش قوانین، درخواست شما برای بررسی به کارشناس بانک ارسال می‌شود و نتیجه آن از بخش «گزارش درخواست‌های من» قابل پیگیری است.",
+  "loanDeferralSubmit": "ثبت درخواست امهال",
+  "loanDeferralEmpty": "وام واجد شرایط امهال موجود نیست.",
+  "loanDeferralRetry": "تلاش مجدد",
+  "loanDeferralDetails": "اطلاعات وام",
+  "loanDeferralTotal": "مبلغ کل وام:",
+  "loanDeferralRemaining": "بدهی باقی‌مانده:",
+  "loanDeferralInstallment": "مبلغ هر قسط:",
+  "loanDeferralDuration": "مدت بازپرداخت:",
+  "loanDeferralMonths": "{count} ماه",
+  "loanDeferralReceived": "تاریخ دریافت وام:",
+  "loanDeferralLast": "تاریخ آخرین قسط:",
+  "loanDeferralType": "نوع وام:",
+  "loanDeferralProduct": "تسهیلات قرض الحسنه عادی بدون کارمزد",
+  "loanDeferralNumber": "شماره وام:",
+  "loanDeferralDeposit": "شماره سپرده:",
+  "loanDeferralNotYetDue": "بعد از سررسید:",
+  "loanDeferralOverdue": "سررسید گذشته:",
+  "loanDeferralConsentTitle": "تاییدیه تعهدنامه",
+  "loanDeferralConsent": "اینجانب [{name}] به شماره ملی [{nationalId}] به عنوان وام گیرنده در پرونده وام شماره [⁦{loanNumber}⁩] تقاضای مساعدت در خصوص امهال وام مذکور مبنی بر تجدید اقساط حداکثر در {count} قسط را دارم. ضمناً بدینوسیله حق طرح هرگونه ادعا و اعتراض نسبت به وام دریافتی ذکر شده از بانک قرض الحسنه رسالت را از خود سلب و ساقط می‌نمایم.",
+  "loanDeferralConfirm": "تایید تعهدنامه و ثبت نهایی",
+  "loanDeferralCancel": "انصراف",
+  "loanDeferralSuccess": "درخواست شما با موفقیت ثبت شد",
+  "loanDeferralReceipt": "درخواست امهال وام شماره ⁦{loanNumber}⁩ ثبت و برای بررسی کارشناس بانک ارسال شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+  "loanDeferralTracking": "کد پیگیری عملیات",
+  "loanDeferralReports": "گزارش درخواست‌های من",
+  "loanDeferralCopy": "کپی کد پیگیری",
+  "@loanDeferralMonths": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@loanDeferralConsent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nationalId": {
+        "type": "String"
+      },
+      "loanNumber": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@loanDeferralReceipt": {
+    "placeholders": {
+      "loanNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "loanDeferralTerms": "ضوابط و شرایط",
+  "loanDeferralTermsPrompt": "درخواست را مطالعه کرده و تایید می‌کنم.",
+  "loanCorrectionTitle": "اصلاح اقساط پرداختی",
+  "loanCorrectionIntro": "اسناد پرداختی مازاد (اقساط پرداخت‌شده پیش از موعد) در ادامه فهرست شده‌اند. برای اصلاح و استرداد وجه، موارد مدنظر خود را انتخاب کنید. ثبت این درخواست تنها برای اقساطی امکان‌پذیر است که کامل پرداخت شده باشند.",
+  "loanCorrectionCondition": "این فرآیند منوط به نداشتن درخواست وام فعال در سیستم است.",
+  "loanCorrectionEmpty": "سند پرداختی مازاد یا قسط پیش از موعدی برای وام‌های شما یافت نشد.",
+  "loanCorrectionDeposit": "سپرده متصل:",
+  "loanCorrectionAmount": "مبلغ واریز:",
+  "loanCorrectionDate": "تاریخ واریز:",
+  "loanCorrectionSubmit": "تایید و ثبت درخواست",
+  "loanCorrectionReceipt": "درخواست اصلاح و استرداد اقساط پرداختی شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+  "loanCorrectionBlockedTitle": "امکان ثبت درخواست وجود ندارد",
+  "loanCorrectionBlockedBody": "شما یک درخواست وام فعال به شماره ⁦{number}⁩ دارید. برای ثبت درخواست اصلاح اقساط، ابتدا باید وضعیت درخواست وام فعال خود را مشخص کنید.",
+  "loanCorrectionViewActive": "مشاهده درخواست وام فعال",
+  "@loanCorrectionBlockedBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

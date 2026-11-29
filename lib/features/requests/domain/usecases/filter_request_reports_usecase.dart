@@ -50,6 +50,9 @@ String _normalize(String value) => value
 
 // Search aliases are independent of translated display labels and option identity.
 const _searchTerms = {
+  ReportRequestType.loanCorrection: 'اصلاح اقساط پرداختی استرداد وجه installment correction refund تصحيح الأقساط المدفوعة استرداد',
+  ReportRequestType.loanDeferral:
+      'امهال وام تجدید اقساط loan deferral rescheduling إعادة جدولة القرض',
   ReportRequestType.openCurrentDeposit:
       'افتتاح سپرده جاری open current deposit فتح حساب جاري',
   ReportRequestType.blockDeposit: 'مسدودی سپرده block deposit حظر الوديعة',

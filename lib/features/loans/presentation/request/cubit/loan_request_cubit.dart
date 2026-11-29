@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -20,7 +21,11 @@ part 'loan_request_cubit.freezed.dart';
 class LoanRequestCubit extends Cubit<LoanRequestState> {
   LoanRequestCubit({
     LoanRequestState initialState = const LoanRequestState.initial(),
+    this.isEstimateEntry = false,
+    this.initialDepositNumber,
   }) : super(initialState);
+  final bool isEstimateEntry;
+  final String? initialDepositNumber;
   final fetchLoanCatalogUseCase = getIt<FetchLoanCatalogUseCase>();
   final quoteLoanUseCase = getIt<QuoteLoanUseCase>();
   final fetchLoanInquiriesUseCase = getIt<FetchLoanInquiriesUseCase>();
@@ -57,6 +62,7 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
           state.copyWith(
             catalogStatus: RequestStatus.success,
             catalog: data,
+            maximumRial: data.maximumRial,
             minimumMonths: limits.minimum,
             maximumMonths: limits.maximum,
             amountRial: amount,
@@ -77,6 +83,7 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
                 : _remainingSeconds(data.currentDraft!.expiresAt!),
           ),
         );
+        if (isEstimateEntry) openEstimate();
     }
     _draftTimer?.cancel();
     if (state.catalog?.currentDraft?.expiresAt != null) {
@@ -90,60 +97,66 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
     }
   }
 
+  void openEstimate() {
+    emit(
+      state.copyWith(
+        isEstimateEntry: true,
+        step: LoanApplicationStep.assessment,
+        deposit: state.catalog!.deposits
+            .where((deposit) => deposit.number == initialDepositNumber)
+            .firstOrNull,
+        canContinue: false,
+      ),
+    );
+  }
+
+  Future<void> updateAdvancedEstimate(bool value) async {
+    emit(state.copyWith(isAdvancedEstimate: value));
+    await fetchQuote();
+  }
+
+  void requestEstimateGuide() {
+    emit(state.copyWith(effect: LoanRequestEffect.estimateGuide));
+  }
+
+  void requestEstimateDisclaimer() {
+    emit(state.copyWith(effect: LoanRequestEffect.estimateDisclaimer));
+  }
+
+  void applyEstimateExitResult(bool? confirmed) {
+    if (_isConfirmed(confirmed)) {
+      emit(state.copyWith(effect: LoanRequestEffect.exit));
+    }
+  }
+
   Future<void> selectDeposit(LoanDeposit deposit) async {
     emit(state.copyWith(deposit: deposit));
     await fetchQuote();
   }
 
   Future<void> selectRepayment(LoanRepayment repayment) async {
-    final limits = _repaymentLimits(repayment, state.catalog!);
-    final months = state.months.clamp(limits.minimum, limits.maximum);
-    emit(
-      state.copyWith(
-        repayment: repayment,
-        minimumMonths: limits.minimum,
-        maximumMonths: limits.maximum,
-        months: months,
-        monthsPosition: _positionWithinLimits(
-          months,
-          limits.minimum,
-          limits.maximum,
-        ),
-      ),
-    );
+    emit(state.copyWith(repayment: repayment, isRepaymentSelected: true));
     await fetchQuote();
   }
 
   Future<void> updateAmount(double normalized) async {
-    final amount =
-        state.catalog!.minimumRial +
-        ((state.catalog!.maximumRial - state.catalog!.minimumRial) * normalized)
-            .round();
     emit(
       state.copyWith(
-        amountRial: amount,
-        amountPosition: _positionWithinLimits(
-          amount,
-          state.catalog!.minimumRial,
-          state.catalog!.maximumRial,
-        ),
+        amountRial:
+            state.catalog!.minimumRial +
+            ((state.maximumRial - state.catalog!.minimumRial) * normalized)
+                .round(),
       ),
     );
     await fetchQuote();
   }
 
   Future<void> updateMonths(double normalized) async {
-    final months =
-        state.minimumMonths +
-        ((state.maximumMonths - state.minimumMonths) * normalized).round();
     emit(
       state.copyWith(
-        months: months,
-        monthsPosition: _positionWithinLimits(
-          months,
-          state.minimumMonths,
-          state.maximumMonths,
-        ),
+        months:
+            state.minimumMonths +
+            ((state.maximumMonths - state.minimumMonths) * normalized).round(),
       ),
     );
     await fetchQuote();
@@ -151,19 +164,46 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
 
   Future<void> fetchQuote() async {
     final requestId = ++_quoteRequestId;
+    // Estimate entry waits for both explicit selections; ordinary forms already supply them.
+    if (state.isEstimateEntry &&
+        (state.deposit == null || !state.isRepaymentSelected)) {
+      return;
+    }
+    final limits = _repaymentLimits(state.repayment, state.catalog!);
+    final maximumRial = _maximumAmountRial();
+    final amount = state.amountRial.clamp(
+      state.catalog!.minimumRial,
+      maximumRial,
+    );
+    final months = state.months.clamp(limits.minimum, limits.maximum);
     final input = LoanQuoteInput(
       deposit: state.deposit!,
-      amountRial: state.amountRial,
-      months: state.months,
+      amountRial: amount,
+      months: months,
       repayment: state.repayment,
     );
     emit(
       state.copyWith(
         quoteStatus: RequestStatus.loading,
+        amountRial: amount,
+        months: months,
+        maximumRial: maximumRial,
+        minimumMonths: limits.minimum,
+        maximumMonths: limits.maximum,
+        amountPosition: _positionWithinLimits(
+          amount,
+          state.catalog!.minimumRial,
+          maximumRial,
+        ),
+        monthsPosition: _positionWithinLimits(
+          months,
+          limits.minimum,
+          limits.maximum,
+        ),
         assessment: assessMockLoanInput(
           input,
           minimumRial: state.catalog!.minimumRial,
-          maximumRial: state.catalog!.maximumRial,
+          maximumRial: maximumRial,
         ),
         collateral: null,
         guarantor: null,
@@ -209,6 +249,17 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
           ),
         );
       case LoanApplicationStep.assessment:
+        if (state.isEstimateEntry &&
+            (state.catalog!.currentDraft != null ||
+                state.catalog!.latestRecord != null)) {
+          emit(
+            state.copyWith(
+              step: LoanApplicationStep.introduction,
+              canContinue: false,
+            ),
+          );
+          return;
+        }
         emit(
           state.copyWith(step: LoanApplicationStep.inquiries, stepNumber: 2),
         );
@@ -609,8 +660,11 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
         step: draft.step,
         stepNumber: _stepNumber(draft.step),
         draft: draft,
+        // Resuming an existing application keeps its full confirmed request limits.
+        isAdvancedEstimate: state.isEstimateEntry || state.isAdvancedEstimate,
         isInsuranceSelected: draft.insuranceSelected,
         quote: draft.quote,
+        maximumRial: state.catalog!.maximumRial,
         quoteStatus: RequestStatus.success,
         assessment: assessMockLoanInput(
           draft.quote.input,
@@ -687,7 +741,7 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
       case LoanApplicationStep.introduction:
         emit(state.copyWith(effect: LoanRequestEffect.exit));
       case LoanApplicationStep.assessment:
-        emit(state.copyWith(effect: LoanRequestEffect.confirmExit));
+        emit(state.copyWith(effect: _assessmentBackEffect()));
       case LoanApplicationStep.inquiries:
         emit(
           state.copyWith(
@@ -724,6 +778,30 @@ class LoanRequestCubit extends Cubit<LoanRequestState> {
       emit(const LoanRequestState.initial());
       await fetchCatalog();
     }
+  }
+
+  int _maximumAmountRial() {
+    if (!state.isEstimateEntry || state.isAdvancedEstimate) {
+      return state.catalog!.maximumRial;
+    }
+    return math.min(
+      state.catalog!.maximumRial,
+      assessMockLoanInput(
+        LoanQuoteInput(
+          deposit: state.deposit!,
+          amountRial: state.amountRial,
+          months: state.months,
+          repayment: state.repayment,
+        ),
+      ).scoreRial,
+    );
+  }
+
+  LoanRequestEffect _assessmentBackEffect() {
+    if (!state.isEstimateEntry) return LoanRequestEffect.confirmExit;
+    return state.deposit != null || state.isRepaymentSelected
+        ? LoanRequestEffect.confirmEstimateExit
+        : LoanRequestEffect.exit;
   }
 
   double _positionWithinLimits(int value, int minimum, int maximum) =>

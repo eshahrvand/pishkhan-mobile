@@ -8,6 +8,9 @@ String validatedReturnLocation(String? location) {
   }
   const paths = {
     AppRoutes.loanRequest,
+    AppRoutes.loanEstimate,
+    AppRoutes.loanDeferral,
+    AppRoutes.loanCorrection,
     AppRoutes.blockCard,
     AppRoutes.unblockCard,
     AppRoutes.walletOverview,
