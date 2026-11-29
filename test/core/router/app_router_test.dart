@@ -1,3 +1,4 @@
+import 'package:pishkhan_mobile/features/loans/presentation/guarantee_documents/screens/guarantee_documents_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/correction/screens/loan_correction_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/deferral/screens/loan_deferral_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/request/screens/loan_request_screen.dart';
@@ -89,6 +90,7 @@ void main() {
         AppRoutes.loanEstimate,
         AppRoutes.loanDeferral,
         AppRoutes.loanCorrection,
+        AppRoutes.guaranteeDocuments,
       ],
       '/launch/': [AppRoutes.splash],
       '/dashboard/': [AppRoutes.home, AppRoutes.allServices],
@@ -244,6 +246,7 @@ void main() {
     (AppRoutes.loanEstimate, LoanRequestScreen),
     (AppRoutes.loanDeferral, LoanDeferralScreen),
     (AppRoutes.loanCorrection, LoanCorrectionScreen),
+    (AppRoutes.guaranteeDocuments, GuaranteeDocumentsScreen),
   ]) {
     testWidgets(
       '$destination survives login; logout closes the protected flow',

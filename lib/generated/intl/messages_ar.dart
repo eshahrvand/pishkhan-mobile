@@ -1047,6 +1047,98 @@ class MessageLookup extends MessageLookupByLibrary {
     "giftBalanceTransferTo": MessageLookupByLibrary.simpleMessage(
       "التحويل إلى",
     ),
+    "guaranteeActiveIntro": MessageLookupByLibrary.simpleMessage(
+      "هذه المستندات تضمن قروضاً نشطة وليست مؤهلة للإرجاع بعد.",
+    ),
+    "guaranteeActiveTab": MessageLookupByLibrary.simpleMessage(
+      "مستندات القروض النشطة",
+    ),
+    "guaranteeCheque": MessageLookupByLibrary.simpleMessage("شيك صياد"),
+    "guaranteeClearIdentifier": MessageLookupByLibrary.simpleMessage(
+      "مسح معرف المستند",
+    ),
+    "guaranteeDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "معلومات مستند الضمان",
+    ),
+    "guaranteeDigitalNote": MessageLookupByLibrary.simpleMessage("سند رقمي"),
+    "guaranteeEdit": MessageLookupByLibrary.simpleMessage("تعديل المستند"),
+    "guaranteeElectronicCheque": MessageLookupByLibrary.simpleMessage(
+      "شيك إلكتروني",
+    ),
+    "guaranteeEligible": MessageLookupByLibrary.simpleMessage(
+      "المستند مؤهل للإرجاع.",
+    ),
+    "guaranteeEmpty": MessageLookupByLibrary.simpleMessage(
+      "لا توجد حالياً مستندات ضمان محررة.",
+    ),
+    "guaranteeEmptyIntro": MessageLookupByLibrary.simpleMessage(
+      "مستندات الضمان المؤهلة للإرجاع مدرجة أدناه. حدد المستند لتقديم طلب إرجاعه.",
+    ),
+    "guaranteeHistoryTab": MessageLookupByLibrary.simpleMessage(
+      "السجل والمتابعة",
+    ),
+    "guaranteeIdentifier": MessageLookupByLibrary.simpleMessage(
+      "رقم / معرف المستند:",
+    ),
+    "guaranteeIdentifierInvalid": MessageLookupByLibrary.simpleMessage(
+      "أدخل معرف مستند صالحاً.",
+    ),
+    "guaranteeInUse": MessageLookupByLibrary.simpleMessage("جارٍ"),
+    "guaranteeInquire": MessageLookupByLibrary.simpleMessage(
+      "الاستعلام عن المستند",
+    ),
+    "guaranteeLoanNumber": MessageLookupByLibrary.simpleMessage(
+      "رقم ملف القرض:",
+    ),
+    "guaranteeManualAction": MessageLookupByLibrary.simpleMessage(
+      "إدخال البيانات يدوياً",
+    ),
+    "guaranteeManualTitle": MessageLookupByLibrary.simpleMessage(
+      "إدخال المستند يدوياً",
+    ),
+    "guaranteeMissing": MessageLookupByLibrary.simpleMessage("لم تجد مستندك؟"),
+    "guaranteeNotEligible": MessageLookupByLibrary.simpleMessage(
+      "هذا المستند غير مؤهل للإرجاع حالياً.",
+    ),
+    "guaranteeNote": MessageLookupByLibrary.simpleMessage("سند لأمر إلكتروني"),
+    "guaranteeReadyIntro": MessageLookupByLibrary.simpleMessage(
+      "تظهر أدناه مستندات الضمان التي انتهى التزامها أو تم تحريرها. يمكنك تحديد مستند أو أكثر لطلب إرجاعها أو تحريرها.",
+    ),
+    "guaranteeReadyList": MessageLookupByLibrary.simpleMessage(
+      "مستندات الضمان القابلة للإرجاع:",
+    ),
+    "guaranteeReadyTab": MessageLookupByLibrary.simpleMessage("جاهزة للإرجاع"),
+    "guaranteeReceipt": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال طلب إرجاع مستند الضمان. يمكنك متابعة حالته في «طلباتي».",
+    ),
+    "guaranteeRejected": MessageLookupByLibrary.simpleMessage("مرفوض"),
+    "guaranteeReports": MessageLookupByLibrary.simpleMessage("عرض طلباتي"),
+    "guaranteeReturnable": MessageLookupByLibrary.simpleMessage("قابل للإرجاع"),
+    "guaranteeReturned": MessageLookupByLibrary.simpleMessage("تم الإرجاع"),
+    "guaranteeSayadHint": MessageLookupByLibrary.simpleMessage(
+      "أدخل معرف صياد المكون من 16 رقماً",
+    ),
+    "guaranteeSayadLabel": MessageLookupByLibrary.simpleMessage("معرف صياد*"),
+    "guaranteeStatus": MessageLookupByLibrary.simpleMessage("الحالة:"),
+    "guaranteeSubmitManual": MessageLookupByLibrary.simpleMessage(
+      "إرسال لمراجعة المختص",
+    ),
+    "guaranteeSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال طلبك بنجاح.",
+    ),
+    "guaranteeTitle": MessageLookupByLibrary.simpleMessage(
+      "إدارة مستندات الضمان",
+    ),
+    "guaranteeTreasuryHint": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقم خزينة السند",
+    ),
+    "guaranteeTreasuryLabel": MessageLookupByLibrary.simpleMessage(
+      "رقم خزينة السند*",
+    ),
+    "guaranteeType": MessageLookupByLibrary.simpleMessage("نوع المستند:"),
+    "guaranteeUnderReview": MessageLookupByLibrary.simpleMessage(
+      "قيد المراجعة",
+    ),
     "guestServices": MessageLookupByLibrary.simpleMessage(
       "خدمات لا تتطلب تسجيل الدخول",
     ),

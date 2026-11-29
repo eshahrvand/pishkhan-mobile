@@ -1190,6 +1190,104 @@ class MessageLookup extends MessageLookupByLibrary {
       "مجموع مبلغ (ریال)",
     ),
     "giftBalanceTransferTo": MessageLookupByLibrary.simpleMessage("انتقال به"),
+    "guaranteeActiveIntro": MessageLookupByLibrary.simpleMessage(
+      "اسنادی که وام آن‌ها هنوز در جریان است و هنوز قابل عودت نیستند.",
+    ),
+    "guaranteeActiveTab": MessageLookupByLibrary.simpleMessage(
+      "اسناد وام‌های فعال",
+    ),
+    "guaranteeCheque": MessageLookupByLibrary.simpleMessage("چک صیادی"),
+    "guaranteeClearIdentifier": MessageLookupByLibrary.simpleMessage(
+      "پاک کردن شناسه سند",
+    ),
+    "guaranteeDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "اطلاعات سند ضمانتی",
+    ),
+    "guaranteeDigitalNote": MessageLookupByLibrary.simpleMessage(
+      "سفته دیجیتال",
+    ),
+    "guaranteeEdit": MessageLookupByLibrary.simpleMessage("ویرایش سند"),
+    "guaranteeElectronicCheque": MessageLookupByLibrary.simpleMessage(
+      "چک الکترونیک",
+    ),
+    "guaranteeEligible": MessageLookupByLibrary.simpleMessage(
+      "سند قابل عودت می‌باشد.",
+    ),
+    "guaranteeEmpty": MessageLookupByLibrary.simpleMessage(
+      "در حال حاضر سند ضمانتی آزاد شده‌ای موجود نیست.",
+    ),
+    "guaranteeEmptyIntro": MessageLookupByLibrary.simpleMessage(
+      "اسناد ضمانتی واجد شرایط عودت در ادامه فهرست شده‌اند. برای ثبت درخواست عودت، سند خود را انتخاب کنید.",
+    ),
+    "guaranteeHistoryTab": MessageLookupByLibrary.simpleMessage(
+      "تاریخچه و پیگیری",
+    ),
+    "guaranteeIdentifier": MessageLookupByLibrary.simpleMessage(
+      "شماره / شناسه سند:",
+    ),
+    "guaranteeIdentifierInvalid": MessageLookupByLibrary.simpleMessage(
+      "شناسه معتبر سند را وارد کنید.",
+    ),
+    "guaranteeInUse": MessageLookupByLibrary.simpleMessage("در جریان"),
+    "guaranteeInquire": MessageLookupByLibrary.simpleMessage(
+      "استعلام و بررسی سند",
+    ),
+    "guaranteeLoanNumber": MessageLookupByLibrary.simpleMessage(
+      "شماره پرونده وام:",
+    ),
+    "guaranteeManualAction": MessageLookupByLibrary.simpleMessage(
+      "ثبت دستی مشخصات",
+    ),
+    "guaranteeManualTitle": MessageLookupByLibrary.simpleMessage(
+      "ثبت دستی سند",
+    ),
+    "guaranteeMissing": MessageLookupByLibrary.simpleMessage(
+      "سند خود را در لیست پیدا نکردید؟",
+    ),
+    "guaranteeNotEligible": MessageLookupByLibrary.simpleMessage(
+      "این سند در حال حاضر قابل عودت نیست.",
+    ),
+    "guaranteeNote": MessageLookupByLibrary.simpleMessage("سفته الکترونیکی"),
+    "guaranteeReadyIntro": MessageLookupByLibrary.simpleMessage(
+      "مشتری گرامی، لیست اسناد ضمانتی (چک و سفته الکترونیک) که تعهد آن‌ها پایان یافته یا آزاد شده‌اند در زیر نمایش داده می‌شود. می‌توانید سند یا اسناد مدنظر خود را انتخاب کرده و درخواست عودت یا آزادسازی ثبت نمایید.",
+    ),
+    "guaranteeReadyList": MessageLookupByLibrary.simpleMessage(
+      "لیست اسناد ضمانتی قابل عودت:",
+    ),
+    "guaranteeReadyTab": MessageLookupByLibrary.simpleMessage("آماده عودت"),
+    "guaranteeReceipt": MessageLookupByLibrary.simpleMessage(
+      "درخواست عودت سند ضمانتی شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+    ),
+    "guaranteeRejected": MessageLookupByLibrary.simpleMessage("رد شده"),
+    "guaranteeReports": MessageLookupByLibrary.simpleMessage(
+      "مشاهده درخواست‌های من",
+    ),
+    "guaranteeReturnable": MessageLookupByLibrary.simpleMessage("قابل عودت"),
+    "guaranteeReturned": MessageLookupByLibrary.simpleMessage("عودت شده"),
+    "guaranteeSayadHint": MessageLookupByLibrary.simpleMessage(
+      "شناسه صیاد ۱۶ رقمی را وارد کنید",
+    ),
+    "guaranteeSayadLabel": MessageLookupByLibrary.simpleMessage("شناسه صیاد*"),
+    "guaranteeStatus": MessageLookupByLibrary.simpleMessage("وضعیت:"),
+    "guaranteeSubmitManual": MessageLookupByLibrary.simpleMessage(
+      "ثبت و ارسال جهت بررسی کارشناس",
+    ),
+    "guaranteeSuccess": MessageLookupByLibrary.simpleMessage(
+      "درخواست شما با موفقیت ثبت شد.",
+    ),
+    "guaranteeTitle": MessageLookupByLibrary.simpleMessage(
+      "مدیریت اسناد ضمانتی",
+    ),
+    "guaranteeTreasuryHint": MessageLookupByLibrary.simpleMessage(
+      "شماره خزانه‌داری سفته را وارد کنید",
+    ),
+    "guaranteeTreasuryLabel": MessageLookupByLibrary.simpleMessage(
+      "شماره خزانه‌داری سفته*",
+    ),
+    "guaranteeType": MessageLookupByLibrary.simpleMessage("نوع سند:"),
+    "guaranteeUnderReview": MessageLookupByLibrary.simpleMessage(
+      "در حال بررسی",
+    ),
     "guestServices": MessageLookupByLibrary.simpleMessage(
       "خدمات بدون نیاز به لاگین",
     ),

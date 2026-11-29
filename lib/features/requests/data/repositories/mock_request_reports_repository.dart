@@ -25,13 +25,16 @@ class MockRequestReportsRepository implements RequestReportsRepository {
         for (final request
             in submittedRequests?.records ?? <SubmittedRequest>[])
           if ((request.serviceId == 'loan-defer' ||
-                  request.serviceId == 'loan-correct-installments') &&
+                  request.serviceId == 'loan-correct-installments' ||
+                  request.serviceId == 'loan-guarantee-documents') &&
               !knownIds.contains(request.trackingId))
             RequestReport(
               trackingId: request.trackingId,
-              type: request.serviceId == 'loan-defer'
-                  ? ReportRequestType.loanDeferral
-                  : ReportRequestType.loanCorrection,
+              type: switch (request.serviceId) {
+                'loan-defer' => ReportRequestType.loanDeferral,
+                'loan-correct-installments' => ReportRequestType.loanCorrection,
+                _ => ReportRequestType.guaranteeReturn,
+              },
               createdAt: request.createdAt,
               status: request.isCancelled
                   ? ReportRequestStatus.cancelled

@@ -62,7 +62,8 @@ enum DashboardService {
   jobInformation('identity-occupation'),
   addresses('identity-addresses'),
   changePhone('identity-phone'),
-  requests('requests-list');
+  requests('requests-list'),
+  guaranteeDocuments('loan-guarantee-documents');
 
   const DashboardService(this.id);
   final String id;
@@ -100,6 +101,7 @@ enum DashboardService {
     estimate,
     deferLoan,
     correctInstallments,
+    guaranteeDocuments,
     loanDeposit,
   ];
   static const deposits = [
@@ -185,6 +187,7 @@ enum DashboardService {
     addresses => S.current.dashboardAddresses,
     changePhone => S.current.dashboardChangePhone,
     requests => S.current.dashboardRequests,
+    guaranteeDocuments => S.current.guaranteeTitle,
   };
 
   String catalogLabel() => switch (this) {
@@ -217,6 +220,7 @@ enum DashboardService {
       '${AppConstants.baseImage}dashboard_catalog_loan_deposit.svg',
     blockDeposit => '${AppConstants.baseImage}dashboard_catalog_agent.svg',
     requests => '${AppConstants.baseImage}dashboard_catalog_requests.svg',
+    guaranteeDocuments => '${AppConstants.baseImage}loan_request_cheque.svg',
     assistant => '${AppConstants.baseImage}dashboard_assistant_star.svg',
     _ => '${AppConstants.baseImage}dashboard_catalog_more.svg',
   };

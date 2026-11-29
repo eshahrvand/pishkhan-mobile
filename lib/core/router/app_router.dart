@@ -1,3 +1,4 @@
+import 'package:pishkhan_mobile/features/loans/presentation/guarantee_documents/screens/guarantee_documents_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/correction/screens/loan_correction_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/deferral/screens/loan_deferral_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/request/screens/loan_request_screen.dart';
@@ -115,6 +116,10 @@ GoRouter createAppRouter({
       ),
 
       // Modern banking: feature screens own their Providers and dependencies.
+      GoRoute(
+        path: AppRoutes.guaranteeDocuments,
+        builder: (context, state) => const GuaranteeDocumentsScreen(),
+      ),
       GoRoute(
         path: AppRoutes.loanCorrection,
         builder: (context, state) => LoanCorrectionScreen(

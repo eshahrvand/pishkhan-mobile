@@ -1234,6 +1234,108 @@ class MessageLookup extends MessageLookupByLibrary {
     "giftBalanceTransferTo": MessageLookupByLibrary.simpleMessage(
       "Transfer to",
     ),
+    "guaranteeActiveIntro": MessageLookupByLibrary.simpleMessage(
+      "These documents secure active loans and are not yet eligible for return.",
+    ),
+    "guaranteeActiveTab": MessageLookupByLibrary.simpleMessage(
+      "Active loan documents",
+    ),
+    "guaranteeCheque": MessageLookupByLibrary.simpleMessage("Sayad cheque"),
+    "guaranteeClearIdentifier": MessageLookupByLibrary.simpleMessage(
+      "Clear document identifier",
+    ),
+    "guaranteeDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Guarantee document information",
+    ),
+    "guaranteeDigitalNote": MessageLookupByLibrary.simpleMessage(
+      "Digital note",
+    ),
+    "guaranteeEdit": MessageLookupByLibrary.simpleMessage("Edit document"),
+    "guaranteeElectronicCheque": MessageLookupByLibrary.simpleMessage(
+      "Electronic cheque",
+    ),
+    "guaranteeEligible": MessageLookupByLibrary.simpleMessage(
+      "The document is eligible for return.",
+    ),
+    "guaranteeEmpty": MessageLookupByLibrary.simpleMessage(
+      "No released guarantee documents are available.",
+    ),
+    "guaranteeEmptyIntro": MessageLookupByLibrary.simpleMessage(
+      "Eligible guarantee documents are listed below. Select a document to request its return.",
+    ),
+    "guaranteeHistoryTab": MessageLookupByLibrary.simpleMessage(
+      "History and tracking",
+    ),
+    "guaranteeIdentifier": MessageLookupByLibrary.simpleMessage(
+      "Document number / ID:",
+    ),
+    "guaranteeIdentifierInvalid": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid document identifier.",
+    ),
+    "guaranteeInUse": MessageLookupByLibrary.simpleMessage("In progress"),
+    "guaranteeInquire": MessageLookupByLibrary.simpleMessage("Check document"),
+    "guaranteeLoanNumber": MessageLookupByLibrary.simpleMessage(
+      "Loan case number:",
+    ),
+    "guaranteeManualAction": MessageLookupByLibrary.simpleMessage(
+      "Enter details manually",
+    ),
+    "guaranteeManualTitle": MessageLookupByLibrary.simpleMessage(
+      "Manual document entry",
+    ),
+    "guaranteeMissing": MessageLookupByLibrary.simpleMessage(
+      "Cannot find your document?",
+    ),
+    "guaranteeNotEligible": MessageLookupByLibrary.simpleMessage(
+      "This document is not currently eligible for return.",
+    ),
+    "guaranteeNote": MessageLookupByLibrary.simpleMessage(
+      "Electronic promissory note",
+    ),
+    "guaranteeReadyIntro": MessageLookupByLibrary.simpleMessage(
+      "Guarantee documents whose obligations have ended or which have been released are listed below. Select one or more documents to request their return or release.",
+    ),
+    "guaranteeReadyList": MessageLookupByLibrary.simpleMessage(
+      "Guarantee documents eligible for return:",
+    ),
+    "guaranteeReadyTab": MessageLookupByLibrary.simpleMessage(
+      "Ready for return",
+    ),
+    "guaranteeReceipt": MessageLookupByLibrary.simpleMessage(
+      "Your guarantee document return request was submitted. You can follow its status in My requests.",
+    ),
+    "guaranteeRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
+    "guaranteeReports": MessageLookupByLibrary.simpleMessage(
+      "View my requests",
+    ),
+    "guaranteeReturnable": MessageLookupByLibrary.simpleMessage("Returnable"),
+    "guaranteeReturned": MessageLookupByLibrary.simpleMessage("Returned"),
+    "guaranteeSayadHint": MessageLookupByLibrary.simpleMessage(
+      "Enter the 16-digit Sayad identifier",
+    ),
+    "guaranteeSayadLabel": MessageLookupByLibrary.simpleMessage(
+      "Sayad identifier*",
+    ),
+    "guaranteeStatus": MessageLookupByLibrary.simpleMessage("Status:"),
+    "guaranteeSubmitManual": MessageLookupByLibrary.simpleMessage(
+      "Submit for expert review",
+    ),
+    "guaranteeSuccess": MessageLookupByLibrary.simpleMessage(
+      "Your request was submitted successfully.",
+    ),
+    "guaranteeTitle": MessageLookupByLibrary.simpleMessage(
+      "Guarantee documents",
+    ),
+    "guaranteeTreasuryHint": MessageLookupByLibrary.simpleMessage(
+      "Enter the note treasury number",
+    ),
+    "guaranteeTreasuryLabel": MessageLookupByLibrary.simpleMessage(
+      "Promissory note treasury number*",
+    ),
+    "guaranteeType": MessageLookupByLibrary.simpleMessage("Document type:"),
+    "guaranteeUnderReview": MessageLookupByLibrary.simpleMessage(
+      "Under review",
+    ),
     "guestServices": MessageLookupByLibrary.simpleMessage(
       "Services available without signing in",
     ),

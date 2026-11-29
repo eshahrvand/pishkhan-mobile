@@ -24,7 +24,7 @@ class LoanDeferralCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LoanSelectionCard(
-      loanNumber: loan.number,
+      title: loan.number,
       selected: selected,
       onSelected: onSelected,
       onDetails: onDetails,

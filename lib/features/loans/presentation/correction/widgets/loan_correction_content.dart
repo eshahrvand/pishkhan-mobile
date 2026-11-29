@@ -1,3 +1,5 @@
+import '../../shared/widgets/loan_empty_documents_illustration.dart';
+
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -71,44 +73,7 @@ class LoanCorrectionContent extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Column(
               children: [
-                const SizedBox(
-                  width: 142.308,
-                  height: 120.257,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        left: 48.88,
-                        top: .41,
-                        child: AvpImage(
-                          image:
-                              '${AppConstants.baseImage}loan_correction_empty_a.svg',
-                          width: 31.7849,
-                          height: 25.4587,
-                        ),
-                      ),
-                      Positioned(
-                        left: 0,
-                        top: 0,
-                        child: AvpImage(
-                          image:
-                              '${AppConstants.baseImage}loan_correction_empty_b.svg',
-                          width: 142.308,
-                          height: 90.0734,
-                        ),
-                      ),
-                      Positioned(
-                        left: 24.34,
-                        top: 31.56,
-                        child: AvpImage(
-                          image:
-                              '${AppConstants.baseImage}loan_correction_empty_c.svg',
-                          width: 93.6276,
-                          height: 88.6971,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                const LoanEmptyDocumentsIllustration(),
                 const SizedBox(height: 10),
                 Text(
                   S.current.loanCorrectionEmpty,

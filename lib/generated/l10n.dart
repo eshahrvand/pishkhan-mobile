@@ -11024,6 +11024,391 @@ class S {
       args: [],
     );
   }
+
+  /// `مدیریت اسناد ضمانتی`
+  String get guaranteeTitle {
+    return Intl.message(
+      'مدیریت اسناد ضمانتی',
+      name: 'guaranteeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `آماده عودت`
+  String get guaranteeReadyTab {
+    return Intl.message(
+      'آماده عودت',
+      name: 'guaranteeReadyTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اسناد وام‌های فعال`
+  String get guaranteeActiveTab {
+    return Intl.message(
+      'اسناد وام‌های فعال',
+      name: 'guaranteeActiveTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخچه و پیگیری`
+  String get guaranteeHistoryTab {
+    return Intl.message(
+      'تاریخچه و پیگیری',
+      name: 'guaranteeHistoryTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اسناد ضمانتی واجد شرایط عودت در ادامه فهرست شده‌اند. برای ثبت درخواست عودت، سند خود را انتخاب کنید.`
+  String get guaranteeEmptyIntro {
+    return Intl.message(
+      'اسناد ضمانتی واجد شرایط عودت در ادامه فهرست شده‌اند. برای ثبت درخواست عودت، سند خود را انتخاب کنید.',
+      name: 'guaranteeEmptyIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مشتری گرامی، لیست اسناد ضمانتی (چک و سفته الکترونیک) که تعهد آن‌ها پایان یافته یا آزاد شده‌اند در زیر نمایش داده می‌شود. می‌توانید سند یا اسناد مدنظر خود را انتخاب کرده و درخواست عودت یا آزادسازی ثبت نمایید.`
+  String get guaranteeReadyIntro {
+    return Intl.message(
+      'مشتری گرامی، لیست اسناد ضمانتی (چک و سفته الکترونیک) که تعهد آن‌ها پایان یافته یا آزاد شده‌اند در زیر نمایش داده می‌شود. می‌توانید سند یا اسناد مدنظر خود را انتخاب کرده و درخواست عودت یا آزادسازی ثبت نمایید.',
+      name: 'guaranteeReadyIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لیست اسناد ضمانتی قابل عودت:`
+  String get guaranteeReadyList {
+    return Intl.message(
+      'لیست اسناد ضمانتی قابل عودت:',
+      name: 'guaranteeReadyList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اسنادی که وام آن‌ها هنوز در جریان است و هنوز قابل عودت نیستند.`
+  String get guaranteeActiveIntro {
+    return Intl.message(
+      'اسنادی که وام آن‌ها هنوز در جریان است و هنوز قابل عودت نیستند.',
+      name: 'guaranteeActiveIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در حال حاضر سند ضمانتی آزاد شده‌ای موجود نیست.`
+  String get guaranteeEmpty {
+    return Intl.message(
+      'در حال حاضر سند ضمانتی آزاد شده‌ای موجود نیست.',
+      name: 'guaranteeEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سند خود را در لیست پیدا نکردید؟`
+  String get guaranteeMissing {
+    return Intl.message(
+      'سند خود را در لیست پیدا نکردید؟',
+      name: 'guaranteeMissing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ثبت دستی مشخصات`
+  String get guaranteeManualAction {
+    return Intl.message(
+      'ثبت دستی مشخصات',
+      name: 'guaranteeManualAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ثبت دستی سند`
+  String get guaranteeManualTitle {
+    return Intl.message(
+      'ثبت دستی سند',
+      name: 'guaranteeManualTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع سند:`
+  String get guaranteeType {
+    return Intl.message('نوع سند:', name: 'guaranteeType', desc: '', args: []);
+  }
+
+  /// `چک صیادی`
+  String get guaranteeCheque {
+    return Intl.message(
+      'چک صیادی',
+      name: 'guaranteeCheque',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `چک الکترونیک`
+  String get guaranteeElectronicCheque {
+    return Intl.message(
+      'چک الکترونیک',
+      name: 'guaranteeElectronicCheque',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سفته الکترونیکی`
+  String get guaranteeNote {
+    return Intl.message(
+      'سفته الکترونیکی',
+      name: 'guaranteeNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سفته دیجیتال`
+  String get guaranteeDigitalNote {
+    return Intl.message(
+      'سفته دیجیتال',
+      name: 'guaranteeDigitalNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شناسه صیاد*`
+  String get guaranteeSayadLabel {
+    return Intl.message(
+      'شناسه صیاد*',
+      name: 'guaranteeSayadLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شناسه صیاد ۱۶ رقمی را وارد کنید`
+  String get guaranteeSayadHint {
+    return Intl.message(
+      'شناسه صیاد ۱۶ رقمی را وارد کنید',
+      name: 'guaranteeSayadHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره خزانه‌داری سفته*`
+  String get guaranteeTreasuryLabel {
+    return Intl.message(
+      'شماره خزانه‌داری سفته*',
+      name: 'guaranteeTreasuryLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره خزانه‌داری سفته را وارد کنید`
+  String get guaranteeTreasuryHint {
+    return Intl.message(
+      'شماره خزانه‌داری سفته را وارد کنید',
+      name: 'guaranteeTreasuryHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شناسه معتبر سند را وارد کنید.`
+  String get guaranteeIdentifierInvalid {
+    return Intl.message(
+      'شناسه معتبر سند را وارد کنید.',
+      name: 'guaranteeIdentifierInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پاک کردن شناسه سند`
+  String get guaranteeClearIdentifier {
+    return Intl.message(
+      'پاک کردن شناسه سند',
+      name: 'guaranteeClearIdentifier',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره / شناسه سند:`
+  String get guaranteeIdentifier {
+    return Intl.message(
+      'شماره / شناسه سند:',
+      name: 'guaranteeIdentifier',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره پرونده وام:`
+  String get guaranteeLoanNumber {
+    return Intl.message(
+      'شماره پرونده وام:',
+      name: 'guaranteeLoanNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وضعیت:`
+  String get guaranteeStatus {
+    return Intl.message('وضعیت:', name: 'guaranteeStatus', desc: '', args: []);
+  }
+
+  /// `در حال بررسی`
+  String get guaranteeUnderReview {
+    return Intl.message(
+      'در حال بررسی',
+      name: 'guaranteeUnderReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قابل عودت`
+  String get guaranteeReturnable {
+    return Intl.message(
+      'قابل عودت',
+      name: 'guaranteeReturnable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عودت شده`
+  String get guaranteeReturned {
+    return Intl.message(
+      'عودت شده',
+      name: 'guaranteeReturned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رد شده`
+  String get guaranteeRejected {
+    return Intl.message(
+      'رد شده',
+      name: 'guaranteeRejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در جریان`
+  String get guaranteeInUse {
+    return Intl.message('در جریان', name: 'guaranteeInUse', desc: '', args: []);
+  }
+
+  /// `ویرایش سند`
+  String get guaranteeEdit {
+    return Intl.message(
+      'ویرایش سند',
+      name: 'guaranteeEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `استعلام و بررسی سند`
+  String get guaranteeInquire {
+    return Intl.message(
+      'استعلام و بررسی سند',
+      name: 'guaranteeInquire',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سند قابل عودت می‌باشد.`
+  String get guaranteeEligible {
+    return Intl.message(
+      'سند قابل عودت می‌باشد.',
+      name: 'guaranteeEligible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `این سند در حال حاضر قابل عودت نیست.`
+  String get guaranteeNotEligible {
+    return Intl.message(
+      'این سند در حال حاضر قابل عودت نیست.',
+      name: 'guaranteeNotEligible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ثبت و ارسال جهت بررسی کارشناس`
+  String get guaranteeSubmitManual {
+    return Intl.message(
+      'ثبت و ارسال جهت بررسی کارشناس',
+      name: 'guaranteeSubmitManual',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست شما با موفقیت ثبت شد.`
+  String get guaranteeSuccess {
+    return Intl.message(
+      'درخواست شما با موفقیت ثبت شد.',
+      name: 'guaranteeSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست عودت سند ضمانتی شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String get guaranteeReceipt {
+    return Intl.message(
+      'درخواست عودت سند ضمانتی شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'guaranteeReceipt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مشاهده درخواست‌های من`
+  String get guaranteeReports {
+    return Intl.message(
+      'مشاهده درخواست‌های من',
+      name: 'guaranteeReports',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اطلاعات سند ضمانتی`
+  String get guaranteeDetailsTitle {
+    return Intl.message(
+      'اطلاعات سند ضمانتی',
+      name: 'guaranteeDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -9,25 +9,39 @@ import '../../request/widgets/loan_text_link.dart';
 class LoanSelectionCard extends StatelessWidget {
   const LoanSelectionCard({
     super.key,
-    required this.loanNumber,
+    required this.title,
     required this.selected,
-    required this.selection,
+    this.selection,
+    this.leadingIcon = const AvpImage(
+      image: '${AppConstants.baseImage}loan_request_coins.svg',
+      width: 18,
+      height: 18,
+    ),
+    this.titleDirection = TextDirection.ltr,
+    this.trailingAction,
+    this.dividerAsset = '${AppConstants.baseImage}loan_deferral_divider.svg',
+    this.borderRadius = AppRadius.borderSm,
     required this.child,
-    required this.onSelected,
+    this.onSelected,
     required this.onDetails,
   });
-  final String loanNumber;
+  final String title;
+  final TextDirection titleDirection;
+  final Widget? trailingAction;
+  final String dividerAsset;
+  final BorderRadius borderRadius;
   final bool selected;
-  final Widget selection;
+  final Widget? selection;
+  final Widget? leadingIcon;
   final Widget child;
-  final VoidCallback onSelected;
+  final VoidCallback? onSelected;
   final VoidCallback onDetails;
   @override
   Widget build(BuildContext context) {
     return Material(
       color: context.colors.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: AppRadius.borderSm,
+        borderRadius: borderRadius,
         side: BorderSide(
           color: selected
               ? context.colors.primary
@@ -39,20 +53,22 @@ class LoanSelectionCard extends StatelessWidget {
         hoverColor: Colors.transparent,
         highlightColor: Colors.transparent,
         splashFactory: NoSplash.splashFactory,
-        borderRadius: AppRadius.borderSm,
+        borderRadius: borderRadius,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: 28,
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: selection,
+              if (selection != null) ...[
+                SizedBox(
+                  width: 28,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: selection,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
+                const SizedBox(width: 8),
+              ],
               Expanded(
                 child: Column(
                   children: [
@@ -60,17 +76,14 @@ class LoanSelectionCard extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 22),
                       child: Row(
                         children: [
-                          const AvpImage(
-                            image:
-                                '${AppConstants.baseImage}loan_request_coins.svg',
-                            width: 18,
-                            height: 18,
-                          ),
-                          const SizedBox(width: 4),
+                          if (leadingIcon != null) ...[
+                            leadingIcon!,
+                            const SizedBox(width: 4),
+                          ],
                           Expanded(
                             child: Text(
-                              loanNumber,
-                              textDirection: TextDirection.ltr,
+                              title,
+                              textDirection: titleDirection,
                               textAlign: TextAlign.right,
                               style: AppTypography.bodySmall.copyWith(
                                 fontWeight: FontWeight.w600,
@@ -79,20 +92,20 @@ class LoanSelectionCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 10),
-                          LoanTextLink(
-                            label: S.current.loanRequestDetails,
-                            onPressed: onDetails,
-                            showArrow: false,
-                          ),
+                          trailingAction ??
+                              LoanTextLink(
+                                label: S.current.loanRequestDetails,
+                                onPressed: onDetails,
+                                showArrow: false,
+                              ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const AvpImage(
-                      image:
-                          '${AppConstants.baseImage}loan_deferral_divider.svg',
+                    AvpImage(
+                      image: dividerAsset,
                       width: double.infinity,
-                      height: .5,
+                      height: 1,
                     ),
                     const SizedBox(height: 8),
                     child,

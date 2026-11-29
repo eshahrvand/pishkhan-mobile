@@ -12,6 +12,7 @@ enum ReportRequestType {
   onSiteTransfer,
   loanDeferral,
   loanCorrection,
+  guaranteeReturn,
 }
 
 enum ReportRequestStatus {

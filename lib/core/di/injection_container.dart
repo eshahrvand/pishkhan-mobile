@@ -1,3 +1,6 @@
+import 'package:pishkhan_mobile/features/loans/domain/repositories/guarantee_documents_repository.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_guarantee_documents_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/guarantee_documents_usecase.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/loan_correction_repository.dart';
 import 'package:pishkhan_mobile/features/loans/data/repositories/mock_loan_correction_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/loan_correction_usecase.dart';
@@ -99,6 +102,25 @@ void configureDependencies({GetIt? container}) {
   final dependencies = container ?? getIt;
   dependencies.registerLazySingleton<SubmittedRequestStore>(
     SubmittedRequestStore.new,
+  );
+  dependencies.registerLazySingleton<GuaranteeDocumentsRepository>(
+    () =>
+        MockGuaranteeDocumentsRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<FetchGuaranteeDocumentsUseCase>(
+    () => FetchGuaranteeDocumentsUseCase(
+      dependencies<GuaranteeDocumentsRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<InquireGuaranteeDocumentUseCase>(
+    () => InquireGuaranteeDocumentUseCase(
+      dependencies<GuaranteeDocumentsRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<SubmitGuaranteeReturnUseCase>(
+    () => SubmitGuaranteeReturnUseCase(
+      dependencies<GuaranteeDocumentsRepository>(),
+    ),
   );
   dependencies.registerLazySingleton<LoanCorrectionRepository>(
     () => MockLoanCorrectionRepository(

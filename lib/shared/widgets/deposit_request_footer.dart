@@ -1,3 +1,5 @@
+import 'request_terms_consent.dart';
+
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:pishkhan_mobile/generated/l10n.dart';
@@ -38,46 +40,12 @@ class DepositRequestFooter extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: context.colors.surface,
-              borderRadius: AppRadius.borderSm,
-            ),
-            child: Row(
-              children: [
-                AppCheckbox(
-                  value: termsAccepted,
-                  size: AppCheckboxSize.md,
-                  onChanged: onTermsChanged,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Wrap(
-                    children: [
-                      InkWell(
-                        onTap: onTermsRequested,
-                        child: Text(
-                          termsLabel ?? S.current.issuanceTerms,
-                          style: certificateLabelStyle(context).copyWith(
-                            color: context.colors.primaryHover,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        ' ${termsPrompt ?? S.current.issuanceTermsPrompt}',
-                        style: certificateLabelStyle(context).copyWith(
-                          color: context.colors.textPrimary,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+          RequestTermsConsent(
+            termsAccepted: termsAccepted,
+            onTermsChanged: onTermsChanged,
+            onTermsRequested: onTermsRequested,
+            termsLabel: termsLabel,
+            termsPrompt: termsPrompt,
           ),
           const SizedBox(height: 16),
           if (errorText != null) ...[

@@ -22,7 +22,7 @@ class LoanCorrectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LoanSelectionCard(
-      loanNumber: payment.loan.number,
+      title: payment.loan.number,
       selected: selected,
       selection: AppCheckbox(
         value: selected,

@@ -11,6 +11,7 @@ String validatedReturnLocation(String? location) {
     AppRoutes.loanEstimate,
     AppRoutes.loanDeferral,
     AppRoutes.loanCorrection,
+    AppRoutes.guaranteeDocuments,
     AppRoutes.blockCard,
     AppRoutes.unblockCard,
     AppRoutes.walletOverview,

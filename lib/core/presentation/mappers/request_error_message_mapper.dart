@@ -42,6 +42,14 @@ String getRequestErrorMessage(Failure failure) {
       return 'حداقل یک شغل باید باقی بماند.';
     case 'proxy.already-registered':
       return 'این نمایندگی قبلاً ثبت شده است.';
+    case 'guarantee.document.not_found':
+      return 'سند موردنظر یافت نشد. شناسه سند را بررسی کنید.';
+    case 'guarantee.inquiry.expired':
+      return 'اعتبار استعلام تمام شده است. سند را دوباره استعلام بگیرید.';
+    case 'guarantee.request.unavailable':
+      return 'این سند در حال حاضر شرایط ثبت درخواست عودت را ندارد.';
+    case 'guarantee.request.identity_changed':
+      return 'مشخصات درخواست تغییر کرده است. دوباره تلاش کنید.';
     case 'password.request.ineligible':
       return 'شرایط ثبت این درخواست فراهم نیست.';
     case final code when code.startsWith('network.'):
