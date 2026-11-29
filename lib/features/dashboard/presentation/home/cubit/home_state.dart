@@ -13,11 +13,11 @@ abstract class HomeState with _$HomeState {
     DashboardService? pickedService,
     @Default(true) bool enableAnimations,
     @Default('') String drawerQuery,
-    @Default(<DashboardDrawerGroup>[]) List<DashboardDrawerGroup> drawerGroups,
+    @Default(false) bool isDrawerOpen,
+    @Default(dashboardDrawerGroups) List<DashboardDrawerGroup> drawerGroups,
     DashboardDrawerSection? expandedDrawerSection,
     @Default(DashboardDrawerSection.home)
     DashboardDrawerSection selectedDrawerSection,
-    DashboardDrawerSelection? drawerSelection,
     @Default('') String prompt,
     String? submittedPrompt,
     @Default(false) bool canSubmitPrompt,

@@ -124,6 +124,7 @@ class AppDrawer extends StatelessWidget {
     this.logo,
     this.searchHint = 'جستجو',
     this.searchController,
+    this.scrollController,
     this.onSearchChanged,
     this.scrimColor,
   });
@@ -140,6 +141,7 @@ class AppDrawer extends StatelessWidget {
   final Widget? logo;
   final String searchHint;
   final TextEditingController? searchController;
+  final ScrollController? scrollController;
   final ValueChanged<String>? onSearchChanged;
   final Color? scrimColor;
 
@@ -195,6 +197,7 @@ class AppDrawer extends StatelessWidget {
                               onSearchChanged: onSearchChanged,
                               onSubItemSelected: onSubItemSelected,
                               searchController: searchController,
+                              scrollController: scrollController,
                               searchHint: searchHint,
                               selectedItemId: selectedItemId,
                               selectedSubItemId: selectedSubItemId,

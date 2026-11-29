@@ -116,27 +116,26 @@ void main() {
     expect(cubit.state.drawerGroups, isEmpty);
     cubit.updateDrawerSearchQuery('');
     expect(cubit.state.drawerGroups.length, 10);
-    final pendingEffect = cubit.state.effect;
     cubit.selectDrawerService(DashboardService.issue);
-    expect(cubit.state.effect, pendingEffect);
-    cubit.applyDrawerSelection(cubit.state.drawerSelection);
+    expect(cubit.state.isDrawerOpen, isFalse);
     expect(
       (cubit.state.effect as HomeServiceRequested).serviceId,
       'card-issue',
     );
     cubit.requestMenu();
-    expect(cubit.state.drawerSelection, isNull);
+    expect(cubit.state.isDrawerOpen, isTrue);
     final pendingMenuEffect = cubit.state.effect;
-    cubit.applyDrawerSelection(null);
+    cubit.closeDrawer();
+    expect(cubit.state.isDrawerOpen, isFalse);
     expect(cubit.state.effect, pendingMenuEffect);
     cubit.selectTab(AppPrimaryTab.loans);
     cubit.requestMenu();
     cubit.selectDrawerSection(DashboardDrawerSection.home);
-    cubit.applyDrawerSelection(cubit.state.drawerSelection);
+    expect(cubit.state.isDrawerOpen, isFalse);
     expect(cubit.state.selectedTab, AppPrimaryTab.dashboard);
     cubit.requestMenu();
     cubit.selectDrawerSection(DashboardDrawerSection.requests);
-    cubit.applyDrawerSelection(cubit.state.drawerSelection);
+    expect(cubit.state.isDrawerOpen, isFalse);
     expect(
       (cubit.state.effect as HomeServiceRequested).serviceId,
       'requests-list',

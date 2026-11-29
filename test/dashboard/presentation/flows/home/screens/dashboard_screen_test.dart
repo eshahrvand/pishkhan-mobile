@@ -39,6 +39,7 @@ void main() {
     ValueChanged<String>? onService,
     ValueChanged<String>? onPrompt,
     double textScale = 1,
+    AssetBundle? assetBundle,
   }) => TestRouterApp(
     locale: const Locale('fa'),
     supportedLocales: S.delegate.supportedLocales,
@@ -52,7 +53,10 @@ void main() {
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context)
           .copyWith(textScaler: TextScaler.linear(textScale)),
-      child: child!,
+      child: DefaultAssetBundle(
+        bundle: assetBundle ?? rootBundle,
+        child: child!,
+      ),
     ),
     home: dashboardScope(
       repositories: dashboardTestRepositories(favorites: favorites),
@@ -80,6 +84,65 @@ void main() {
     await tester.tap(finder);
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'drawer prepares and retains all icons before opening and after scrolling',
+    (tester) async {
+      final bundle = DrawerCountingAssetBundle();
+      await render(
+        tester,
+        subject(assetBundle: bundle),
+        size: const Size(375, 600),
+      );
+      final preparedLoads = Map<String, int>.of(bundle.drawerLoads);
+      expect(preparedLoads.length, greaterThanOrEqualTo(15));
+      final icon = find.byKey(
+        const Key('app_drawer_item_icon_home'),
+        skipOffstage: false,
+      );
+      final image = find.descendant(
+        of: icon,
+        matching: find.byType(AvpImage, skipOffstage: false),
+      );
+      final preparedImage = tester.element(image);
+      final requestsIcon = find.byKey(
+        const Key('app_drawer_item_icon_requests'),
+        skipOffstage: false,
+      );
+      final preparedRequestsIcon = tester.element(requestsIcon);
+      expect(find.byType(AppDrawer), findsNothing);
+
+      await tester.tap(find.byKey(const Key('dashboard_menu_button')));
+      await tester.pump();
+      expect(tester.element(image), same(preparedImage));
+      final initialHomeTop = tester.getTopLeft(icon).dy;
+      await tester.ensureVisible(requestsIcon);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<AppDrawer>(find.byType(AppDrawer))
+            .scrollController!
+            .offset,
+        greaterThan(0),
+      );
+      expect(tester.element(requestsIcon), same(preparedRequestsIcon));
+      expect(tester.element(image), same(preparedImage));
+
+      await tester.tap(find.byKey(const Key('app_drawer_close')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsNothing);
+      await tester.tap(find.byKey(const Key('dashboard_menu_button')));
+      await tester.pump();
+      expect(tester.element(image), same(preparedImage));
+      expect(tester.element(requestsIcon), same(preparedRequestsIcon));
+      expect(bundle.drawerLoads, preparedLoads);
+      expect(tester.getTopLeft(icon).dy, initialHomeTop);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'drawer searches services and closes before requesting navigation',
@@ -694,4 +757,17 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+}
+
+class DrawerCountingAssetBundle extends CachingAssetBundle {
+  final drawerLoads = <String, int>{};
+
+  @override
+  Future<ByteData> load(String key) {
+    if (key.contains('/drawer_') ||
+        key.endsWith('icon_wallet_20_gray600.svg')) {
+      drawerLoads.update(key, (count) => count + 1, ifAbsent: () => 1);
+    }
+    return rootBundle.load(key);
+  }
 }

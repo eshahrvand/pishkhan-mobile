@@ -53,9 +53,13 @@ class AppDrawerMenuItem extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 children: [
                   if (item.hasChildren)
-                    isExpanded
-                        ? AppDrawerIcons.chevronUp()
-                        : AppDrawerIcons.chevronDown(),
+                    IndexedStack(
+                      index: isExpanded ? 1 : 0,
+                      children: [
+                        AppDrawerIcons.chevronDown(),
+                        AppDrawerIcons.chevronUp(),
+                      ],
+                    ),
                   const Spacer(),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 180),
@@ -95,9 +99,12 @@ class AppDrawerMenuItem extends StatelessWidget {
                                     : colors.textSecondary,
                                 BlendMode.srcIn,
                               ),
-                              child: isActive
-                                  ? item.selectedIcon ?? item.icon
-                                  : item.icon,
+                              child: item.selectedIcon == null
+                                  ? item.icon
+                                  : IndexedStack(
+                                      index: isActive ? 1 : 0,
+                                      children: [item.icon, item.selectedIcon!],
+                                    ),
                             ),
                           ),
                         ),
@@ -112,55 +119,59 @@ class AppDrawerMenuItem extends StatelessWidget {
         AnimatedSize(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOutCubic,
-          child: isExpanded
-              ? Align(
-                  alignment: Alignment.centerRight,
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 14),
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        textDirection: TextDirection.ltr,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: 186,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                for (
-                                  var index = 0;
-                                  index < item.children.length;
-                                  index++
-                                ) ...[
-                                  AppDrawerSubItemRow(
-                                    item: item.children[index],
-                                    isSelected:
-                                        item.children[index].id ==
-                                        selectedSubItemId,
-                                    onTap: () =>
-                                        onSubItemTap(item.children[index]),
-                                  ),
-                                  if (index < item.children.length - 1)
-                                    const SizedBox(height: 4),
-                                ],
+          child: Offstage(
+            offstage: !isExpanded,
+            child: ExcludeFocus(
+              excluding: !isExpanded,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 14),
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      textDirection: TextDirection.ltr,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 186,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (
+                                var index = 0;
+                                index < item.children.length;
+                                index++
+                              ) ...[
+                                AppDrawerSubItemRow(
+                                  item: item.children[index],
+                                  isSelected:
+                                      item.children[index].id ==
+                                      selectedSubItemId,
+                                  onTap: () =>
+                                      onSubItemTap(item.children[index]),
+                                ),
+                                if (index < item.children.length - 1)
+                                  const SizedBox(height: 4),
                               ],
-                            ),
+                            ],
                           ),
-                          const SizedBox(width: 12),
-                          KeyedSubtree(
-                            key: Key('app_drawer_submenu_divider_${item.id}'),
-                            child: AppDrawerIcons.submenuLine(
-                              height: submenuHeight,
-                            ),
+                        ),
+                        const SizedBox(width: 12),
+                        KeyedSubtree(
+                          key: Key('app_drawer_submenu_divider_${item.id}'),
+                          child: AppDrawerIcons.submenuLine(
+                            height: submenuHeight,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                )
-              : const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ),
         ),
       ],
     );

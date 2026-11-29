@@ -71,10 +71,20 @@ class HomeCubit extends Cubit<HomeState> {
         drawerGroups: dashboardDrawerGroups,
         expandedDrawerSection: null,
         selectedDrawerSection: DashboardDrawerSection.home,
-        drawerSelection: null,
+        isDrawerOpen: true,
         effect: const HomeMenuRequested(),
       ),
     );
+  }
+
+  void closeDrawer() {
+    emit(state.copyWith(isDrawerOpen: false));
+  }
+
+  void applyDashboardPop(bool didPop) {
+    if (!didPop && state.isDrawerOpen) {
+      closeDrawer();
+    }
   }
 
   void updateDrawerSearchQuery(String query) {
@@ -133,17 +143,10 @@ class HomeCubit extends Cubit<HomeState> {
   void selectDrawerSection(DashboardDrawerSection section) {
     switch (section) {
       case DashboardDrawerSection.home:
-        emit(
-          state.copyWith(drawerSelection: const DashboardDrawerHomeSelected()),
-        );
+        closeDrawer();
+        selectTab(AppPrimaryTab.dashboard);
       case DashboardDrawerSection.requests:
-        emit(
-          state.copyWith(
-            drawerSelection: const DashboardDrawerServiceSelected(
-              DashboardService.requests,
-            ),
-          ),
-        );
+        selectDrawerService(DashboardService.requests);
       default:
         emit(
           state.copyWith(
@@ -157,20 +160,8 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void selectDrawerService(DashboardService service) {
-    emit(
-      state.copyWith(drawerSelection: DashboardDrawerServiceSelected(service)),
-    );
-  }
-
-  void applyDrawerSelection(DashboardDrawerSelection? selection) {
-    switch (selection) {
-      case DashboardDrawerHomeSelected():
-        selectTab(AppPrimaryTab.dashboard);
-      case DashboardDrawerServiceSelected(:final service):
-        requestService(service);
-      case null:
-        break;
-    }
+    closeDrawer();
+    requestService(service);
   }
 
   void requestAssistant() {

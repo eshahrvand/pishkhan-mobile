@@ -64,23 +64,3 @@ const dashboardDrawerGroups = [
   ),
   DashboardDrawerGroup(DashboardDrawerSection.requests),
 ];
-
-sealed class DashboardDrawerSelection extends Equatable {
-  const DashboardDrawerSelection();
-}
-
-final class DashboardDrawerHomeSelected extends DashboardDrawerSelection {
-  const DashboardDrawerHomeSelected();
-
-  @override
-  List<Object?> get props => const [];
-}
-
-final class DashboardDrawerServiceSelected extends DashboardDrawerSelection {
-  const DashboardDrawerServiceSelected(this.service);
-
-  final DashboardService service;
-
-  @override
-  List<Object?> get props => [service];
-}

@@ -66,6 +66,7 @@ class _DashboardHomePanelState extends State<DashboardHomePanel> {
                     state.selectedTab == AppPrimaryTab.dashboard),
             onPopInvokedWithResult: (didPop, _) {
               if (!didPop &&
+                  !state.isDrawerOpen &&
                   state.homeStatus != RequestStatus.loading &&
                   state.cardsStatus != RequestStatus.loading &&
                   state.depositsStatus != RequestStatus.loading &&

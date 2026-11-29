@@ -17,6 +17,7 @@ class AppDrawerNavigation extends StatelessWidget {
     required this.searchHint,
     required this.selectedItemId,
     required this.selectedSubItemId,
+    this.scrollController,
   });
   final String? expandedItemId;
   final List<AppDrawerItem> items;
@@ -24,6 +25,7 @@ class AppDrawerNavigation extends StatelessWidget {
   final ValueChanged<String>? onSearchChanged;
   final ValueChanged<AppDrawerSubItem> onSubItemSelected;
   final TextEditingController? searchController;
+  final ScrollController? scrollController;
   final String searchHint;
   final String? selectedItemId;
   final String? selectedSubItemId;
@@ -46,17 +48,28 @@ class AppDrawerNavigation extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: ListView.separated(
+              // This is a small, fixed menu. Keep its icons mounted when rows
+              // scroll out of view instead of restarting their SVG loading.
+              child: SingleChildScrollView(
+                controller: scrollController,
                 padding: EdgeInsets.zero,
-                itemCount: items.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 8),
-                itemBuilder: (_, index) => AppDrawerMenuItem(
-                  item: items[index],
-                  isSelected: items[index].id == selectedItemId,
-                  isExpanded: items[index].id == expandedItemId,
-                  selectedSubItemId: selectedSubItemId,
-                  onTap: () => onItemSelected(items[index]),
-                  onSubItemTap: onSubItemSelected,
+                child: Column(
+                  children: [
+                    for (var index = 0; index < items.length; index++) ...[
+                      AppDrawerMenuItem(
+                        // Search changes row order; retain the matching icon's
+                        // element instead of reusing another section's state.
+                        key: ValueKey(items[index].id),
+                        item: items[index],
+                        isSelected: items[index].id == selectedItemId,
+                        isExpanded: items[index].id == expandedItemId,
+                        selectedSubItemId: selectedSubItemId,
+                        onTap: () => onItemSelected(items[index]),
+                        onSubItemTap: onSubItemSelected,
+                      ),
+                      if (index < items.length - 1) const SizedBox(height: 8),
+                    ],
+                  ],
                 ),
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:pishkhan_mobile/core/config/constant.dart';
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pishkhan_mobile/generated/l10n.dart';
 import 'package:pishkhan_mobile/shared/widgets/app_drawer.dart';
@@ -8,20 +9,6 @@ import 'package:pishkhan_mobile/shared/widgets/app_drawer.dart';
 import '../../shared/dashboard_drawer_group.dart';
 import '../../shared/dashboard_services.dart';
 import '../cubit/home_cubit.dart';
-
-Future<DashboardDrawerSelection?> showDashboardDrawer(BuildContext context) {
-  final cubit = context.read<HomeCubit>();
-  FocusManager.instance.primaryFocus?.unfocus();
-  return showGeneralDialog<DashboardDrawerSelection>(
-    context: context,
-    barrierDismissible: true,
-    barrierLabel: S.current.backLabel,
-    barrierColor: Colors.transparent,
-    transitionDuration: Duration.zero,
-    pageBuilder: (context, animation, secondaryAnimation) =>
-        BlocProvider.value(value: cubit, child: const DashboardDrawer()),
-  );
-}
 
 class DashboardDrawer extends StatefulWidget {
   const DashboardDrawer({super.key});
@@ -32,6 +19,37 @@ class DashboardDrawer extends StatefulWidget {
 
 class _DashboardDrawerState extends State<DashboardDrawer> {
   late final TextEditingController _searchController;
+  final _scrollController = ScrollController();
+  final _focusScope = FocusScopeNode(
+    traversalEdgeBehavior: TraversalEdgeBehavior.closedLoop,
+  );
+
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.escape) {
+      context.read<HomeCubit>().closeDrawer();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  void _synchronizeDrawer(BuildContext context, HomeState state) {
+    _searchController.text = state.drawerQuery;
+    if (state.isDrawerOpen) {
+      // The retained scroll view is already attached while offstage. Reset
+      // before the first visible frame, as a newly opened dialog did before.
+      _scrollController.jumpTo(0);
+      // ExcludeFocus must attach the newly visible scope before it can take
+      // keyboard focus away from the dashboard behind the menu.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _focusScope.requestFocus();
+        }
+      });
+    } else {
+      _focusScope.unfocus();
+    }
+  }
 
   @override
   void initState() {
@@ -44,6 +62,8 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
   @override
   void dispose() {
     _searchController.dispose();
+    _scrollController.dispose();
+    _focusScope.dispose();
     super.dispose();
   }
 
@@ -51,51 +71,79 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
   Widget build(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
       listenWhen: (previous, current) =>
-          previous.drawerSelection != current.drawerSelection &&
-          current.drawerSelection != null,
-      listener: (context, state) =>
-          Navigator.of(context).pop(state.drawerSelection),
+          previous.isDrawerOpen != current.isDrawerOpen,
+      listener: _synchronizeDrawer,
       buildWhen: (previous, current) =>
+          previous.isDrawerOpen != current.isDrawerOpen ||
           previous.drawerGroups != current.drawerGroups ||
           previous.expandedDrawerSection != current.expandedDrawerSection ||
           previous.selectedDrawerSection != current.selectedDrawerSection,
       builder: (context, state) {
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(context).bottom,
-          ),
-          child: AppDrawer(
-            isOpen: true,
-            title: S.current.appTitle,
-            logo: AppDrawerIcons.resalat(),
-            searchHint: S.current.dashboardSearchHint,
-            searchController: _searchController,
-            onSearchChanged: context.read<HomeCubit>().updateDrawerSearchQuery,
-            expandedItemId: state.expandedDrawerSection?.name,
-            selectedItemId: state.selectedDrawerSection.name,
-            onOpenChanged: (_) => Navigator.of(context).pop(),
-            onItemSelected: (item) => context
-                .read<HomeCubit>()
-                .selectDrawerSection((item as DashboardDrawerItem).section),
-            onSubItemSelected: (item) => context
-                .read<HomeCubit>()
-                .selectDrawerService((item as DashboardDrawerSubItem).service),
-            items: [
-              for (final group in state.drawerGroups)
-                DashboardDrawerItem(
-                  section: group.section,
-                  label: dashboardDrawerSectionLabel(group.section),
-                  icon: dashboardDrawerSectionIcon(group.section),
-                  selectedIcon: dashboardDrawerSelectedIcon(group.section),
-                  children: [
-                    for (final service in group.services)
-                      DashboardDrawerSubItem(
-                        service: service,
-                        label: dashboardDrawerServiceLabel(service),
-                      ),
-                  ],
+        // Retain SVG element state while hidden: opening a new dialog would
+        // recompile every AvpImage asset and briefly show blank placeholders.
+        return BlockSemantics(
+          blocking: state.isDrawerOpen,
+          child: Offstage(
+            offstage: !state.isDrawerOpen,
+            child: ExcludeFocus(
+              excluding: !state.isDrawerOpen,
+              child: FocusScope(
+                node: _focusScope,
+                onKeyEvent: _handleKeyEvent,
+                child: Semantics(
+                  scopesRoute: true,
+                  namesRoute: true,
+                  label: S.current.appTitle,
+                  explicitChildNodes: true,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.viewInsetsOf(context).bottom,
+                    ),
+                    child: AppDrawer(
+                      isOpen: true,
+                      title: S.current.appTitle,
+                      logo: AppDrawerIcons.resalat(),
+                      searchHint: S.current.dashboardSearchHint,
+                      searchController: _searchController,
+                      scrollController: _scrollController,
+                      onSearchChanged: context
+                          .read<HomeCubit>()
+                          .updateDrawerSearchQuery,
+                      expandedItemId: state.expandedDrawerSection?.name,
+                      selectedItemId: state.selectedDrawerSection.name,
+                      onOpenChanged: (_) =>
+                          context.read<HomeCubit>().closeDrawer(),
+                      onItemSelected: (item) =>
+                          context.read<HomeCubit>().selectDrawerSection(
+                            (item as DashboardDrawerItem).section,
+                          ),
+                      onSubItemSelected: (item) =>
+                          context.read<HomeCubit>().selectDrawerService(
+                            (item as DashboardDrawerSubItem).service,
+                          ),
+                      items: [
+                        for (final group in state.drawerGroups)
+                          DashboardDrawerItem(
+                            section: group.section,
+                            label: dashboardDrawerSectionLabel(group.section),
+                            icon: dashboardDrawerSectionIcon(group.section),
+                            selectedIcon: dashboardDrawerSelectedIcon(
+                              group.section,
+                            ),
+                            children: [
+                              for (final service in group.services)
+                                DashboardDrawerSubItem(
+                                  service: service,
+                                  label: dashboardDrawerServiceLabel(service),
+                                ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-            ],
+              ),
+            ),
           ),
         );
       },

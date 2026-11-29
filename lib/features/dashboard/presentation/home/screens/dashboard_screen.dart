@@ -112,10 +112,7 @@ class DashboardScreen extends StatelessWidget {
         Clipboard.setData(ClipboardData(text: number));
       case HomeMenuRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
-        final selection = await showDashboardDrawer(context);
-        if (context.mounted) {
-          context.read<HomeCubit>().applyDrawerSelection(selection);
-        }
+        FocusManager.instance.primaryFocus?.unfocus();
       case HomeFavoritePickerRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
         final service = await showDashboardServicesSheet(context);
@@ -200,10 +197,13 @@ class DashboardScreen extends StatelessWidget {
             // Inactive tabs must not duplicate snackbar Heroes during navigation.
             return PopScope(
               canPop:
+                  !state.isDrawerOpen &&
                   state.homeStatus != RequestStatus.loading &&
                   state.cardsStatus != RequestStatus.loading &&
                   state.depositsStatus != RequestStatus.loading &&
                   state.loansStatus != RequestStatus.loading,
+              onPopInvokedWithResult: (didPop, result) =>
+                  context.read<HomeCubit>().applyDashboardPop(didPop),
               child: TooltipVisibility(
                 visible: false,
                 child: Stack(
@@ -269,6 +269,7 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+                    const DashboardDrawer(),
                   ],
                 ),
               ),
