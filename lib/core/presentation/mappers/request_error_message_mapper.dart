@@ -3,6 +3,21 @@ import 'package:pishkhan_mobile/core/result/failure.dart';
 /// Prepared request-error text; no State publication or Flutter dependency.
 String getRequestErrorMessage(Failure failure) {
   switch (failure.code) {
+    case 'supporter.csv.invalid':
+      return 'فایل CSV معتبر با حداکثر حجم ۱۰۰ کیلوبایت و مطابق فایل نمونه انتخاب کنید.';
+    case 'supporter.csv.unavailable':
+      return 'خواندن فایل امکان‌پذیر نیست. فایل CSV با حداکثر حجم ۱۰۰ کیلوبایت انتخاب کنید.';
+    case 'supporter.csv.download_unavailable':
+      return 'ذخیره فایل نمونه در این دستگاه در دسترس نیست.';
+    case 'supporter.recipient.unavailable':
+      return 'شماره سپرده و کد ملی مقصد مطابقت ندارند یا مقصد در دسترس نیست.';
+    case 'supporter.recipient.duplicate':
+      return 'مقصد تکراری یا برابر با سپرده مبدا در فایل وجود دارد.';
+    case 'supporter.credit.insufficient':
+      return 'اعتبار قابل انتقال کافی نیست. اطلاعات را به‌روزرسانی کنید.';
+    case 'supporter.request.invalid':
+    case 'supporter.request.identity_changed':
+      return 'اطلاعات درخواست معتبر نیست یا تغییر کرده است. دوباره بررسی کنید.';
     case 'platform.share.unavailable':
       return 'اشتراک‌گذاری در این دستگاه در دسترس نیست.';
     case 'platform.browser.unavailable':

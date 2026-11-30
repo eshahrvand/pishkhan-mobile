@@ -10,11 +10,13 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var csvDocuments: CsvDocuments? = null
     private var documentResult: MethodChannel.Result? = null
     private val documentRequestCode = 8241
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (csvDocuments?.onActivityResult(requestCode, resultCode, data) == true) return
         if (requestCode != documentRequestCode) return
         val result = documentResult ?: return
         documentResult = null
@@ -49,6 +51,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        csvDocuments = CsvDocuments(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "pishkhan/document_picker")
             .setMethodCallHandler { call, result ->
                 if (call.method != "pickSpreadsheet") {

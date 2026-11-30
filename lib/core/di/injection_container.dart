@@ -1,3 +1,6 @@
+import 'package:pishkhan_mobile/features/loans/domain/repositories/supporter_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/supporter_usecase.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_supporter_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/guarantee_documents_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/deposit_credit_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/deposit_credit_usecase.dart';
@@ -109,6 +112,21 @@ void configureDependencies({GetIt? container}) {
   dependencies.registerLazySingleton<GuaranteeDocumentsRepository>(
     () =>
         MockGuaranteeDocumentsRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<SupporterRepository>(
+    () => MockSupporterRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<FetchSupporterCatalogUseCase>(
+    () => FetchSupporterCatalogUseCase(dependencies<SupporterRepository>()),
+  );
+  dependencies.registerLazySingleton<InquireSupporterRecipientUseCase>(
+    () => InquireSupporterRecipientUseCase(dependencies<SupporterRepository>()),
+  );
+  dependencies.registerLazySingleton<ImportSupporterCsvUseCase>(
+    () => ImportSupporterCsvUseCase(dependencies<SupporterRepository>()),
+  );
+  dependencies.registerLazySingleton<SubmitSupporterUseCase>(
+    () => SubmitSupporterUseCase(dependencies<SupporterRepository>()),
   );
   dependencies.registerLazySingleton<DepositCreditRepository>(
     () => MockDepositCreditRepository(dependencies<SubmittedRequestStore>()),

@@ -2492,6 +2492,118 @@ class MessageLookup extends MessageLookupByLibrary {
     "servicesMenuLabel": MessageLookupByLibrary.simpleMessage("فهرست خدمات"),
     "smsSettings": MessageLookupByLibrary.simpleMessage("تنظیمات ارسال پیامک"),
     "submitRequest": MessageLookupByLibrary.simpleMessage("ثبت درخواست"),
+    "supporterAccount": MessageLookupByLibrary.simpleMessage(
+      "شماره سپرده مقصد",
+    ),
+    "supporterAccountHint": MessageLookupByLibrary.simpleMessage(
+      "شماره سپرده را وارد کنید",
+    ),
+    "supporterAccountInvalid": MessageLookupByLibrary.simpleMessage(
+      "شماره سپرده معتبر نیست.",
+    ),
+    "supporterAddNew": MessageLookupByLibrary.simpleMessage("افزودن مقصد جدید"),
+    "supporterAll": MessageLookupByLibrary.simpleMessage("تمام اعتبار"),
+    "supporterAmount": MessageLookupByLibrary.simpleMessage("مبلغ انتقال"),
+    "supporterAvailable": MessageLookupByLibrary.simpleMessage(
+      "اعتبار قابل انتقال (۱۰ ماهه):",
+    ),
+    "supporterCancel": MessageLookupByLibrary.simpleMessage("انصراف"),
+    "supporterCsv": MessageLookupByLibrary.simpleMessage("آپلود فایل CSV"),
+    "supporterCsvLimitBody": MessageLookupByLibrary.simpleMessage(
+      "مجموع مبالغ فایل بیشتر از اعتبار قابل انتقال است. مبلغ‌ها را اصلاح و فایل را دوباره بارگذاری کنید یا مقصدها را به صورت دستی وارد کنید.",
+    ),
+    "supporterCsvLimitTitle": MessageLookupByLibrary.simpleMessage(
+      "امکان ثبت این فایل وجود ندارد.",
+    ),
+    "supporterCsvRequirements": MessageLookupByLibrary.simpleMessage(
+      "فرمت فایل: CSV | حداکثر حجم: ۱۰۰ KB",
+    ),
+    "supporterCsvTitle": MessageLookupByLibrary.simpleMessage(
+      "بارگذاری فایل گروهی",
+    ),
+    "supporterDelete": MessageLookupByLibrary.simpleMessage("حذف مقصد"),
+    "supporterDeleteBody": MessageLookupByLibrary.simpleMessage(
+      "آیا از حذف این مقصد اطمینان دارید؟",
+    ),
+    "supporterDeposit": MessageLookupByLibrary.simpleMessage("سپرده"),
+    "supporterDepositHint": MessageLookupByLibrary.simpleMessage(
+      "سپرده مورد نظر را انتخاب کنید",
+    ),
+    "supporterDetails": MessageLookupByLibrary.simpleMessage("جزئیات مقصدها"),
+    "supporterDuplicate": MessageLookupByLibrary.simpleMessage(
+      "این مقصد قبلاً اضافه شده است.",
+    ),
+    "supporterDuration": MessageLookupByLibrary.simpleMessage("مدت بازپرداخت"),
+    "supporterEdit": MessageLookupByLibrary.simpleMessage("ویرایش مقصد"),
+    "supporterInquire": MessageLookupByLibrary.simpleMessage("استعلام"),
+    "supporterManual": MessageLookupByLibrary.simpleMessage("افزودن دستی مقصد"),
+    "supporterMonths": MessageLookupByLibrary.simpleMessage("ماه"),
+    "supporterNationalId": MessageLookupByLibrary.simpleMessage("کد ملی"),
+    "supporterNationalIdHint": MessageLookupByLibrary.simpleMessage(
+      "کد ملی صاحب سپرده را وارد کنید",
+    ),
+    "supporterNationalIdInvalid": MessageLookupByLibrary.simpleMessage(
+      "کد ملی معتبر نیست.",
+    ),
+    "supporterOwner": MessageLookupByLibrary.simpleMessage("نام صاحب سپرده"),
+    "supporterReceipt": MessageLookupByLibrary.simpleMessage(
+      "درخواست انتقال اعتبار شما با موفقیت ثبت شد. برای پیگیری وضعیت، به گزارش درخواست‌ها مراجعه کنید.",
+    ),
+    "supporterRecipients": MessageLookupByLibrary.simpleMessage("افزودن مقصد"),
+    "supporterRecipientsIntro": MessageLookupByLibrary.simpleMessage(
+      "سپرده فرد یا افراد گیرنده اعتبار را به فهرست اضافه کنید. می‌توانید اطلاعات را به صورت دستی وارد کرده یا فایل گروهی بارگذاری کنید.",
+    ),
+    "supporterRecipientsStep": MessageLookupByLibrary.simpleMessage(
+      "تعیین مقصدها",
+    ),
+    "supporterRemaining": MessageLookupByLibrary.simpleMessage(
+      "اعتبار باقیمانده",
+    ),
+    "supporterRetryCsv": MessageLookupByLibrary.simpleMessage("بارگذاری مجدد"),
+    "supporterReview": MessageLookupByLibrary.simpleMessage(
+      "تأیید و ثبت درخواست",
+    ),
+    "supporterReviewCsv": MessageLookupByLibrary.simpleMessage("بررسی لیست"),
+    "supporterReviewIntro": MessageLookupByLibrary.simpleMessage(
+      "اطلاعات درخواست خود را بررسی و تأیید کنید.",
+    ),
+    "supporterSave": MessageLookupByLibrary.simpleMessage("ثبت اولیه"),
+    "supporterSaveChanges": MessageLookupByLibrary.simpleMessage(
+      "ذخیره تغییرات",
+    ),
+    "supporterSelf": MessageLookupByLibrary.simpleMessage(
+      "سپرده مقصد باید با سپرده مبدا متفاوت باشد.",
+    ),
+    "supporterSource": MessageLookupByLibrary.simpleMessage(
+      "انتخاب سپرده مبدا",
+    ),
+    "supporterSourceIntro": MessageLookupByLibrary.simpleMessage(
+      "برای مشاهده اعتبار قابل انتقال، سپرده مبدا خود را انتخاب کنید.",
+    ),
+    "supporterSpecified": MessageLookupByLibrary.simpleMessage("مبلغ مشخص"),
+    "supporterTemplate": MessageLookupByLibrary.simpleMessage(
+      "دانلود فایل نمونه",
+    ),
+    "supporterTemplateHint": MessageLookupByLibrary.simpleMessage(
+      "فایل CSV باید طبق نمونه باشد.",
+    ),
+    "supporterTenMonthCredit": MessageLookupByLibrary.simpleMessage(
+      "اعتبار ۱۰ ماهه",
+    ),
+    "supporterTitle": MessageLookupByLibrary.simpleMessage("حامی باش"),
+    "supporterTotal": MessageLookupByLibrary.simpleMessage(
+      "مجموع اعتبار انتقالی",
+    ),
+    "supporterTransferType": MessageLookupByLibrary.simpleMessage(
+      "نوع انتقال:",
+    ),
+    "supporterUploadAction": MessageLookupByLibrary.simpleMessage(
+      "بارگذاری فایل اینجا",
+    ),
+    "supporterUploadPrompt": MessageLookupByLibrary.simpleMessage("برای"),
+    "supporterUploadSuffix": MessageLookupByLibrary.simpleMessage(
+      "را کلیک کنید.",
+    ),
     "surplusDepositsDescription": MessageLookupByLibrary.simpleMessage(
       "سپرده‌ای که می‌خواهید به عنوان سپرده اصلی شما باقی بماند را انتخاب کنید. سپرده‌های مازاد شما بسته و موجودی و سایر موارد مرتبط با آن‌ها به سپرده منتخب شما منتقل می‌گردد.",
     ),

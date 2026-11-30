@@ -2357,6 +2357,120 @@ class MessageLookup extends MessageLookupByLibrary {
       "إعدادات الرسائل النصية",
     ),
     "submitRequest": MessageLookupByLibrary.simpleMessage("إرسال الطلب"),
+    "supporterAccount": MessageLookupByLibrary.simpleMessage(
+      "رقم حساب المستفيد",
+    ),
+    "supporterAccountHint": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقم الحساب",
+    ),
+    "supporterAccountInvalid": MessageLookupByLibrary.simpleMessage(
+      "رقم الحساب غير صالح.",
+    ),
+    "supporterAddNew": MessageLookupByLibrary.simpleMessage("إضافة مستفيد آخر"),
+    "supporterAll": MessageLookupByLibrary.simpleMessage("كامل الرصيد"),
+    "supporterAmount": MessageLookupByLibrary.simpleMessage("مبلغ التحويل"),
+    "supporterAvailable": MessageLookupByLibrary.simpleMessage(
+      "الرصيد القابل للتحويل",
+    ),
+    "supporterCancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "supporterCsv": MessageLookupByLibrary.simpleMessage("تحميل ملف CSV"),
+    "supporterCsvLimitBody": MessageLookupByLibrary.simpleMessage(
+      "إجمالي مبالغ الملف يتجاوز الرصيد المتاح. عدّل المبالغ وأعد التحميل أو أضف المستفيدين يدوياً.",
+    ),
+    "supporterCsvLimitTitle": MessageLookupByLibrary.simpleMessage(
+      "لا يمكن تسجيل هذا الملف.",
+    ),
+    "supporterCsvRequirements": MessageLookupByLibrary.simpleMessage(
+      "صيغة CSV | الحجم الأقصى ١٠٠ KB",
+    ),
+    "supporterCsvTitle": MessageLookupByLibrary.simpleMessage(
+      "تحميل ملف المستفيدين",
+    ),
+    "supporterDelete": MessageLookupByLibrary.simpleMessage("حذف المستفيد"),
+    "supporterDeleteBody": MessageLookupByLibrary.simpleMessage(
+      "هل تريد حذف هذا المستفيد؟",
+    ),
+    "supporterDeposit": MessageLookupByLibrary.simpleMessage("الحساب"),
+    "supporterDepositHint": MessageLookupByLibrary.simpleMessage("اختر حساباً"),
+    "supporterDetails": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل المستفيدين",
+    ),
+    "supporterDuplicate": MessageLookupByLibrary.simpleMessage(
+      "هذا المستفيد مضاف مسبقاً.",
+    ),
+    "supporterDuration": MessageLookupByLibrary.simpleMessage("مدة السداد"),
+    "supporterEdit": MessageLookupByLibrary.simpleMessage("تعديل المستفيد"),
+    "supporterInquire": MessageLookupByLibrary.simpleMessage("استعلام"),
+    "supporterManual": MessageLookupByLibrary.simpleMessage(
+      "إضافة مستفيد يدوياً",
+    ),
+    "supporterMonths": MessageLookupByLibrary.simpleMessage("شهر"),
+    "supporterNationalId": MessageLookupByLibrary.simpleMessage("الرقم الوطني"),
+    "supporterNationalIdHint": MessageLookupByLibrary.simpleMessage(
+      "أدخل الرقم الوطني لصاحب الحساب",
+    ),
+    "supporterNationalIdInvalid": MessageLookupByLibrary.simpleMessage(
+      "الرقم الوطني غير صالح.",
+    ),
+    "supporterOwner": MessageLookupByLibrary.simpleMessage("اسم صاحب الحساب"),
+    "supporterReceipt": MessageLookupByLibrary.simpleMessage(
+      "تم تسجيل طلب تحويل الرصيد بنجاح. تابع حالته في تقارير الطلبات.",
+    ),
+    "supporterRecipients": MessageLookupByLibrary.simpleMessage("إضافة مستفيد"),
+    "supporterRecipientsIntro": MessageLookupByLibrary.simpleMessage(
+      "أضف حسابات المستفيدين يدوياً أو عبر ملف CSV.",
+    ),
+    "supporterRecipientsStep": MessageLookupByLibrary.simpleMessage(
+      "تحديد المستفيدين",
+    ),
+    "supporterRemaining": MessageLookupByLibrary.simpleMessage(
+      "الرصيد المتبقي",
+    ),
+    "supporterRetryCsv": MessageLookupByLibrary.simpleMessage("إعادة التحميل"),
+    "supporterReview": MessageLookupByLibrary.simpleMessage(
+      "مراجعة الطلب وتسجيله",
+    ),
+    "supporterReviewCsv": MessageLookupByLibrary.simpleMessage(
+      "مراجعة القائمة",
+    ),
+    "supporterReviewIntro": MessageLookupByLibrary.simpleMessage(
+      "راجع معلومات طلبك وأكدها.",
+    ),
+    "supporterSave": MessageLookupByLibrary.simpleMessage("إضافة المستفيد"),
+    "supporterSaveChanges": MessageLookupByLibrary.simpleMessage(
+      "حفظ التغييرات",
+    ),
+    "supporterSelf": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يختلف حساب المستفيد عن المصدر.",
+    ),
+    "supporterSource": MessageLookupByLibrary.simpleMessage(
+      "اختيار حساب المصدر",
+    ),
+    "supporterSourceIntro": MessageLookupByLibrary.simpleMessage(
+      "اختر حساب المصدر لعرض الرصيد القابل للتحويل.",
+    ),
+    "supporterSpecified": MessageLookupByLibrary.simpleMessage("مبلغ محدد"),
+    "supporterTemplate": MessageLookupByLibrary.simpleMessage(
+      "تنزيل نموذج الملف",
+    ),
+    "supporterTemplateHint": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يطابق ملف CSV النموذج.",
+    ),
+    "supporterTenMonthCredit": MessageLookupByLibrary.simpleMessage(
+      "رصيد ١٠ أشهر",
+    ),
+    "supporterTitle": MessageLookupByLibrary.simpleMessage("كن داعماً"),
+    "supporterTotal": MessageLookupByLibrary.simpleMessage(
+      "إجمالي رصيد التحويل",
+    ),
+    "supporterTransferType": MessageLookupByLibrary.simpleMessage(
+      "نوع التحويل:",
+    ),
+    "supporterUploadAction": MessageLookupByLibrary.simpleMessage(
+      "تحميل الملف هنا",
+    ),
+    "supporterUploadPrompt": MessageLookupByLibrary.simpleMessage("من أجل"),
+    "supporterUploadSuffix": MessageLookupByLibrary.simpleMessage("انقر."),
     "surplusDepositsDescription": MessageLookupByLibrary.simpleMessage(
       "اختر الوديعة التي تريد الاحتفاظ بها كوديعتك الرئيسية. سيتم إغلاق ودائعك الفائضة وتحويل أرصدتها والعناصر المرتبطة بها إلى الوديعة المختارة.",
     ),

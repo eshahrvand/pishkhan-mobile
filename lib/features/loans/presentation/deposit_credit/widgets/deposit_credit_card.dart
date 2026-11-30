@@ -7,7 +7,7 @@ import '../../../domain/entities/deposit_credit.dart';
 import '../../request/widgets/loan_money.dart';
 import '../../request/widgets/loan_radio_choice.dart';
 import '../../shared/widgets/loan_selection_card.dart';
-import 'deposit_credit_amount.dart';
+import '../../shared/widgets/loan_credit_amount_controls.dart';
 import 'deposit_credit_labels.dart';
 
 class DepositCreditCard extends StatelessWidget {
@@ -67,8 +67,11 @@ class DepositCreditCard extends StatelessWidget {
                   fit: BoxFit.fill,
                 ),
                 const SizedBox(height: 16),
-                DepositCreditAmount(
-                  allocation: allocation!,
+                LoanCreditAmountControls(
+                  amountRial: allocation!.amountRial,
+                  position: allocation!.position,
+                  millionTomans: allocation!.millionTomans,
+                  maximumRial: allocation!.deposit.creditRial,
                   minimumRial: minimumRial,
                   onChanged: onAmountChanged!,
                 ),

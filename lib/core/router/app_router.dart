@@ -1,3 +1,4 @@
+import 'package:pishkhan_mobile/features/loans/presentation/supporter/screens/supporter_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/guarantee_documents/screens/guarantee_documents_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/deposit_credit/screens/deposit_credit_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/correction/screens/loan_correction_screen.dart';
@@ -120,6 +121,13 @@ GoRouter createAppRouter({
       GoRoute(
         path: AppRoutes.guaranteeDocuments,
         builder: (context, state) => const GuaranteeDocumentsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.supporter,
+        builder: (context, state) => SupporterScreen(
+          initialDepositNumber:
+              (state.extra as SupporterRouteArguments?)?.initialDepositNumber,
+        ),
       ),
       GoRoute(
         path: AppRoutes.depositCredit,
@@ -643,4 +651,9 @@ class LoanDeferralRouteArguments {
 class LoanCorrectionRouteArguments {
   const LoanCorrectionRouteArguments({this.initialLoanNumber});
   final String? initialLoanNumber;
+}
+
+class SupporterRouteArguments {
+  const SupporterRouteArguments({this.initialDepositNumber});
+  final String? initialDepositNumber;
 }

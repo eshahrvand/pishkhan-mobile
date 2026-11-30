@@ -1,5 +1,7 @@
 # Dashboard Loans development and review
 
+Supporter: [implementation, CSV contract, stepper identity and verification](supporter.md).
+
 Deposit credit consolidation: [implementation, design mapping and demo boundaries](deposit-credit.md).
 
 Loan-request follow-up: [live assessment slider and Figma verification,

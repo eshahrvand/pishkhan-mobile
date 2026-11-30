@@ -11714,6 +11714,501 @@ class S {
       args: [],
     );
   }
+
+  /// `حامی باش`
+  String get supporterTitle {
+    return Intl.message('حامی باش', name: 'supporterTitle', desc: '', args: []);
+  }
+
+  /// `انتخاب سپرده مبدا`
+  String get supporterSource {
+    return Intl.message(
+      'انتخاب سپرده مبدا',
+      name: 'supporterSource',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `افزودن مقصد`
+  String get supporterRecipients {
+    return Intl.message(
+      'افزودن مقصد',
+      name: 'supporterRecipients',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تأیید و ثبت درخواست`
+  String get supporterReview {
+    return Intl.message(
+      'تأیید و ثبت درخواست',
+      name: 'supporterReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برای مشاهده اعتبار قابل انتقال، سپرده مبدا خود را انتخاب کنید.`
+  String get supporterSourceIntro {
+    return Intl.message(
+      'برای مشاهده اعتبار قابل انتقال، سپرده مبدا خود را انتخاب کنید.',
+      name: 'supporterSourceIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده فرد یا افراد گیرنده اعتبار را به فهرست اضافه کنید. می‌توانید اطلاعات را به صورت دستی وارد کرده یا فایل گروهی بارگذاری کنید.`
+  String get supporterRecipientsIntro {
+    return Intl.message(
+      'سپرده فرد یا افراد گیرنده اعتبار را به فهرست اضافه کنید. می‌توانید اطلاعات را به صورت دستی وارد کرده یا فایل گروهی بارگذاری کنید.',
+      name: 'supporterRecipientsIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اطلاعات درخواست خود را بررسی و تأیید کنید.`
+  String get supporterReviewIntro {
+    return Intl.message(
+      'اطلاعات درخواست خود را بررسی و تأیید کنید.',
+      name: 'supporterReviewIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده`
+  String get supporterDeposit {
+    return Intl.message('سپرده', name: 'supporterDeposit', desc: '', args: []);
+  }
+
+  /// `سپرده مورد نظر را انتخاب کنید`
+  String get supporterDepositHint {
+    return Intl.message(
+      'سپرده مورد نظر را انتخاب کنید',
+      name: 'supporterDepositHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اعتبار قابل انتقال (۱۰ ماهه):`
+  String get supporterAvailable {
+    return Intl.message(
+      'اعتبار قابل انتقال (۱۰ ماهه):',
+      name: 'supporterAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اعتبار باقیمانده`
+  String get supporterRemaining {
+    return Intl.message(
+      'اعتبار باقیمانده',
+      name: 'supporterRemaining',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `افزودن دستی مقصد`
+  String get supporterManual {
+    return Intl.message(
+      'افزودن دستی مقصد',
+      name: 'supporterManual',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `آپلود فایل CSV`
+  String get supporterCsv {
+    return Intl.message(
+      'آپلود فایل CSV',
+      name: 'supporterCsv',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دانلود فایل نمونه`
+  String get supporterTemplate {
+    return Intl.message(
+      'دانلود فایل نمونه',
+      name: 'supporterTemplate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فایل CSV باید طبق نمونه باشد.`
+  String get supporterTemplateHint {
+    return Intl.message(
+      'فایل CSV باید طبق نمونه باشد.',
+      name: 'supporterTemplateHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `افزودن مقصد جدید`
+  String get supporterAddNew {
+    return Intl.message(
+      'افزودن مقصد جدید',
+      name: 'supporterAddNew',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده مقصد`
+  String get supporterAccount {
+    return Intl.message(
+      'شماره سپرده مقصد',
+      name: 'supporterAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده را وارد کنید`
+  String get supporterAccountHint {
+    return Intl.message(
+      'شماره سپرده را وارد کنید',
+      name: 'supporterAccountHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی`
+  String get supporterNationalId {
+    return Intl.message(
+      'کد ملی',
+      name: 'supporterNationalId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی صاحب سپرده را وارد کنید`
+  String get supporterNationalIdHint {
+    return Intl.message(
+      'کد ملی صاحب سپرده را وارد کنید',
+      name: 'supporterNationalIdHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده معتبر نیست.`
+  String get supporterAccountInvalid {
+    return Intl.message(
+      'شماره سپرده معتبر نیست.',
+      name: 'supporterAccountInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده مقصد باید با سپرده مبدا متفاوت باشد.`
+  String get supporterSelf {
+    return Intl.message(
+      'سپرده مقصد باید با سپرده مبدا متفاوت باشد.',
+      name: 'supporterSelf',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `این مقصد قبلاً اضافه شده است.`
+  String get supporterDuplicate {
+    return Intl.message(
+      'این مقصد قبلاً اضافه شده است.',
+      name: 'supporterDuplicate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی معتبر نیست.`
+  String get supporterNationalIdInvalid {
+    return Intl.message(
+      'کد ملی معتبر نیست.',
+      name: 'supporterNationalIdInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `استعلام`
+  String get supporterInquire {
+    return Intl.message(
+      'استعلام',
+      name: 'supporterInquire',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نام صاحب سپرده`
+  String get supporterOwner {
+    return Intl.message(
+      'نام صاحب سپرده',
+      name: 'supporterOwner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ مشخص`
+  String get supporterSpecified {
+    return Intl.message(
+      'مبلغ مشخص',
+      name: 'supporterSpecified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تمام اعتبار`
+  String get supporterAll {
+    return Intl.message(
+      'تمام اعتبار',
+      name: 'supporterAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ انتقال`
+  String get supporterAmount {
+    return Intl.message(
+      'مبلغ انتقال',
+      name: 'supporterAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدت بازپرداخت`
+  String get supporterDuration {
+    return Intl.message(
+      'مدت بازپرداخت',
+      name: 'supporterDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ماه`
+  String get supporterMonths {
+    return Intl.message('ماه', name: 'supporterMonths', desc: '', args: []);
+  }
+
+  /// `اعتبار ۱۰ ماهه`
+  String get supporterTenMonthCredit {
+    return Intl.message(
+      'اعتبار ۱۰ ماهه',
+      name: 'supporterTenMonthCredit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ثبت اولیه`
+  String get supporterSave {
+    return Intl.message('ثبت اولیه', name: 'supporterSave', desc: '', args: []);
+  }
+
+  /// `ذخیره تغییرات`
+  String get supporterSaveChanges {
+    return Intl.message(
+      'ذخیره تغییرات',
+      name: 'supporterSaveChanges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انصراف`
+  String get supporterCancel {
+    return Intl.message('انصراف', name: 'supporterCancel', desc: '', args: []);
+  }
+
+  /// `ویرایش مقصد`
+  String get supporterEdit {
+    return Intl.message(
+      'ویرایش مقصد',
+      name: 'supporterEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حذف مقصد`
+  String get supporterDelete {
+    return Intl.message(
+      'حذف مقصد',
+      name: 'supporterDelete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `آیا از حذف این مقصد اطمینان دارید؟`
+  String get supporterDeleteBody {
+    return Intl.message(
+      'آیا از حذف این مقصد اطمینان دارید؟',
+      name: 'supporterDeleteBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جزئیات مقصدها`
+  String get supporterDetails {
+    return Intl.message(
+      'جزئیات مقصدها',
+      name: 'supporterDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مجموع اعتبار انتقالی`
+  String get supporterTotal {
+    return Intl.message(
+      'مجموع اعتبار انتقالی',
+      name: 'supporterTotal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برای`
+  String get supporterUploadPrompt {
+    return Intl.message(
+      'برای',
+      name: 'supporterUploadPrompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بارگذاری فایل اینجا`
+  String get supporterUploadAction {
+    return Intl.message(
+      'بارگذاری فایل اینجا',
+      name: 'supporterUploadAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `را کلیک کنید.`
+  String get supporterUploadSuffix {
+    return Intl.message(
+      'را کلیک کنید.',
+      name: 'supporterUploadSuffix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فرمت فایل: CSV | حداکثر حجم: ۱۰۰ KB`
+  String get supporterCsvRequirements {
+    return Intl.message(
+      'فرمت فایل: CSV | حداکثر حجم: ۱۰۰ KB',
+      name: 'supporterCsvRequirements',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بررسی لیست`
+  String get supporterReviewCsv {
+    return Intl.message(
+      'بررسی لیست',
+      name: 'supporterReviewCsv',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امکان ثبت این فایل وجود ندارد.`
+  String get supporterCsvLimitTitle {
+    return Intl.message(
+      'امکان ثبت این فایل وجود ندارد.',
+      name: 'supporterCsvLimitTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مجموع مبالغ فایل بیشتر از اعتبار قابل انتقال است. مبلغ‌ها را اصلاح و فایل را دوباره بارگذاری کنید یا مقصدها را به صورت دستی وارد کنید.`
+  String get supporterCsvLimitBody {
+    return Intl.message(
+      'مجموع مبالغ فایل بیشتر از اعتبار قابل انتقال است. مبلغ‌ها را اصلاح و فایل را دوباره بارگذاری کنید یا مقصدها را به صورت دستی وارد کنید.',
+      name: 'supporterCsvLimitBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بارگذاری مجدد`
+  String get supporterRetryCsv {
+    return Intl.message(
+      'بارگذاری مجدد',
+      name: 'supporterRetryCsv',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست انتقال اعتبار شما با موفقیت ثبت شد. برای پیگیری وضعیت، به گزارش درخواست‌ها مراجعه کنید.`
+  String get supporterReceipt {
+    return Intl.message(
+      'درخواست انتقال اعتبار شما با موفقیت ثبت شد. برای پیگیری وضعیت، به گزارش درخواست‌ها مراجعه کنید.',
+      name: 'supporterReceipt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع انتقال:`
+  String get supporterTransferType {
+    return Intl.message(
+      'نوع انتقال:',
+      name: 'supporterTransferType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعیین مقصدها`
+  String get supporterRecipientsStep {
+    return Intl.message(
+      'تعیین مقصدها',
+      name: 'supporterRecipientsStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بارگذاری فایل گروهی`
+  String get supporterCsvTitle {
+    return Intl.message(
+      'بارگذاری فایل گروهی',
+      name: 'supporterCsvTitle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

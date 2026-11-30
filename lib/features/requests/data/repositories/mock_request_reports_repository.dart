@@ -27,7 +27,8 @@ class MockRequestReportsRepository implements RequestReportsRepository {
           if ((request.serviceId == 'loan-defer' ||
                   request.serviceId == 'loan-correct-installments' ||
                   request.serviceId == 'loan-guarantee-documents' ||
-                  request.serviceId == 'loan-consolidate') &&
+                  request.serviceId == 'loan-consolidate' ||
+                  request.serviceId == 'loan-introduce') &&
               !knownIds.contains(request.trackingId))
             RequestReport(
               trackingId: request.trackingId,
@@ -35,6 +36,7 @@ class MockRequestReportsRepository implements RequestReportsRepository {
                 'loan-defer' => ReportRequestType.loanDeferral,
                 'loan-correct-installments' => ReportRequestType.loanCorrection,
                 'loan-consolidate' => ReportRequestType.depositCredit,
+                'loan-introduce' => ReportRequestType.supporter,
                 _ => ReportRequestType.guaranteeReturn,
               },
               createdAt: request.createdAt,

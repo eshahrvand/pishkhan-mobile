@@ -14,6 +14,7 @@ enum ReportRequestType {
   loanCorrection,
   guaranteeReturn,
   depositCredit,
+  supporter,
 }
 
 enum ReportRequestStatus {

@@ -17,11 +17,13 @@ class LoanServiceResultSheet extends StatelessWidget {
     this.backFlex = 120,
     this.primaryFlex = 203,
     this.onCopy,
+    this.backLabel,
   });
   final String title;
   final String body;
   final String image;
   final String primaryLabel;
+  final String? backLabel;
   final String? trackingId;
   final int backFlex;
   final int primaryFlex;
@@ -101,7 +103,7 @@ class LoanServiceResultSheet extends StatelessWidget {
                   Expanded(
                     flex: backFlex,
                     child: AppButton(
-                      label: S.current.backLabel,
+                      label: backLabel ?? S.current.backLabel,
                       variant: AppButtonVariant.secondaryGray,
                       constrainLabel: true,
                       horizontalPadding: 8,

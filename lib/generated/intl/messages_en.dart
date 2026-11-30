@@ -2590,6 +2590,132 @@ class MessageLookup extends MessageLookupByLibrary {
     "servicesMenuLabel": MessageLookupByLibrary.simpleMessage("Services menu"),
     "smsSettings": MessageLookupByLibrary.simpleMessage("SMS settings"),
     "submitRequest": MessageLookupByLibrary.simpleMessage("Submit request"),
+    "supporterAccount": MessageLookupByLibrary.simpleMessage(
+      "Recipient deposit number",
+    ),
+    "supporterAccountHint": MessageLookupByLibrary.simpleMessage(
+      "Enter deposit number",
+    ),
+    "supporterAccountInvalid": MessageLookupByLibrary.simpleMessage(
+      "Invalid deposit number.",
+    ),
+    "supporterAddNew": MessageLookupByLibrary.simpleMessage(
+      "Add another recipient",
+    ),
+    "supporterAll": MessageLookupByLibrary.simpleMessage(
+      "All remaining credit",
+    ),
+    "supporterAmount": MessageLookupByLibrary.simpleMessage("Transfer amount"),
+    "supporterAvailable": MessageLookupByLibrary.simpleMessage(
+      "Transferable credit",
+    ),
+    "supporterCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "supporterCsv": MessageLookupByLibrary.simpleMessage("Upload CSV file"),
+    "supporterCsvLimitBody": MessageLookupByLibrary.simpleMessage(
+      "The file total exceeds available credit. Adjust amounts and upload again or add recipients manually.",
+    ),
+    "supporterCsvLimitTitle": MessageLookupByLibrary.simpleMessage(
+      "This file cannot be submitted.",
+    ),
+    "supporterCsvRequirements": MessageLookupByLibrary.simpleMessage(
+      "CSV (maximum 100 KB)",
+    ),
+    "supporterCsvTitle": MessageLookupByLibrary.simpleMessage(
+      "Upload recipients file",
+    ),
+    "supporterDelete": MessageLookupByLibrary.simpleMessage("Delete recipient"),
+    "supporterDeleteBody": MessageLookupByLibrary.simpleMessage(
+      "Delete this recipient?",
+    ),
+    "supporterDeposit": MessageLookupByLibrary.simpleMessage("Deposit"),
+    "supporterDepositHint": MessageLookupByLibrary.simpleMessage(
+      "Select a deposit",
+    ),
+    "supporterDetails": MessageLookupByLibrary.simpleMessage(
+      "Recipient details",
+    ),
+    "supporterDuplicate": MessageLookupByLibrary.simpleMessage(
+      "This recipient is already added.",
+    ),
+    "supporterDuration": MessageLookupByLibrary.simpleMessage(
+      "Repayment period",
+    ),
+    "supporterEdit": MessageLookupByLibrary.simpleMessage("Edit recipient"),
+    "supporterInquire": MessageLookupByLibrary.simpleMessage("Inquire"),
+    "supporterManual": MessageLookupByLibrary.simpleMessage(
+      "Add recipient manually",
+    ),
+    "supporterMonths": MessageLookupByLibrary.simpleMessage("months"),
+    "supporterNationalId": MessageLookupByLibrary.simpleMessage("National ID"),
+    "supporterNationalIdHint": MessageLookupByLibrary.simpleMessage(
+      "Enter deposit owner national ID",
+    ),
+    "supporterNationalIdInvalid": MessageLookupByLibrary.simpleMessage(
+      "Invalid national ID.",
+    ),
+    "supporterOwner": MessageLookupByLibrary.simpleMessage("Deposit owner"),
+    "supporterReceipt": MessageLookupByLibrary.simpleMessage(
+      "Your credit transfer request was registered. Track it in request reports.",
+    ),
+    "supporterRecipients": MessageLookupByLibrary.simpleMessage(
+      "Add recipients",
+    ),
+    "supporterRecipientsIntro": MessageLookupByLibrary.simpleMessage(
+      "Add credit recipients manually or upload a CSV file.",
+    ),
+    "supporterRecipientsStep": MessageLookupByLibrary.simpleMessage(
+      "Choose recipients",
+    ),
+    "supporterRemaining": MessageLookupByLibrary.simpleMessage(
+      "Remaining credit",
+    ),
+    "supporterRetryCsv": MessageLookupByLibrary.simpleMessage("Upload again"),
+    "supporterReview": MessageLookupByLibrary.simpleMessage(
+      "Review and submit",
+    ),
+    "supporterReviewCsv": MessageLookupByLibrary.simpleMessage("Review list"),
+    "supporterReviewIntro": MessageLookupByLibrary.simpleMessage(
+      "Review and confirm your request.",
+    ),
+    "supporterSave": MessageLookupByLibrary.simpleMessage("Add recipient"),
+    "supporterSaveChanges": MessageLookupByLibrary.simpleMessage(
+      "Save changes",
+    ),
+    "supporterSelf": MessageLookupByLibrary.simpleMessage(
+      "Recipient must differ from source.",
+    ),
+    "supporterSource": MessageLookupByLibrary.simpleMessage(
+      "Select source deposit",
+    ),
+    "supporterSourceIntro": MessageLookupByLibrary.simpleMessage(
+      "Select your source deposit to view transferable credit.",
+    ),
+    "supporterSpecified": MessageLookupByLibrary.simpleMessage(
+      "Specified amount",
+    ),
+    "supporterTemplate": MessageLookupByLibrary.simpleMessage(
+      "Download CSV template",
+    ),
+    "supporterTemplateHint": MessageLookupByLibrary.simpleMessage(
+      "Download the template before uploading recipients.",
+    ),
+    "supporterTenMonthCredit": MessageLookupByLibrary.simpleMessage(
+      "10-month credit",
+    ),
+    "supporterTitle": MessageLookupByLibrary.simpleMessage("Be a supporter"),
+    "supporterTotal": MessageLookupByLibrary.simpleMessage(
+      "Total transfer credit",
+    ),
+    "supporterTransferType": MessageLookupByLibrary.simpleMessage(
+      "Transfer type:",
+    ),
+    "supporterUploadAction": MessageLookupByLibrary.simpleMessage(
+      "upload a file",
+    ),
+    "supporterUploadPrompt": MessageLookupByLibrary.simpleMessage("To"),
+    "supporterUploadSuffix": MessageLookupByLibrary.simpleMessage(
+      "click here.",
+    ),
     "surplusDepositsDescription": MessageLookupByLibrary.simpleMessage(
       "Select the deposit you want to keep as your primary deposit. Your surplus deposits will be closed, and their balances and associated items will be transferred to your selected deposit.",
     ),
