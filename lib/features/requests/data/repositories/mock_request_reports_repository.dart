@@ -20,16 +20,18 @@ class MockRequestReportsRepository implements RequestReportsRepository {
       await Future<void>.delayed(const Duration(milliseconds: 250));
       final time = (now?.call() ?? DateTime.now()).toUtc();
       _reports ??= _seedReports(time);
-      final knownIds = _reports!.map((report) => report.trackingId).toSet();
+      final journalIds = (submittedRequests?.records ?? <SubmittedRequest>[])
+          .map((request) => request.trackingId)
+          .toSet();
       _reports = [
         for (final request
             in submittedRequests?.records ?? <SubmittedRequest>[])
           if ((request.serviceId == 'loan-defer' ||
-                  request.serviceId == 'loan-correct-installments' ||
-                  request.serviceId == 'loan-guarantee-documents' ||
-                  request.serviceId == 'loan-consolidate' ||
-                  request.serviceId == 'loan-introduce') &&
-              !knownIds.contains(request.trackingId))
+              request.serviceId == 'loan-correct-installments' ||
+              request.serviceId == 'loan-guarantee-documents' ||
+              request.serviceId == 'loan-consolidate' ||
+              request.serviceId == 'loan-introduce' ||
+              request.serviceId == 'loan-deposit'))
             RequestReport(
               trackingId: request.trackingId,
               type: switch (request.serviceId) {
@@ -37,15 +39,19 @@ class MockRequestReportsRepository implements RequestReportsRepository {
                 'loan-correct-installments' => ReportRequestType.loanCorrection,
                 'loan-consolidate' => ReportRequestType.depositCredit,
                 'loan-introduce' => ReportRequestType.supporter,
+                'loan-deposit' => ReportRequestType.installmentDeposit,
                 _ => ReportRequestType.guaranteeReturn,
               },
               createdAt: request.createdAt,
               status: request.isCancelled
                   ? ReportRequestStatus.cancelled
+                  : request.effectiveAt != null &&
+                        !time.isBefore(request.effectiveAt!)
+                  ? ReportRequestStatus.completed
                   : ReportRequestStatus.awaitingApproval,
               details: request.referenceNumber,
             ),
-        ..._reports!,
+        ..._reports!.where((report) => !journalIds.contains(report.trackingId)),
       ];
       return Success(RequestReportCatalog(reports: _reports!, bankTime: time));
     } catch (_) {
@@ -71,6 +77,15 @@ class MockRequestReportsRepository implements RequestReportsRepository {
           .firstOrNull;
       if (report == null ||
           report.status != ReportRequestStatus.awaitingApproval) {
+        return const Err(DataFailure('request.cancellation.unavailable'));
+      }
+      final record = submittedRequests?.records
+          .where((item) => item.trackingId == trackingId)
+          .firstOrNull;
+      if (record?.effectiveAt != null &&
+          !(now?.call() ?? DateTime.now()).toUtc().isBefore(
+            record!.effectiveAt!,
+          )) {
         return const Err(DataFailure('request.cancellation.unavailable'));
       }
       final cancelled = report.withStatus(ReportRequestStatus.cancelled);

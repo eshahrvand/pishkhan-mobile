@@ -12394,6 +12394,596 @@ class S {
       args: [amount, months, deposit, name],
     );
   }
+
+  /// `مدیریت اعتبار سپرده`
+  String get depositCreditMenu {
+    return Intl.message(
+      'مدیریت اعتبار سپرده',
+      name: 'depositCreditMenu',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `گزارش حمایت`
+  String get supportReportsMenu {
+    return Intl.message(
+      'گزارش حمایت',
+      name: 'supportReportsMenu',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدیریت کسر اقساط`
+  String get debitTitle {
+    return Intl.message(
+      'مدیریت کسر اقساط',
+      name: 'debitTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده‌های پشت وام من`
+  String get debitMyLoansTab {
+    return Intl.message(
+      'سپرده‌های پشت وام من',
+      name: 'debitMyLoansTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده‌های من پشت وام دیگری`
+  String get debitOthersTab {
+    return Intl.message(
+      'سپرده‌های من پشت وام دیگری',
+      name: 'debitOthersTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اطلاعات سپرده‌های متصل به وام، بر اساس آخرین وضعیت تا روز گذشته نمایش داده می‌شود. تغییرات ثبت‌شده امروز، از فردا در این بخش قابل مشاهده خواهد بود.`
+  String get debitOverviewIntro {
+    return Intl.message(
+      'اطلاعات سپرده‌های متصل به وام، بر اساس آخرین وضعیت تا روز گذشته نمایش داده می‌شود. تغییرات ثبت‌شده امروز، از فردا در این بخش قابل مشاهده خواهد بود.',
+      name: 'debitOverviewIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مشاهده و ویرایش`
+  String get debitViewEdit {
+    return Intl.message(
+      'مشاهده و ویرایش',
+      name: 'debitViewEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اقساط باقی‌مانده:`
+  String get debitRemainingLabel {
+    return Intl.message(
+      'اقساط باقی‌مانده:',
+      name: 'debitRemainingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ هر قسط:`
+  String get debitInstallmentLabel {
+    return Intl.message(
+      'مبلغ هر قسط:',
+      name: 'debitInstallmentLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعداد سپرده پشت وام:`
+  String get debitBackingCount {
+    return Intl.message(
+      'تعداد سپرده پشت وام:',
+      name: 'debitBackingCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده اول شما:`
+  String get debitYourFirstDeposit {
+    return Intl.message(
+      'سپرده اول شما:',
+      name: 'debitYourFirstDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده دوم شما:`
+  String get debitYourSecondDeposit {
+    return Intl.message(
+      'سپرده دوم شما:',
+      name: 'debitYourSecondDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره پرونده وام:`
+  String get debitLoanNumberLabel {
+    return Intl.message(
+      'شماره پرونده وام:',
+      name: 'debitLoanNumberLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نام صاحب وام:`
+  String get debitBorrowerLabel {
+    return Intl.message(
+      'نام صاحب وام:',
+      name: 'debitBorrowerLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده‌های پشت وام`
+  String get debitDetailsTitle {
+    return Intl.message(
+      'سپرده‌های پشت وام',
+      name: 'debitDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده‌های پشت وام دیگری`
+  String get debitOtherDetailsTitle {
+    return Intl.message(
+      'سپرده‌های پشت وام دیگری',
+      name: 'debitOtherDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ویرایش سپرده‌های پشت وام`
+  String get debitEditTitle {
+    return Intl.message(
+      'ویرایش سپرده‌های پشت وام',
+      name: 'debitEditTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ویرایش اولویت سپرده‌ها`
+  String get debitEditOthersTitle {
+    return Intl.message(
+      'ویرایش اولویت سپرده‌ها',
+      name: 'debitEditOthersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای جابه‌جایی اولویت، دستگیره (≡) در سمت راست هر کارت را نگه دارید و به بالا یا پایین بکشید.`
+  String get debitOwnEditIntro {
+    return Intl.message(
+      'تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای جابه‌جایی اولویت، دستگیره (≡) در سمت راست هر کارت را نگه دارید و به بالا یا پایین بکشید.',
+      name: 'debitOwnEditIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای تغییر جایگاه، دستگیره (≡) کنار سپرده‌های خود را نگه دارید و به جایگاه‌های مجاز (قبل یا بعد از سپرده‌های صاحب وام) بکشید.`
+  String get debitOtherEditIntro {
+    return Intl.message(
+      'تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای تغییر جایگاه، دستگیره (≡) کنار سپرده‌های خود را نگه دارید و به جایگاه‌های مجاز (قبل یا بعد از سپرده‌های صاحب وام) بکشید.',
+      name: 'debitOtherEditIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده شما`
+  String get debitYourDeposit {
+    return Intl.message(
+      'سپرده شما',
+      name: 'debitYourDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `صاحب وام`
+  String get debitBorrowerBadge {
+    return Intl.message(
+      'صاحب وام',
+      name: 'debitBorrowerBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده:`
+  String get debitDepositNumber {
+    return Intl.message(
+      'شماره سپرده:',
+      name: 'debitDepositNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده اول:`
+  String get debitFirstDeposit {
+    return Intl.message(
+      'سپرده اول:',
+      name: 'debitFirstDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده دوم:`
+  String get debitSecondDeposit {
+    return Intl.message(
+      'سپرده دوم:',
+      name: 'debitSecondDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده جاری`
+  String get debitCurrentDeposit {
+    return Intl.message(
+      'سپرده جاری',
+      name: 'debitCurrentDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده قرض‌الحسنه`
+  String get debitInterestFreeDeposit {
+    return Intl.message(
+      'سپرده قرض‌الحسنه',
+      name: 'debitInterestFreeDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ویرایش اولویت سپرده‌ها`
+  String get debitEditPriority {
+    return Intl.message(
+      'ویرایش اولویت سپرده‌ها',
+      name: 'debitEditPriority',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تأیید و ثبت تغییرات`
+  String get debitSubmitChanges {
+    return Intl.message(
+      'تأیید و ثبت تغییرات',
+      name: 'debitSubmitChanges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حذف موقت از لیست`
+  String get debitDeleteTitle {
+    return Intl.message(
+      'حذف موقت از لیست',
+      name: 'debitDeleteTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حذف از لیست`
+  String get debitDeleteConfirm {
+    return Intl.message(
+      'حذف از لیست',
+      name: 'debitDeleteConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `آیا از حذف سپرده شماره {numbers} به نام «{name}» اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.`
+  String debitDeleteOtherBody(String numbers, String name) {
+    return Intl.message(
+      'آیا از حذف سپرده شماره $numbers به نام «$name» اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.',
+      name: 'debitDeleteOtherBody',
+      desc: '',
+      args: [numbers, name],
+    );
+  }
+
+  /// `آیا از حذف سپرده خود با شماره {numbers} اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.`
+  String debitDeleteMineBody(String numbers) {
+    return Intl.message(
+      'آیا از حذف سپرده خود با شماره $numbers اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.',
+      name: 'debitDeleteMineBody',
+      desc: '',
+      args: [numbers],
+    );
+  }
+
+  /// `در انتظار حذف`
+  String get debitPendingRemoval {
+    return Intl.message(
+      'در انتظار حذف',
+      name: 'debitPendingRemoval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست ویرایش سپرده‌های این وام ثبت شده است و تغییرات از فردا اعمال خواهد شد. (امکان ثبت تغییر جدید تنها یکبار در روز وجود دارد.)`
+  String get debitPendingNotice {
+    return Intl.message(
+      'درخواست ویرایش سپرده‌های این وام ثبت شده است و تغییرات از فردا اعمال خواهد شد. (امکان ثبت تغییر جدید تنها یکبار در روز وجود دارد.)',
+      name: 'debitPendingNotice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امروز برای این وام تغییر اولویت ثبت شده است. ثبت تغییر جدید از روز بعد امکان‌پذیر است.`
+  String get debitDailyLimit {
+    return Intl.message(
+      'امروز برای این وام تغییر اولویت ثبت شده است. ثبت تغییر جدید از روز بعد امکان‌پذیر است.',
+      name: 'debitDailyLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده خود را فقط قبل یا بعد از سپرده‌های صاحب وام قرار دهید.`
+  String get debitInvalidPosition {
+    return Intl.message(
+      'سپرده خود را فقط قبل یا بعد از سپرده‌های صاحب وام قرار دهید.',
+      name: 'debitInvalidPosition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جابه‌جایی اولویت سپرده`
+  String get debitDragHandle {
+    return Intl.message(
+      'جابه‌جایی اولویت سپرده',
+      name: 'debitDragHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `افزودن سپرده به پشت وام`
+  String get debitAddAction {
+    return Intl.message(
+      'افزودن سپرده به پشت وام',
+      name: 'debitAddAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `افزودن سپرده به پشت وام`
+  String get debitAddTitle {
+    return Intl.message(
+      'افزودن سپرده به پشت وام',
+      name: 'debitAddTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برای افزودن سپرده به پشت وام، شماره پرونده وام و کد ملی صاحب وام را استعلام بگیرید و سپس سپرده یا سپرده‌های مدنظر خود را انتخاب کنید. تغییرات ثبت‌شده از فردا اعمال خواهد شد.`
+  String get debitAddIntro {
+    return Intl.message(
+      'برای افزودن سپرده به پشت وام، شماره پرونده وام و کد ملی صاحب وام را استعلام بگیرید و سپس سپرده یا سپرده‌های مدنظر خود را انتخاب کنید. تغییرات ثبت‌شده از فردا اعمال خواهد شد.',
+      name: 'debitAddIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره پرونده وام*`
+  String get debitLoanNumberRequired {
+    return Intl.message(
+      'شماره پرونده وام*',
+      name: 'debitLoanNumberRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی صاحب وام*`
+  String get debitNationalIdRequired {
+    return Intl.message(
+      'کد ملی صاحب وام*',
+      name: 'debitNationalIdRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره پرونده وام را وارد کنید`
+  String get debitLoanNumberHint {
+    return Intl.message(
+      'شماره پرونده وام را وارد کنید',
+      name: 'debitLoanNumberHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی صاحب وام را وارد کنید`
+  String get debitNationalIdHint {
+    return Intl.message(
+      'کد ملی صاحب وام را وارد کنید',
+      name: 'debitNationalIdHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره پرونده وام معتبر نیست.`
+  String get debitLoanNumberInvalid {
+    return Intl.message(
+      'شماره پرونده وام معتبر نیست.',
+      name: 'debitLoanNumberInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پاک کردن شماره پرونده وام`
+  String get debitClearLoanNumber {
+    return Intl.message(
+      'پاک کردن شماره پرونده وام',
+      name: 'debitClearLoanNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پاک کردن کد ملی صاحب وام`
+  String get debitClearNationalId {
+    return Intl.message(
+      'پاک کردن کد ملی صاحب وام',
+      name: 'debitClearNationalId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `استعلام اطلاعات`
+  String get debitInquire {
+    return Intl.message(
+      'استعلام اطلاعات',
+      name: 'debitInquire',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده با اولویت اول*`
+  String get debitFirstPriorityRequired {
+    return Intl.message(
+      'سپرده با اولویت اول*',
+      name: 'debitFirstPriorityRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده با اولویت اول خود را انتخاب کنید`
+  String get debitFirstPriorityHint {
+    return Intl.message(
+      'سپرده با اولویت اول خود را انتخاب کنید',
+      name: 'debitFirstPriorityHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده با اولویت دوم`
+  String get debitSecondPriority {
+    return Intl.message(
+      'سپرده با اولویت دوم',
+      name: 'debitSecondPriority',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده با اولویت دوم خود را انتخاب کنید`
+  String get debitSecondPriorityHint {
+    return Intl.message(
+      'سپرده با اولویت دوم خود را انتخاب کنید',
+      name: 'debitSecondPriorityHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بدون سپرده دوم`
+  String get debitNoSecondPriority {
+    return Intl.message(
+      'بدون سپرده دوم',
+      name: 'debitNoSecondPriority',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپردهٔ قابل افزودن برای این وام وجود ندارد.`
+  String get debitNoEligibleDeposits {
+    return Intl.message(
+      'سپردهٔ قابل افزودن برای این وام وجود ندارد.',
+      name: 'debitNoEligibleDeposits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وامی برای نمایش وجود ندارد.`
+  String get debitEmpty {
+    return Intl.message(
+      'وامی برای نمایش وجود ندارد.',
+      name: 'debitEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تغییرات سپرده‌های پشت وام ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String get debitOwnReceipt {
+    return Intl.message(
+      'تغییرات سپرده‌های پشت وام ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'debitOwnReceipt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تغییرات سپرده‌های شما پشت وام {loan} به نام «{name}» ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String debitOtherReceipt(String loan, String name) {
+    return Intl.message(
+      'تغییرات سپرده‌های شما پشت وام $loan به نام «$name» ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'debitOtherReceipt',
+      desc: '',
+      args: [loan, name],
+    );
+  }
+
+  /// `سپرده‌های شما پشت وام {loan} به نام «{name}» از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String debitAddReceipt(String loan, String name) {
+    return Intl.message(
+      'سپرده‌های شما پشت وام $loan به نام «$name» از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'debitAddReceipt',
+      desc: '',
+      args: [loan, name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -1393,5 +1393,101 @@
         "type": "String"
       }
     }
+  },
+  "depositCreditMenu": "إدارة رصيد الحساب",
+  "supportReportsMenu": "تقارير الدعم",
+  "debitTitle": "إدارة خصم الأقساط",
+  "debitMyLoansTab": "الحسابات الداعمة لقروضي",
+  "debitOthersTab": "حساباتي الداعمة لقروض الآخرين",
+  "debitOverviewIntro": "تعرض معلومات الحسابات المرتبطة بالقرض حتى يوم أمس. تسري التغييرات المسجلة اليوم اعتباراً من الغد.",
+  "debitViewEdit": "عرض وتعديل",
+  "debitRemainingLabel": "الأقساط المتبقية:",
+  "debitInstallmentLabel": "مبلغ كل قسط:",
+  "debitBackingCount": "عدد الحسابات الداعمة:",
+  "debitYourFirstDeposit": "حسابك الأول:",
+  "debitYourSecondDeposit": "حسابك الثاني:",
+  "debitLoanNumberLabel": "رقم ملف القرض:",
+  "debitBorrowerLabel": "اسم المقترض:",
+  "debitDetailsTitle": "الحسابات الداعمة للقرض",
+  "debitOtherDetailsTitle": "الحسابات الداعمة لقرض آخر",
+  "debitEditTitle": "تعديل الحسابات الداعمة للقرض",
+  "debitEditOthersTitle": "تعديل أولويات الحسابات",
+  "debitOwnEditIntro": "يمكن تعديل الأولوية مرة واحدة لكل قرض في اليوم.\nاسحب المقبض (≡) على يمين البطاقة لتغيير ترتيبها.",
+  "debitOtherEditIntro": "يمكن تعديل الأولوية مرة واحدة لكل قرض في اليوم.\nاسحب حساباتك فقط إلى المواضع المسموحة قبل حسابات المقترض أو بعدها.",
+  "debitYourDeposit": "حسابك",
+  "debitBorrowerBadge": "المقترض",
+  "debitDepositNumber": "رقم الحساب:",
+  "debitFirstDeposit": "الحساب الأول:",
+  "debitSecondDeposit": "الحساب الثاني:",
+  "debitCurrentDeposit": "الحساب الجاري",
+  "debitInterestFreeDeposit": "حساب القرض الحسن",
+  "debitEditPriority": "تعديل أولويات الحسابات",
+  "debitSubmitChanges": "تأكيد التغييرات",
+  "debitDeleteTitle": "إزالة مؤقتة من القائمة",
+  "debitDeleteConfirm": "إزالة من القائمة",
+  "debitDeleteOtherBody": "هل تريد إزالة الحسابات {numbers} باسم {name}؟ لن يسري التغيير إلا بعد التأكيد النهائي.",
+  "debitDeleteMineBody": "هل تريد إزالة حسابك {numbers}؟ لن يسري التغيير إلا بعد التأكيد النهائي.",
+  "debitPendingRemoval": "بانتظار الإزالة",
+  "debitPendingNotice": "تم تسجيل طلب تعديل الحسابات ويسري غداً. يمكن تسجيل تعديل الأولوية مرة واحدة يومياً.",
+  "debitDailyLimit": "تم تسجيل تعديل الأولوية لهذا القرض اليوم. يتاح تعديل جديد في يوم البنك التالي.",
+  "debitInvalidPosition": "ضع حساباتك فقط قبل حسابات المقترض أو بعدها.",
+  "debitDragHandle": "تغيير أولوية الحساب",
+  "debitAddAction": "إضافة حساب داعم للقرض",
+  "debitAddTitle": "إضافة حساب داعم للقرض",
+  "debitAddIntro": "استعلم برقم ملف القرض والرقم الوطني للمقترض، ثم اختر حساباتك الداعمة. تسري التغييرات المسجلة غداً.",
+  "debitLoanNumberRequired": "رقم ملف القرض*",
+  "debitNationalIdRequired": "الرقم الوطني للمقترض*",
+  "debitLoanNumberHint": "أدخل رقم ملف القرض",
+  "debitNationalIdHint": "أدخل الرقم الوطني للمقترض",
+  "debitLoanNumberInvalid": "رقم ملف القرض غير صالح.",
+  "debitClearLoanNumber": "مسح رقم القرض",
+  "debitClearNationalId": "مسح الرقم الوطني",
+  "debitInquire": "الاستعلام عن المعلومات",
+  "debitFirstPriorityRequired": "الحساب ذو الأولوية الأولى*",
+  "debitFirstPriorityHint": "اختر حساب الأولوية الأولى",
+  "debitSecondPriority": "الحساب ذو الأولوية الثانية",
+  "debitSecondPriorityHint": "اختر حساب الأولوية الثانية",
+  "debitNoSecondPriority": "بدون حساب ثانٍ",
+  "debitNoEligibleDeposits": "لا يوجد حساب مؤهل للإضافة لهذا القرض.",
+  "debitEmpty": "لا توجد قروض للعرض.",
+  "debitOwnReceipt": "تم تسجيل تعديلات الحسابات الداعمة وتُطبق غداً. تابع الطلب في تقارير طلباتي.",
+  "debitOtherReceipt": "تم تسجيل تعديلات حساباتك الداعمة للقرض {loan} باسم {name} وتُطبق غداً. تابعها في تقارير طلباتي.",
+  "debitAddReceipt": "تُضاف حساباتك الداعمة للقرض {loan} باسم {name} غداً. تابع الطلب في تقارير طلباتي.",
+  "@debitDeleteOtherBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitDeleteMineBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitOtherReceipt": {
+    "placeholders": {
+      "loan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitAddReceipt": {
+    "placeholders": {
+      "loan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

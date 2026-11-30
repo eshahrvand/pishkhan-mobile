@@ -1465,5 +1465,101 @@
         "type": "String"
       }
     }
+  },
+  "depositCreditMenu": "Deposit credit management",
+  "supportReportsMenu": "Support reports",
+  "debitTitle": "Installment debit management",
+  "debitMyLoansTab": "Deposits backing my loans",
+  "debitOthersTab": "My deposits backing others",
+  "debitOverviewIntro": "Linked deposit information reflects the latest state through yesterday. Changes registered today take effect tomorrow.",
+  "debitViewEdit": "View and edit",
+  "debitRemainingLabel": "Remaining installments:",
+  "debitInstallmentLabel": "Each installment:",
+  "debitBackingCount": "Backing deposits:",
+  "debitYourFirstDeposit": "Your first deposit:",
+  "debitYourSecondDeposit": "Your second deposit:",
+  "debitLoanNumberLabel": "Loan file number:",
+  "debitBorrowerLabel": "Borrower name:",
+  "debitDetailsTitle": "Loan backing deposits",
+  "debitOtherDetailsTitle": "Deposits backing another loan",
+  "debitEditTitle": "Edit loan backing deposits",
+  "debitEditOthersTitle": "Edit deposit priorities",
+  "debitOwnEditIntro": "Priorities can be changed once per loan per day.\nDrag the handle (≡) on the right of a card to reorder it.",
+  "debitOtherEditIntro": "Priorities can be changed once per loan per day.\nDrag only your own deposits to allowed positions before or after borrower deposits.",
+  "debitYourDeposit": "Your deposit",
+  "debitBorrowerBadge": "Borrower",
+  "debitDepositNumber": "Deposit number:",
+  "debitFirstDeposit": "First deposit:",
+  "debitSecondDeposit": "Second deposit:",
+  "debitCurrentDeposit": "Current deposit",
+  "debitInterestFreeDeposit": "Interest-free deposit",
+  "debitEditPriority": "Edit deposit priorities",
+  "debitSubmitChanges": "Confirm changes",
+  "debitDeleteTitle": "Remove from draft list",
+  "debitDeleteConfirm": "Remove from list",
+  "debitDeleteOtherBody": "Remove deposit(s) {numbers} belonging to {name}? This change only applies after final confirmation.",
+  "debitDeleteMineBody": "Remove your deposit(s) {numbers}? This change only applies after final confirmation.",
+  "debitPendingRemoval": "Pending removal",
+  "debitPendingNotice": "A change request is registered and takes effect tomorrow. A new priority request is allowed once per day.",
+  "debitDailyLimit": "A priority change was registered for this loan today. Another change is available next bank day.",
+  "debitInvalidPosition": "Place your deposits only before or after borrower deposits.",
+  "debitDragHandle": "Move deposit priority",
+  "debitAddAction": "Add backing deposit",
+  "debitAddTitle": "Add loan backing deposits",
+  "debitAddIntro": "Inquire using the loan file number and borrower national ID, then choose your backing deposits. Registered changes take effect tomorrow.",
+  "debitLoanNumberRequired": "Loan file number*",
+  "debitNationalIdRequired": "Borrower national ID*",
+  "debitLoanNumberHint": "Enter loan file number",
+  "debitNationalIdHint": "Enter borrower national ID",
+  "debitLoanNumberInvalid": "Invalid loan file number.",
+  "debitClearLoanNumber": "Clear loan number",
+  "debitClearNationalId": "Clear national ID",
+  "debitInquire": "Inquire information",
+  "debitFirstPriorityRequired": "First-priority deposit*",
+  "debitFirstPriorityHint": "Choose your first-priority deposit",
+  "debitSecondPriority": "Second-priority deposit",
+  "debitSecondPriorityHint": "Choose your second-priority deposit",
+  "debitNoSecondPriority": "No second deposit",
+  "debitNoEligibleDeposits": "No eligible deposit can be added to this loan.",
+  "debitEmpty": "No loans to display.",
+  "debitOwnReceipt": "Your backing deposit changes were registered and take effect tomorrow. Track the request in My request reports.",
+  "debitOtherReceipt": "Changes to your deposits backing loan {loan} for {name} were registered and take effect tomorrow. Track them in My request reports.",
+  "debitAddReceipt": "Your deposits backing loan {loan} for {name} take effect tomorrow. Track the request in My request reports.",
+  "@debitDeleteOtherBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitDeleteMineBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitOtherReceipt": {
+    "placeholders": {
+      "loan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitAddReceipt": {
+    "placeholders": {
+      "loan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

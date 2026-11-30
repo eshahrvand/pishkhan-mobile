@@ -12,6 +12,8 @@ class LoanSelectionCard extends StatelessWidget {
     required this.title,
     required this.selected,
     this.selection,
+    this.leadingContent,
+    this.trailingContent,
     this.leadingIcon = const AvpImage(
       image: '${AppConstants.baseImage}loan_request_coins.svg',
       width: 18,
@@ -29,6 +31,8 @@ class LoanSelectionCard extends StatelessWidget {
     this.dividerPaintHeight = 1,
     this.titleStyle,
     this.contentPadding = const EdgeInsets.all(16),
+    this.borderColor,
+    this.dividerFit = BoxFit.contain,
     this.onSelected,
     required this.onDetails,
   });
@@ -39,6 +43,8 @@ class LoanSelectionCard extends StatelessWidget {
   final BorderRadius borderRadius;
   final bool selected;
   final Widget? selection;
+  final Widget? leadingContent;
+  final Widget? trailingContent;
   final Widget? leadingIcon;
   final Widget child;
   final Widget? expandedContent;
@@ -48,6 +54,8 @@ class LoanSelectionCard extends StatelessWidget {
   final double dividerPaintHeight;
   final TextStyle? titleStyle;
   final EdgeInsetsGeometry contentPadding;
+  final Color? borderColor;
+  final BoxFit dividerFit;
   final VoidCallback? onSelected;
   final VoidCallback onDetails;
   @override
@@ -57,9 +65,9 @@ class LoanSelectionCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius,
         side: BorderSide(
-          color: selected
-              ? context.colors.primary
-              : context.colors.borderSubtle,
+          color:
+              borderColor ??
+              (selected ? context.colors.primary : context.colors.borderSubtle),
         ),
       ),
       child: InkWell(
@@ -75,6 +83,10 @@ class LoanSelectionCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (leadingContent != null) ...[
+                    leadingContent!,
+                    const SizedBox(width: 12),
+                  ],
                   if (selection != null) ...[
                     SizedBox(
                       width: 28,
@@ -130,6 +142,7 @@ class LoanSelectionCard extends StatelessWidget {
                               maxHeight: dividerPaintHeight,
                               child: AvpImage(
                                 image: dividerAsset,
+                                fit: dividerFit,
                                 width: double.infinity,
                                 height: dividerPaintHeight,
                               ),
@@ -141,6 +154,10 @@ class LoanSelectionCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (trailingContent != null) ...[
+                    const SizedBox(width: 12),
+                    trailingContent!,
+                  ],
                 ],
               ),
               if (expandedContent != null) ...[

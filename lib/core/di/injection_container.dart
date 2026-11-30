@@ -1,3 +1,6 @@
+import 'package:pishkhan_mobile/features/loans/domain/repositories/installment_debit_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/installment_debit_usecase.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_installment_debit_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/support_reports_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/support_reports_usecase.dart';
 import 'package:pishkhan_mobile/features/loans/data/repositories/mock_support_reports_repository.dart';
@@ -115,6 +118,24 @@ void configureDependencies({GetIt? container}) {
   dependencies.registerLazySingleton<GuaranteeDocumentsRepository>(
     () =>
         MockGuaranteeDocumentsRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<InstallmentDebitRepository>(
+    () => MockInstallmentDebitRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<FetchInstallmentDebitCatalogUseCase>(
+    () => FetchInstallmentDebitCatalogUseCase(
+      dependencies<InstallmentDebitRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<InquireLoanBackingUseCase>(
+    () => InquireLoanBackingUseCase(dependencies<InstallmentDebitRepository>()),
+  );
+  dependencies.registerLazySingleton<SubmitDebitPriorityUseCase>(
+    () =>
+        SubmitDebitPriorityUseCase(dependencies<InstallmentDebitRepository>()),
+  );
+  dependencies.registerLazySingleton<SubmitLoanBackingUseCase>(
+    () => SubmitLoanBackingUseCase(dependencies<InstallmentDebitRepository>()),
   );
   dependencies.registerLazySingleton<SupportReportsRepository>(
     () => MockSupportReportsRepository(),

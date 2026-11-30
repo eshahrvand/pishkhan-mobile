@@ -22,65 +22,77 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(percentage) => "${percentage}%";
 
-  static String m1(amount) => "${amount} million tomans";
+  static String m1(loan, name) =>
+      "Your deposits backing loan ${loan} for ${name} take effect tomorrow. Track the request in My request reports.";
 
-  static String m2(amount) => "${amount} tomans";
+  static String m2(numbers) =>
+      "Remove your deposit(s) ${numbers}? This change only applies after final confirmation.";
 
-  static String m3(number) => "Remove card ${number}";
+  static String m3(numbers, name) =>
+      "Remove deposit(s) ${numbers} belonging to ${name}? This change only applies after final confirmation.";
 
-  static String m4(count) => "Selected cards (${count})";
+  static String m4(loan, name) =>
+      "Changes to your deposits backing loan ${loan} for ${name} were registered and take effect tomorrow. Track them in My request reports.";
 
-  static String m5(current, total, title) =>
+  static String m5(amount) => "${amount} million tomans";
+
+  static String m6(amount) => "${amount} tomans";
+
+  static String m7(number) => "Remove card ${number}";
+
+  static String m8(count) => "Selected cards (${count})";
+
+  static String m9(current, total, title) =>
       "Step ${current} of ${total}, ${title}";
 
-  static String m6(number) =>
+  static String m10(number) =>
       "You have an active loan application, number ⁦${number}⁩. Resolve its status before submitting an installment correction request.";
 
-  static String m7(name, nationalId, loanNumber, count) =>
+  static String m11(name, nationalId, loanNumber, count) =>
       "I, ${name}, national ID ${nationalId}, as the borrower for loan ⁦${loanNumber}⁩, request assistance to reschedule this loan into a maximum of ${count} installments. I hereby waive any claim or objection against Resalat Qard al-Hasan Bank concerning this loan.";
 
-  static String m8(count) => "${count} months";
+  static String m12(count) => "${count} months";
 
-  static String m9(loanNumber) =>
+  static String m13(loanNumber) =>
       "The rescheduling request for loan ⁦${loanNumber}⁩ was submitted for bank review. You can follow its status in My requests.";
 
-  static String m10(amount) =>
+  static String m14(amount) =>
       "برای دریافت این مبلغ به ضامن نیاز دارید. شما و ضامن هر کدام باید یک فقره سفته الکترونیک به مبلغ ۱۲۰٪ مبلغ وام درخواستی، به ارزش ${amount} از سامانه آی‌کاپ خریداری یا چک الکترونیک در وجه بانک قرض‌الحسنه رسالت ثبت نمایید.";
 
-  static String m11(amount) =>
+  static String m15(amount) =>
       "برای ضمانت وام خود، لازم است سفته یا چک الکترونیک معادل ۱۲۰٪ مبلغ وام به ارزش ${amount} تهیه کنید.";
 
-  static String m12(phone) =>
+  static String m16(phone) =>
       "کد OTP ارسال شده به شماره ${phone} را وارد کنید.";
 
-  static String m13(amount) =>
+  static String m17(amount) =>
       "برای دریافت این مبلغ به ضامن نیاز ندارید. کافیست یک فقره سفته الکترونیک به مبلغ ۱۲۰٪ مبلغ وام خود به ارزش ${amount} از سامانه آی‌کاپ خریداری یا چک الکترونیک در وجه بانک قرض‌الحسنه رسالت ثبت نمایید.";
 
-  static String m14(page) => "Step ${page} of 4";
+  static String m18(page) => "Step ${page} of 4";
 
-  static String m15(amount) => "Maximum daily transfer: ${amount} rials";
+  static String m19(amount) => "Maximum daily transfer: ${amount} rials";
 
-  static String m16(amount) => "${amount} tomans";
+  static String m20(amount) => "${amount} tomans";
 
-  static String m17(phone) => "Enter the dynamic code sent to ${phone}.";
+  static String m21(phone) => "Enter the dynamic code sent to ${phone}.";
 
-  static String m18(occupation) =>
+  static String m22(occupation) =>
       "Are you sure you want to delete your occupation (${occupation})?";
 
-  static String m19(selected, existing) =>
+  static String m23(selected, existing) =>
       "The selected occupation (${selected}) is incompatible with your existing occupation (${existing}).";
 
-  static String m20(previous, selected) =>
+  static String m24(previous, selected) =>
       "Changing from ${previous} to ${selected} requires operator review. Changes will be visible after approval.";
 
-  static String m21(amount, months, deposit, name) =>
+  static String m25(amount, months, deposit, name) =>
       "Confirming returns the ${amount} Rial credit (${months} months), transferred to your deposit (${deposit}), to the supporter (${name}). Are you sure you want to return this credit?";
 
-  static String m22(max) => "The card count must be between 1 and ${max}.";
+  static String m26(max) => "The card count must be between 1 and ${max}.";
 
-  static String m23(amount) => "The issuance fee per card is ${amount}";
+  static String m27(amount) => "The issuance fee per card is ${amount}";
 
-  static String m24(amount) => "${amount} toman";
+  static String m28(amount) => "${amount} toman";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -966,6 +978,157 @@ class MessageLookup extends MessageLookupByLibrary {
     "dashboardYourFavorites": MessageLookupByLibrary.simpleMessage(
       "Your favorites",
     ),
+    "debitAddAction": MessageLookupByLibrary.simpleMessage(
+      "Add backing deposit",
+    ),
+    "debitAddIntro": MessageLookupByLibrary.simpleMessage(
+      "Inquire using the loan file number and borrower national ID, then choose your backing deposits. Registered changes take effect tomorrow.",
+    ),
+    "debitAddReceipt": m1,
+    "debitAddTitle": MessageLookupByLibrary.simpleMessage(
+      "Add loan backing deposits",
+    ),
+    "debitBackingCount": MessageLookupByLibrary.simpleMessage(
+      "Backing deposits:",
+    ),
+    "debitBorrowerBadge": MessageLookupByLibrary.simpleMessage("Borrower"),
+    "debitBorrowerLabel": MessageLookupByLibrary.simpleMessage(
+      "Borrower name:",
+    ),
+    "debitClearLoanNumber": MessageLookupByLibrary.simpleMessage(
+      "Clear loan number",
+    ),
+    "debitClearNationalId": MessageLookupByLibrary.simpleMessage(
+      "Clear national ID",
+    ),
+    "debitCurrentDeposit": MessageLookupByLibrary.simpleMessage(
+      "Current deposit",
+    ),
+    "debitDailyLimit": MessageLookupByLibrary.simpleMessage(
+      "A priority change was registered for this loan today. Another change is available next bank day.",
+    ),
+    "debitDeleteConfirm": MessageLookupByLibrary.simpleMessage(
+      "Remove from list",
+    ),
+    "debitDeleteMineBody": m2,
+    "debitDeleteOtherBody": m3,
+    "debitDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "Remove from draft list",
+    ),
+    "debitDepositNumber": MessageLookupByLibrary.simpleMessage(
+      "Deposit number:",
+    ),
+    "debitDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Loan backing deposits",
+    ),
+    "debitDragHandle": MessageLookupByLibrary.simpleMessage(
+      "Move deposit priority",
+    ),
+    "debitEditOthersTitle": MessageLookupByLibrary.simpleMessage(
+      "Edit deposit priorities",
+    ),
+    "debitEditPriority": MessageLookupByLibrary.simpleMessage(
+      "Edit deposit priorities",
+    ),
+    "debitEditTitle": MessageLookupByLibrary.simpleMessage(
+      "Edit loan backing deposits",
+    ),
+    "debitEmpty": MessageLookupByLibrary.simpleMessage("No loans to display."),
+    "debitFirstDeposit": MessageLookupByLibrary.simpleMessage("First deposit:"),
+    "debitFirstPriorityHint": MessageLookupByLibrary.simpleMessage(
+      "Choose your first-priority deposit",
+    ),
+    "debitFirstPriorityRequired": MessageLookupByLibrary.simpleMessage(
+      "First-priority deposit*",
+    ),
+    "debitInquire": MessageLookupByLibrary.simpleMessage("Inquire information"),
+    "debitInstallmentLabel": MessageLookupByLibrary.simpleMessage(
+      "Each installment:",
+    ),
+    "debitInterestFreeDeposit": MessageLookupByLibrary.simpleMessage(
+      "Interest-free deposit",
+    ),
+    "debitInvalidPosition": MessageLookupByLibrary.simpleMessage(
+      "Place your deposits only before or after borrower deposits.",
+    ),
+    "debitLoanNumberHint": MessageLookupByLibrary.simpleMessage(
+      "Enter loan file number",
+    ),
+    "debitLoanNumberInvalid": MessageLookupByLibrary.simpleMessage(
+      "Invalid loan file number.",
+    ),
+    "debitLoanNumberLabel": MessageLookupByLibrary.simpleMessage(
+      "Loan file number:",
+    ),
+    "debitLoanNumberRequired": MessageLookupByLibrary.simpleMessage(
+      "Loan file number*",
+    ),
+    "debitMyLoansTab": MessageLookupByLibrary.simpleMessage(
+      "Deposits backing my loans",
+    ),
+    "debitNationalIdHint": MessageLookupByLibrary.simpleMessage(
+      "Enter borrower national ID",
+    ),
+    "debitNationalIdRequired": MessageLookupByLibrary.simpleMessage(
+      "Borrower national ID*",
+    ),
+    "debitNoEligibleDeposits": MessageLookupByLibrary.simpleMessage(
+      "No eligible deposit can be added to this loan.",
+    ),
+    "debitNoSecondPriority": MessageLookupByLibrary.simpleMessage(
+      "No second deposit",
+    ),
+    "debitOtherDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Deposits backing another loan",
+    ),
+    "debitOtherEditIntro": MessageLookupByLibrary.simpleMessage(
+      "Priorities can be changed once per loan per day.\nDrag only your own deposits to allowed positions before or after borrower deposits.",
+    ),
+    "debitOtherReceipt": m4,
+    "debitOthersTab": MessageLookupByLibrary.simpleMessage(
+      "My deposits backing others",
+    ),
+    "debitOverviewIntro": MessageLookupByLibrary.simpleMessage(
+      "Linked deposit information reflects the latest state through yesterday. Changes registered today take effect tomorrow.",
+    ),
+    "debitOwnEditIntro": MessageLookupByLibrary.simpleMessage(
+      "Priorities can be changed once per loan per day.\nDrag the handle (≡) on the right of a card to reorder it.",
+    ),
+    "debitOwnReceipt": MessageLookupByLibrary.simpleMessage(
+      "Your backing deposit changes were registered and take effect tomorrow. Track the request in My request reports.",
+    ),
+    "debitPendingNotice": MessageLookupByLibrary.simpleMessage(
+      "A change request is registered and takes effect tomorrow. A new priority request is allowed once per day.",
+    ),
+    "debitPendingRemoval": MessageLookupByLibrary.simpleMessage(
+      "Pending removal",
+    ),
+    "debitRemainingLabel": MessageLookupByLibrary.simpleMessage(
+      "Remaining installments:",
+    ),
+    "debitSecondDeposit": MessageLookupByLibrary.simpleMessage(
+      "Second deposit:",
+    ),
+    "debitSecondPriority": MessageLookupByLibrary.simpleMessage(
+      "Second-priority deposit",
+    ),
+    "debitSecondPriorityHint": MessageLookupByLibrary.simpleMessage(
+      "Choose your second-priority deposit",
+    ),
+    "debitSubmitChanges": MessageLookupByLibrary.simpleMessage(
+      "Confirm changes",
+    ),
+    "debitTitle": MessageLookupByLibrary.simpleMessage(
+      "Installment debit management",
+    ),
+    "debitViewEdit": MessageLookupByLibrary.simpleMessage("View and edit"),
+    "debitYourDeposit": MessageLookupByLibrary.simpleMessage("Your deposit"),
+    "debitYourFirstDeposit": MessageLookupByLibrary.simpleMessage(
+      "Your first deposit:",
+    ),
+    "debitYourSecondDeposit": MessageLookupByLibrary.simpleMessage(
+      "Your second deposit:",
+    ),
     "depositBlockIntro": MessageLookupByLibrary.simpleMessage(
       "Select a deposit and the reason for blocking it",
     ),
@@ -1005,6 +1168,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "depositCreditInterestFree": MessageLookupByLibrary.simpleMessage(
       "Interest-free deposit",
     ),
+    "depositCreditMenu": MessageLookupByLibrary.simpleMessage(
+      "Deposit credit management",
+    ),
     "depositCreditNext": MessageLookupByLibrary.simpleMessage("Next step"),
     "depositCreditNextReview": MessageLookupByLibrary.simpleMessage(
       "Next: review and submit",
@@ -1043,7 +1209,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "depositCreditTitle": MessageLookupByLibrary.simpleMessage(
       "My deposit credit management",
     ),
-    "depositCreditTomanAmount": m1,
+    "depositCreditTomanAmount": m5,
     "depositCreditTotalTransfer": MessageLookupByLibrary.simpleMessage(
       "Total transferred credit (10 months):",
     ),
@@ -1113,7 +1279,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "depositListStatus": MessageLookupByLibrary.simpleMessage("Status"),
     "depositMandate": MessageLookupByLibrary.simpleMessage("Deposit mandate"),
     "depositMandateAmount": MessageLookupByLibrary.simpleMessage("Amount"),
-    "depositMandateAmountToman": m2,
+    "depositMandateAmountToman": m6,
     "depositMandateBroker": MessageLookupByLibrary.simpleMessage("Broker"),
     "depositMandateCompany": MessageLookupByLibrary.simpleMessage("Company"),
     "depositMandateCompanyHint": MessageLookupByLibrary.simpleMessage(
@@ -1305,12 +1471,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "giftBalanceRemaining": MessageLookupByLibrary.simpleMessage(
       "Remaining balance (rial)",
     ),
-    "giftBalanceRemoveCard": m3,
+    "giftBalanceRemoveCard": m7,
     "giftBalanceSearch": MessageLookupByLibrary.simpleMessage(
       "Search by card number",
     ),
     "giftBalanceSelectAll": MessageLookupByLibrary.simpleMessage("Select all"),
-    "giftBalanceSelectedList": m4,
+    "giftBalanceSelectedList": m8,
     "giftBalanceSelection": MessageLookupByLibrary.simpleMessage(
       "Select cards",
     ),
@@ -1535,7 +1701,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "issuanceSelectionTitle": MessageLookupByLibrary.simpleMessage(
       "Select account and issuance type",
     ),
-    "issuanceStepSemantic": m5,
+    "issuanceStepSemantic": m9,
     "issuanceSubmit": MessageLookupByLibrary.simpleMessage(
       "Confirm and submit request",
     ),
@@ -1580,7 +1746,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loanCorrectionAmount": MessageLookupByLibrary.simpleMessage(
       "Payment amount:",
     ),
-    "loanCorrectionBlockedBody": m6,
+    "loanCorrectionBlockedBody": m10,
     "loanCorrectionBlockedTitle": MessageLookupByLibrary.simpleMessage(
       "The request cannot be submitted",
     ),
@@ -1613,7 +1779,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loanDeferralConfirm": MessageLookupByLibrary.simpleMessage(
       "Confirm and submit",
     ),
-    "loanDeferralConsent": m7,
+    "loanDeferralConsent": m11,
     "loanDeferralConsentTitle": MessageLookupByLibrary.simpleMessage(
       "Undertaking confirmation",
     ),
@@ -1641,7 +1807,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loanDeferralLast": MessageLookupByLibrary.simpleMessage(
       "Last installment:",
     ),
-    "loanDeferralMonths": m8,
+    "loanDeferralMonths": m12,
     "loanDeferralNotYetDue": MessageLookupByLibrary.simpleMessage(
       "After maturity:",
     ),
@@ -1650,7 +1816,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loanDeferralProduct": MessageLookupByLibrary.simpleMessage(
       "Standard interest-free loan without fees",
     ),
-    "loanDeferralReceipt": m9,
+    "loanDeferralReceipt": m13,
     "loanDeferralReceived": MessageLookupByLibrary.simpleMessage(
       "Disbursement date:",
     ),
@@ -1743,7 +1909,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "در انتظار امضا",
     ),
     "loanRequestBankDebt": MessageLookupByLibrary.simpleMessage("بدهی بانکی"),
-    "loanRequestBothAssessmentHint": m10,
+    "loanRequestBothAssessmentHint": m14,
     "loanRequestCancel": MessageLookupByLibrary.simpleMessage("انصراف"),
     "loanRequestCancelPrompt": MessageLookupByLibrary.simpleMessage(
       "از انصراف از درخواست جاری مطمئن هستید؟",
@@ -1771,7 +1937,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loanRequestCollateralBefore": MessageLookupByLibrary.simpleMessage(
       "برای ضمانت وام خود، لازم است سند الکترونیک معادل ۱۲۰٪ مبلغ وام، به ارزش ",
     ),
-    "loanRequestCollateralDetails": m11,
+    "loanRequestCollateralDetails": m15,
     "loanRequestContinue": MessageLookupByLibrary.simpleMessage("ادامه فرآیند"),
     "loanRequestContract": MessageLookupByLibrary.simpleMessage(
       "امضاء قرارداد",
@@ -1920,14 +2086,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "loanRequestOtpInvalid": MessageLookupByLibrary.simpleMessage(
       "کد تایید صحیح نیست یا منقضی شده است.",
     ),
-    "loanRequestOtpMessage": m12,
+    "loanRequestOtpMessage": m16,
     "loanRequestOtpTitle": MessageLookupByLibrary.simpleMessage(
       "کد تایید را وارد کنید",
     ),
     "loanRequestOutstandingDebt": MessageLookupByLibrary.simpleMessage(
       "مانده بدهی",
     ),
-    "loanRequestOwnAssessmentHint": m13,
+    "loanRequestOwnAssessmentHint": m17,
     "loanRequestOwnCollateralHint": MessageLookupByLibrary.simpleMessage(
       "برای ضمانت وام خود، چک یا سفته الکترونیک معادل ۱۲۰٪ مبلغ وام در وجه بانک تهیه و شناسه آن را وارد کنید.",
     ),
@@ -2086,7 +2252,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "modernGuideOther": MessageLookupByLibrary.simpleMessage(
       "Select Change password under Other.",
     ),
-    "modernGuidePage": m14,
+    "modernGuidePage": m18,
     "modernGuidePassword": MessageLookupByLibrary.simpleMessage(
       "Enter your current password, then enter and repeat your new password.",
     ),
@@ -2112,7 +2278,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "modernLimitsTitle": MessageLookupByLibrary.simpleMessage(
       "Change transfer limits",
     ),
-    "modernMaximumLimit": m15,
+    "modernMaximumLimit": m19,
     "modernOperations": MessageLookupByLibrary.simpleMessage(
       "Mobile banking services",
     ),
@@ -2149,7 +2315,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "modernTermsUnavailable": MessageLookupByLibrary.simpleMessage(
       "The terms for this service have not been provided yet.",
     ),
-    "modernToman": m16,
+    "modernToman": m20,
     "modernUsername": MessageLookupByLibrary.simpleMessage("Username"),
     "modernUsernameNotice": MessageLookupByLibrary.simpleMessage(
       "Your default username is your customer number, printed above your bank card number.",
@@ -2205,7 +2371,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notificationYesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
     "notificationsLabel": MessageLookupByLibrary.simpleMessage("Notifications"),
     "otpHint": MessageLookupByLibrary.simpleMessage("Enter the code"),
-    "otpSentMessage": m17,
+    "otpSentMessage": m21,
     "otpSentTitle": MessageLookupByLibrary.simpleMessage("Code sent."),
     "passwordApprovedBody": MessageLookupByLibrary.simpleMessage(
       "An SMS containing mobile banking credentials will be sent. You can sign in using the credentials in that message.",
@@ -2382,7 +2548,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileDeleteJobInformation": MessageLookupByLibrary.simpleMessage(
       "Delete occupation",
     ),
-    "profileDeleteJobInformationPrompt": m18,
+    "profileDeleteJobInformationPrompt": m22,
     "profileDescription": MessageLookupByLibrary.simpleMessage("Description"),
     "profileDescriptionRequired": MessageLookupByLibrary.simpleMessage(
       "Enter an occupation description",
@@ -2395,7 +2561,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileHome": MessageLookupByLibrary.simpleMessage("Home"),
     "profileHomemaker": MessageLookupByLibrary.simpleMessage("Homemaker"),
     "profileJobInformation": MessageLookupByLibrary.simpleMessage("Occupation"),
-    "profileJobInformationConflict": m19,
+    "profileJobInformationConflict": m23,
     "profileJobInformationDescription": MessageLookupByLibrary.simpleMessage(
       "Occupation description",
     ),
@@ -2415,7 +2581,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileJobInformationQueued": MessageLookupByLibrary.simpleMessage(
       "Your occupation request was submitted and will appear after review.",
     ),
-    "profileJobInformationReview": m20,
+    "profileJobInformationReview": m24,
     "profileLabel": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileMinimumAddress": MessageLookupByLibrary.simpleMessage(
       "At least one home address is required. Register another home address before changing this address to work or deleting it.",
@@ -2602,6 +2768,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "supportReportsDate": MessageLookupByLibrary.simpleMessage(
       "Transfer date:",
     ),
+    "supportReportsMenu": MessageLookupByLibrary.simpleMessage(
+      "Support reports",
+    ),
     "supportReportsMonthSuffix": MessageLookupByLibrary.simpleMessage("months"),
     "supportReportsMyDeposit": MessageLookupByLibrary.simpleMessage(
       "Your deposit:",
@@ -2621,7 +2790,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "supportReportsReturn": MessageLookupByLibrary.simpleMessage(
       "Return credit",
     ),
-    "supportReportsReturnBody": m21,
+    "supportReportsReturnBody": m25,
     "supportReportsReturnTitle": MessageLookupByLibrary.simpleMessage(
       "Return support credit",
     ),
@@ -2924,7 +3093,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestCount": MessageLookupByLibrary.simpleMessage(
       "Number of virtual cards",
     ),
-    "virtualRequestCountError": m22,
+    "virtualRequestCountError": m26,
     "virtualRequestCountHint": MessageLookupByLibrary.simpleMessage(
       "Enter the number of virtual cards you need",
     ),
@@ -2937,7 +3106,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestEmpty": MessageLookupByLibrary.simpleMessage(
       "No deposits are available for virtual card issuance.",
     ),
-    "virtualRequestFeeNotice": m23,
+    "virtualRequestFeeNotice": m27,
     "virtualRequestMockReceipt": MessageLookupByLibrary.simpleMessage(
       "Demo request registered. No virtual cards were created and no payment was made.",
     ),
@@ -3077,7 +3246,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletToDate": MessageLookupByLibrary.simpleMessage("To date"),
     "walletToDeposit": MessageLookupByLibrary.simpleMessage("To deposit"),
     "walletToday": MessageLookupByLibrary.simpleMessage("Today"),
-    "walletTomanAmount": m24,
+    "walletTomanAmount": m28,
     "walletTrackingId": MessageLookupByLibrary.simpleMessage("Tracking number"),
     "walletTransactionDate": MessageLookupByLibrary.simpleMessage(
       "Transaction date",

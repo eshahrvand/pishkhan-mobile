@@ -4,6 +4,7 @@ abstract final class AppRoutes {
   static const unblockCard = '/cards/unblock';
   static const splash = '/launch/splash';
 
+  static const installmentDebit = '/loans/installment-debit';
   static const loanRequest = '/loans/request';
   static const guaranteeDocuments = '/loans/guarantee-documents';
   static const supportReports = '/loans/support-reports';

@@ -8,6 +8,7 @@ class SubmittedRequest extends Equatable {
     required this.referenceNumber,
     required this.createdAt,
     this.isCancelled = false,
+    this.effectiveAt,
     List<String> itemIds = const [],
   }) : itemIds = List.unmodifiable(itemIds);
   final String trackingId;
@@ -15,6 +16,7 @@ class SubmittedRequest extends Equatable {
   final String referenceNumber;
   final DateTime createdAt;
   final bool isCancelled;
+  final DateTime? effectiveAt;
   final List<String> itemIds;
   @override
   List<Object?> get props => [
@@ -23,6 +25,7 @@ class SubmittedRequest extends Equatable {
     referenceNumber,
     createdAt,
     isCancelled,
+    effectiveAt,
     itemIds,
   ];
 }
@@ -44,6 +47,7 @@ class SubmittedRequestStore {
       referenceNumber: request.referenceNumber,
       createdAt: request.createdAt,
       isCancelled: true,
+      effectiveAt: request.effectiveAt,
       itemIds: request.itemIds,
     );
   }

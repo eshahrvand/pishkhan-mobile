@@ -3,6 +3,20 @@ import 'package:pishkhan_mobile/core/result/failure.dart';
 /// Prepared request-error text; no State publication or Flutter dependency.
 String getRequestErrorMessage(Failure failure) {
   switch (failure.code) {
+    case 'debit.inquiry.unavailable':
+      return 'شماره پرونده و کد ملی صاحب وام مطابقت ندارند یا وام قابل استعلام نیست.';
+    case 'debit.inquiry.identity_changed':
+    case 'debit.inquiry.expired':
+      return 'اعتبار استعلام پایان یافته یا اطلاعات وام تغییر کرده است. دوباره استعلام بگیرید.';
+    case 'debit.priority.daily_limit':
+      return 'ثبت تغییر اولویت برای هر وام تنها یک‌بار در روز امکان‌پذیر است.';
+    case 'debit.priority.invalid':
+      return 'ترتیب یا حذف سپرده‌ها مجاز نیست. سپرده‌های محافظت‌شده را حفظ کنید.';
+    case 'debit.backing.invalid':
+    case 'debit.backing.duplicate':
+      return 'سپرده انتخاب‌شده قابل افزودن نیست یا قبلاً برای این وام ثبت شده است.';
+    case 'debit.request.identity_changed':
+      return 'اطلاعات درخواست تغییر کرده است. فهرست وام‌ها را به‌روزرسانی کنید.';
     case 'support-report.return.unavailable':
       return 'این اعتبار در حال حاضر قابل بازگرداندن نیست. گزارش‌ها را به‌روزرسانی کنید.';
     case 'support-report.return.identity_changed':

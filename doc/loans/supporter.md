@@ -1,7 +1,7 @@
 # Supporter (حامی باش)
 
 Implemented 2026-11-30. The existing Loans service `loan-introduce` opens
-`/loans/supporter`; the menu's existing «معرفی وام» label is retained. An optional
+`/loans/supporter`; the menu label is «حامی باش». An optional
 source deposit from the caller is resolved by the initial catalog fetch.
 
 ## Flow and ownership

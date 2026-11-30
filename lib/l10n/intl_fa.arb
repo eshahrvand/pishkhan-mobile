@@ -1492,5 +1492,101 @@
         "type": "String"
       }
     }
+  },
+  "depositCreditMenu": "مدیریت اعتبار سپرده",
+  "supportReportsMenu": "گزارش حمایت",
+  "debitTitle": "مدیریت کسر اقساط",
+  "debitMyLoansTab": "سپرده‌های پشت وام من",
+  "debitOthersTab": "سپرده‌های من پشت وام دیگری",
+  "debitOverviewIntro": "اطلاعات سپرده‌های متصل به وام، بر اساس آخرین وضعیت تا روز گذشته نمایش داده می‌شود. تغییرات ثبت‌شده امروز، از فردا در این بخش قابل مشاهده خواهد بود.",
+  "debitViewEdit": "مشاهده و ویرایش",
+  "debitRemainingLabel": "اقساط باقی‌مانده:",
+  "debitInstallmentLabel": "مبلغ هر قسط:",
+  "debitBackingCount": "تعداد سپرده پشت وام:",
+  "debitYourFirstDeposit": "سپرده اول شما:",
+  "debitYourSecondDeposit": "سپرده دوم شما:",
+  "debitLoanNumberLabel": "شماره پرونده وام:",
+  "debitBorrowerLabel": "نام صاحب وام:",
+  "debitDetailsTitle": "سپرده‌های پشت وام",
+  "debitOtherDetailsTitle": "سپرده‌های پشت وام دیگری",
+  "debitEditTitle": "ویرایش سپرده‌های پشت وام",
+  "debitEditOthersTitle": "ویرایش اولویت سپرده‌ها",
+  "debitOwnEditIntro": "تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای جابه‌جایی اولویت، دستگیره (≡) در سمت راست هر کارت را نگه دارید و به بالا یا پایین بکشید.",
+  "debitOtherEditIntro": "تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای تغییر جایگاه، دستگیره (≡) کنار سپرده‌های خود را نگه دارید و به جایگاه‌های مجاز (قبل یا بعد از سپرده‌های صاحب وام) بکشید.",
+  "debitYourDeposit": "سپرده شما",
+  "debitBorrowerBadge": "صاحب وام",
+  "debitDepositNumber": "شماره سپرده:",
+  "debitFirstDeposit": "سپرده اول:",
+  "debitSecondDeposit": "سپرده دوم:",
+  "debitCurrentDeposit": "سپرده جاری",
+  "debitInterestFreeDeposit": "سپرده قرض‌الحسنه",
+  "debitEditPriority": "ویرایش اولویت سپرده‌ها",
+  "debitSubmitChanges": "تأیید و ثبت تغییرات",
+  "debitDeleteTitle": "حذف موقت از لیست",
+  "debitDeleteConfirm": "حذف از لیست",
+  "debitDeleteOtherBody": "آیا از حذف سپرده شماره {numbers} به نام «{name}» اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.",
+  "debitDeleteMineBody": "آیا از حذف سپرده خود با شماره {numbers} اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.",
+  "debitPendingRemoval": "در انتظار حذف",
+  "debitPendingNotice": "درخواست ویرایش سپرده‌های این وام ثبت شده است و تغییرات از فردا اعمال خواهد شد. (امکان ثبت تغییر جدید تنها یکبار در روز وجود دارد.)",
+  "debitDailyLimit": "امروز برای این وام تغییر اولویت ثبت شده است. ثبت تغییر جدید از روز بعد امکان‌پذیر است.",
+  "debitInvalidPosition": "سپرده خود را فقط قبل یا بعد از سپرده‌های صاحب وام قرار دهید.",
+  "debitDragHandle": "جابه‌جایی اولویت سپرده",
+  "debitAddAction": "افزودن سپرده به پشت وام",
+  "debitAddTitle": "افزودن سپرده به پشت وام",
+  "debitAddIntro": "برای افزودن سپرده به پشت وام، شماره پرونده وام و کد ملی صاحب وام را استعلام بگیرید و سپس سپرده یا سپرده‌های مدنظر خود را انتخاب کنید. تغییرات ثبت‌شده از فردا اعمال خواهد شد.",
+  "debitLoanNumberRequired": "شماره پرونده وام*",
+  "debitNationalIdRequired": "کد ملی صاحب وام*",
+  "debitLoanNumberHint": "شماره پرونده وام را وارد کنید",
+  "debitNationalIdHint": "کد ملی صاحب وام را وارد کنید",
+  "debitLoanNumberInvalid": "شماره پرونده وام معتبر نیست.",
+  "debitClearLoanNumber": "پاک کردن شماره پرونده وام",
+  "debitClearNationalId": "پاک کردن کد ملی صاحب وام",
+  "debitInquire": "استعلام اطلاعات",
+  "debitFirstPriorityRequired": "سپرده با اولویت اول*",
+  "debitFirstPriorityHint": "سپرده با اولویت اول خود را انتخاب کنید",
+  "debitSecondPriority": "سپرده با اولویت دوم",
+  "debitSecondPriorityHint": "سپرده با اولویت دوم خود را انتخاب کنید",
+  "debitNoSecondPriority": "بدون سپرده دوم",
+  "debitNoEligibleDeposits": "سپردهٔ قابل افزودن برای این وام وجود ندارد.",
+  "debitEmpty": "وامی برای نمایش وجود ندارد.",
+  "debitOwnReceipt": "تغییرات سپرده‌های پشت وام ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+  "debitOtherReceipt": "تغییرات سپرده‌های شما پشت وام {loan} به نام «{name}» ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+  "debitAddReceipt": "سپرده‌های شما پشت وام {loan} به نام «{name}» از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+  "@debitDeleteOtherBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitDeleteMineBody": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitOtherReceipt": {
+    "placeholders": {
+      "loan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@debitAddReceipt": {
+    "placeholders": {
+      "loan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

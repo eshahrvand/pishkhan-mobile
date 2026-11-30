@@ -92,3 +92,38 @@ for the supported stages, simulator inputs and tests. The subsequent
 [Figma corrections](figma-corrections-2026-11-14.md) cover the reviewed visual
 differences and the now-implemented social-credit-core mock path.
 This does not connect the dashboard loan repository or any live bank endpoint.
+
+## Drawer coverage audit — 2026-11-30
+
+The actual `DashboardDrawer` Loans group contains all ten catalog services once.
+`dashboardDrawerGroups` reuses `DashboardService.loans`; no separate list needs
+synchronizing. The rendered menu was tested through its real taps and router,
+including scrolling to the lower entries and searching by each displayed label.
+The subsequent installment-debit feature adds its destination and applies the
+owner-requested service labels; drawer ordering and warm-up remain unchanged.
+
+| Feature | Existing drawer label | Service | Destination/status |
+| --- | --- | --- | --- |
+| Loan request | درخواست وام | loan-request | /loans/request |
+| Loan credit estimate | برآورد اعتبار وام | loan-estimate | /loans/estimate |
+| Loan deferral | امهال وام | loan-defer | /loans/deferral |
+| Paid installment correction | اصلاح اقساط پرداختی | loan-correct-installments | /loans/installment-correction |
+| Guarantee documents | مدیریت اسناد ضمانتی | loan-guarantee-documents | /loans/guarantee-documents |
+| Deposit credit management | مدیریت اعتبار سپرده | loan-consolidate | /loans/deposit-credit |
+| Supporter | حامی باش | loan-introduce | /loans/supporter |
+| Support reports | گزارش حمایت | loan-report | /loans/support-reports |
+| My loans | وام‌های من | loan-list | Present; existing unavailable-service feedback, no standalone destination |
+| Installment debit management | مدیریت کسر اقساط | loan-deposit | /loans/installment-debit |
+
+The nine implemented flows close the drawer and open their real screens. Only
+«وام‌های من» remains an existing unavailable entry.
+
+Verification:
+
+```sh
+CAPTURE_CERTIFICATE_PREVIEWS=1 flutter test --no-pub test/dashboard/loans_drawer_test.dart --reporter expanded
+flutter analyze --no-pub test/dashboard/loans_drawer_test.dart
+```
+
+Tests: **12 passed**. Analysis: **No issues found**. Drawer capture:
+`build/previews/certificates/loans-drawer-complete.png`.

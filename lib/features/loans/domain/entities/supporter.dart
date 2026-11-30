@@ -1,3 +1,4 @@
+import 'package:pishkhan_mobile/core/validators/bank_input_normalizer.dart';
 import 'package:equatable/equatable.dart';
 
 import 'deposit_credit.dart';
@@ -185,13 +186,6 @@ double supporterMonthsPosition(int months, SupporterCatalog catalog) =>
     (months - catalog.minimumMonths) /
     (catalog.maximumMonths - catalog.minimumMonths);
 String normalizeSupporterDigits(String value) =>
-    value.trim().split('').map((char) {
-      final code = char.codeUnitAt(0);
-      return code >= 0x06f0 && code <= 0x06f9
-          ? '${code - 0x06f0}'
-          : code >= 0x0660 && code <= 0x0669
-          ? '${code - 0x0660}'
-          : char;
-    }).join();
+    normalizeBankInputDigits(value);
 bool isSupporterDepositValid(String value) =>
     RegExp(r'^[0-9]{1,3}\.[0-9]{4,12}\.[0-9]{1,3}$').hasMatch(value);

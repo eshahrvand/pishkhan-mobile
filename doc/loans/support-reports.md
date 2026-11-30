@@ -23,7 +23,7 @@ manufactured credit conversion is applied.
 
 The existing Loans menu service `loan-report` now opens
 `AppRoutes.supportReports` (`/loans/support-reports`). Its existing menu label
-«گزارش معرفی وام» is retained; the screen title is «گزارش حمایت‌ها».
+«گزارش حمایت» is used; the screen title is «گزارش حمایت‌ها».
 
 | Figma node | Delivered behavior |
 | --- | --- |

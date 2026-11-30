@@ -2,7 +2,8 @@
 
 Implemented in the loan feature at `/loans/deposit-credit`. The existing
 `loan-consolidate` service entry is used by the loan catalog, drawer and favorites.
-No existing destination or drawer behavior is replaced.
+Its owner-approved menu label is «مدیریت اعتبار سپرده». The destination and
+drawer opening behavior remain unchanged.
 
 ## User flow and ownership
 
