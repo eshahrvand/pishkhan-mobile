@@ -73,11 +73,14 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m20(previous, selected) =>
       "Changing from ${previous} to ${selected} requires operator review. Changes will be visible after approval.";
 
-  static String m21(max) => "The card count must be between 1 and ${max}.";
+  static String m21(amount, months, deposit, name) =>
+      "Confirming returns the ${amount} Rial credit (${months} months), transferred to your deposit (${deposit}), to the supporter (${name}). Are you sure you want to return this credit?";
 
-  static String m22(amount) => "The issuance fee per card is ${amount}";
+  static String m22(max) => "The card count must be between 1 and ${max}.";
 
-  static String m23(amount) => "${amount} toman";
+  static String m23(amount) => "The issuance fee per card is ${amount}";
+
+  static String m24(amount) => "${amount} toman";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2590,6 +2593,52 @@ class MessageLookup extends MessageLookupByLibrary {
     "servicesMenuLabel": MessageLookupByLibrary.simpleMessage("Services menu"),
     "smsSettings": MessageLookupByLibrary.simpleMessage("SMS settings"),
     "submitRequest": MessageLookupByLibrary.simpleMessage("Submit request"),
+    "supportReportsAmountPeriod": MessageLookupByLibrary.simpleMessage(
+      "Amount and period:",
+    ),
+    "supportReportsConfirmReturn": MessageLookupByLibrary.simpleMessage(
+      "Yes, return credit",
+    ),
+    "supportReportsDate": MessageLookupByLibrary.simpleMessage(
+      "Transfer date:",
+    ),
+    "supportReportsMonthSuffix": MessageLookupByLibrary.simpleMessage("months"),
+    "supportReportsMyDeposit": MessageLookupByLibrary.simpleMessage(
+      "Your deposit:",
+    ),
+    "supportReportsReceived": MessageLookupByLibrary.simpleMessage(
+      "Support received",
+    ),
+    "supportReportsReceivedEmpty": MessageLookupByLibrary.simpleMessage(
+      "No credit was transferred to your deposit by others in the last three months.",
+    ),
+    "supportReportsReceivedIntro": MessageLookupByLibrary.simpleMessage(
+      "Credit transferred to your deposit by others between three months and three hours ago appears here.",
+    ),
+    "supportReportsRecipientDeposit": MessageLookupByLibrary.simpleMessage(
+      "Recipient deposit:",
+    ),
+    "supportReportsReturn": MessageLookupByLibrary.simpleMessage(
+      "Return credit",
+    ),
+    "supportReportsReturnBody": m21,
+    "supportReportsReturnTitle": MessageLookupByLibrary.simpleMessage(
+      "Return support credit",
+    ),
+    "supportReportsReturned": MessageLookupByLibrary.simpleMessage("Returned"),
+    "supportReportsSent": MessageLookupByLibrary.simpleMessage("Support sent"),
+    "supportReportsSentEmpty": MessageLookupByLibrary.simpleMessage(
+      "You have not transferred credit to others in the last three months.",
+    ),
+    "supportReportsSentIntro": MessageLookupByLibrary.simpleMessage(
+      "Credit you transferred to others between three months and three hours ago appears here.",
+    ),
+    "supportReportsSupporterDeposit": MessageLookupByLibrary.simpleMessage(
+      "Supporter deposit:",
+    ),
+    "supportReportsTitle": MessageLookupByLibrary.simpleMessage(
+      "Support reports",
+    ),
     "supporterAccount": MessageLookupByLibrary.simpleMessage(
       "Recipient deposit number",
     ),
@@ -2875,7 +2924,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestCount": MessageLookupByLibrary.simpleMessage(
       "Number of virtual cards",
     ),
-    "virtualRequestCountError": m21,
+    "virtualRequestCountError": m22,
     "virtualRequestCountHint": MessageLookupByLibrary.simpleMessage(
       "Enter the number of virtual cards you need",
     ),
@@ -2888,7 +2937,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestEmpty": MessageLookupByLibrary.simpleMessage(
       "No deposits are available for virtual card issuance.",
     ),
-    "virtualRequestFeeNotice": m22,
+    "virtualRequestFeeNotice": m23,
     "virtualRequestMockReceipt": MessageLookupByLibrary.simpleMessage(
       "Demo request registered. No virtual cards were created and no payment was made.",
     ),
@@ -3028,7 +3077,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletToDate": MessageLookupByLibrary.simpleMessage("To date"),
     "walletToDeposit": MessageLookupByLibrary.simpleMessage("To deposit"),
     "walletToday": MessageLookupByLibrary.simpleMessage("Today"),
-    "walletTomanAmount": m23,
+    "walletTomanAmount": m24,
     "walletTrackingId": MessageLookupByLibrary.simpleMessage("Tracking number"),
     "walletTransactionDate": MessageLookupByLibrary.simpleMessage(
       "Transaction date",

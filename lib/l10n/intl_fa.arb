@@ -1458,5 +1458,39 @@
   "supporterReceipt": "درخواست انتقال اعتبار شما با موفقیت ثبت شد. برای پیگیری وضعیت، به گزارش درخواست‌ها مراجعه کنید.",
   "supporterTransferType": "نوع انتقال:",
   "supporterRecipientsStep": "تعیین مقصدها",
-  "supporterCsvTitle": "بارگذاری فایل گروهی"
+  "supporterCsvTitle": "بارگذاری فایل گروهی",
+  "supportReportsTitle": "گزارش حمایت‌ها",
+  "supportReportsReceived": "حمایت دیگران از من",
+  "supportReportsSent": "حمایت من از دیگران",
+  "supportReportsReceivedIntro": "در این بخش، فهرست اعتبارهایی که دیگران از ۳ ماه تا ۳ ساعت گذشته به سپرده شما منتقل کرده‌اند نمایش داده می‌شود.",
+  "supportReportsSentIntro": "در این بخش، فهرست اعتبارهایی که از ۳ ماه تا ۳ ساعت گذشته به سپرده دیگران منتقل کرده‌اید نمایش داده می‌شود.",
+  "supportReportsReceivedEmpty": "در ۳ ماه گذشته، هیچ اعتباری از سوی دیگران به سپرده شما منتقل نشده است.",
+  "supportReportsSentEmpty": "در ۳ ماه گذشته، هیچ اعتباری به سپرده دیگران منتقل نکرده‌اید.",
+  "supportReportsSupporterDeposit": "سپرده حامی:",
+  "supportReportsRecipientDeposit": "سپرده گیرنده:",
+  "supportReportsMyDeposit": "سپرده شما:",
+  "supportReportsAmountPeriod": "مبلغ و مدت اعتبار:",
+  "supportReportsMonthSuffix": "ماهه",
+  "supportReportsDate": "تاریخ انتقال:",
+  "supportReportsReturn": "بازگرداندن اعتبار",
+  "supportReportsReturned": "بازگردانده شده",
+  "supportReportsReturnTitle": "بازگرداندن اعتبار حمایت",
+  "supportReportsConfirmReturn": "بله، اعتبار بازگردانده شود",
+  "supportReportsReturnBody": "با تأیید این درخواست، اعتبار {amount} ریال ({months} ماهه) که به سپرده شما ({deposit}) منتقل شده بود، به سپرده حامی («{name}») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟",
+  "@supportReportsReturnBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

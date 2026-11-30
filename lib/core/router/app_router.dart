@@ -1,3 +1,4 @@
+import 'package:pishkhan_mobile/features/loans/presentation/support_reports/screens/support_reports_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/supporter/screens/supporter_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/guarantee_documents/screens/guarantee_documents_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/deposit_credit/screens/deposit_credit_screen.dart';
@@ -121,6 +122,10 @@ GoRouter createAppRouter({
       GoRoute(
         path: AppRoutes.guaranteeDocuments,
         builder: (context, state) => const GuaranteeDocumentsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.supportReports,
+        builder: (context, state) => const SupportReportsScreen(),
       ),
       GoRoute(
         path: AppRoutes.supporter,

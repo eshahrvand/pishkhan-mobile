@@ -1431,5 +1431,39 @@
   "supporterReceipt": "Your credit transfer request was registered. Track it in request reports.",
   "supporterTransferType": "Transfer type:",
   "supporterRecipientsStep": "Choose recipients",
-  "supporterCsvTitle": "Upload recipients file"
+  "supporterCsvTitle": "Upload recipients file",
+  "supportReportsTitle": "Support reports",
+  "supportReportsReceived": "Support received",
+  "supportReportsSent": "Support sent",
+  "supportReportsReceivedIntro": "Credit transferred to your deposit by others between three months and three hours ago appears here.",
+  "supportReportsSentIntro": "Credit you transferred to others between three months and three hours ago appears here.",
+  "supportReportsReceivedEmpty": "No credit was transferred to your deposit by others in the last three months.",
+  "supportReportsSentEmpty": "You have not transferred credit to others in the last three months.",
+  "supportReportsSupporterDeposit": "Supporter deposit:",
+  "supportReportsRecipientDeposit": "Recipient deposit:",
+  "supportReportsMyDeposit": "Your deposit:",
+  "supportReportsAmountPeriod": "Amount and period:",
+  "supportReportsMonthSuffix": "months",
+  "supportReportsDate": "Transfer date:",
+  "supportReportsReturn": "Return credit",
+  "supportReportsReturned": "Returned",
+  "supportReportsReturnTitle": "Return support credit",
+  "supportReportsConfirmReturn": "Yes, return credit",
+  "supportReportsReturnBody": "Confirming returns the {amount} Rial credit ({months} months), transferred to your deposit ({deposit}), to the supporter ({name}). Are you sure you want to return this credit?",
+  "@supportReportsReturnBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

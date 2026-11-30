@@ -75,11 +75,14 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m20(previous, selected) =>
       "برای تغییر از عنوان شغلی ${previous} به ${selected} نیاز به بررسی اپراتور است که پس از تایید تغییرات در پنل کاربری شما قابل مشاهده خواهد بود.";
 
-  static String m21(max) => "تعداد کارت باید بین ۱ و ${max} باشد.";
+  static String m21(amount, months, deposit, name) =>
+      "با تأیید این درخواست، اعتبار ${amount} ریال (${months} ماهه) که به سپرده شما (${deposit}) منتقل شده بود، به سپرده حامی («${name}») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟";
 
-  static String m22(amount) => "کارمزد صدور هر کارت ${amount} است";
+  static String m22(max) => "تعداد کارت باید بین ۱ و ${max} باشد.";
 
-  static String m23(amount) => "${amount} تومان";
+  static String m23(amount) => "کارمزد صدور هر کارت ${amount} است";
+
+  static String m24(amount) => "${amount} تومان";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2492,6 +2495,54 @@ class MessageLookup extends MessageLookupByLibrary {
     "servicesMenuLabel": MessageLookupByLibrary.simpleMessage("فهرست خدمات"),
     "smsSettings": MessageLookupByLibrary.simpleMessage("تنظیمات ارسال پیامک"),
     "submitRequest": MessageLookupByLibrary.simpleMessage("ثبت درخواست"),
+    "supportReportsAmountPeriod": MessageLookupByLibrary.simpleMessage(
+      "مبلغ و مدت اعتبار:",
+    ),
+    "supportReportsConfirmReturn": MessageLookupByLibrary.simpleMessage(
+      "بله، اعتبار بازگردانده شود",
+    ),
+    "supportReportsDate": MessageLookupByLibrary.simpleMessage("تاریخ انتقال:"),
+    "supportReportsMonthSuffix": MessageLookupByLibrary.simpleMessage("ماهه"),
+    "supportReportsMyDeposit": MessageLookupByLibrary.simpleMessage(
+      "سپرده شما:",
+    ),
+    "supportReportsReceived": MessageLookupByLibrary.simpleMessage(
+      "حمایت دیگران از من",
+    ),
+    "supportReportsReceivedEmpty": MessageLookupByLibrary.simpleMessage(
+      "در ۳ ماه گذشته، هیچ اعتباری از سوی دیگران به سپرده شما منتقل نشده است.",
+    ),
+    "supportReportsReceivedIntro": MessageLookupByLibrary.simpleMessage(
+      "در این بخش، فهرست اعتبارهایی که دیگران از ۳ ماه تا ۳ ساعت گذشته به سپرده شما منتقل کرده‌اند نمایش داده می‌شود.",
+    ),
+    "supportReportsRecipientDeposit": MessageLookupByLibrary.simpleMessage(
+      "سپرده گیرنده:",
+    ),
+    "supportReportsReturn": MessageLookupByLibrary.simpleMessage(
+      "بازگرداندن اعتبار",
+    ),
+    "supportReportsReturnBody": m21,
+    "supportReportsReturnTitle": MessageLookupByLibrary.simpleMessage(
+      "بازگرداندن اعتبار حمایت",
+    ),
+    "supportReportsReturned": MessageLookupByLibrary.simpleMessage(
+      "بازگردانده شده",
+    ),
+    "supportReportsSent": MessageLookupByLibrary.simpleMessage(
+      "حمایت من از دیگران",
+    ),
+    "supportReportsSentEmpty": MessageLookupByLibrary.simpleMessage(
+      "در ۳ ماه گذشته، هیچ اعتباری به سپرده دیگران منتقل نکرده‌اید.",
+    ),
+    "supportReportsSentIntro": MessageLookupByLibrary.simpleMessage(
+      "در این بخش، فهرست اعتبارهایی که از ۳ ماه تا ۳ ساعت گذشته به سپرده دیگران منتقل کرده‌اید نمایش داده می‌شود.",
+    ),
+    "supportReportsSupporterDeposit": MessageLookupByLibrary.simpleMessage(
+      "سپرده حامی:",
+    ),
+    "supportReportsTitle": MessageLookupByLibrary.simpleMessage(
+      "گزارش حمایت‌ها",
+    ),
     "supporterAccount": MessageLookupByLibrary.simpleMessage(
       "شماره سپرده مقصد",
     ),
@@ -2757,7 +2808,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestCount": MessageLookupByLibrary.simpleMessage(
       "تعداد کارت مجازی",
     ),
-    "virtualRequestCountError": m21,
+    "virtualRequestCountError": m22,
     "virtualRequestCountHint": MessageLookupByLibrary.simpleMessage(
       "تعداد کارت مجازی مورد نیاز خود را وارد کنید",
     ),
@@ -2768,7 +2819,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestEmpty": MessageLookupByLibrary.simpleMessage(
       "هیچ سپرده‌ای برای صدور کارت مجازی موجود نیست.",
     ),
-    "virtualRequestFeeNotice": m22,
+    "virtualRequestFeeNotice": m23,
     "virtualRequestMockReceipt": MessageLookupByLibrary.simpleMessage(
       "درخواست آزمایشی ثبت شد؛ کارت مجازی ایجاد نشده و مبلغی پرداخت نمی‌شود.",
     ),
@@ -2906,7 +2957,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletToDate": MessageLookupByLibrary.simpleMessage("تا تاریخ"),
     "walletToDeposit": MessageLookupByLibrary.simpleMessage("به سپرده"),
     "walletToday": MessageLookupByLibrary.simpleMessage("امروز"),
-    "walletTomanAmount": m23,
+    "walletTomanAmount": m24,
     "walletTrackingId": MessageLookupByLibrary.simpleMessage("شماره پیگیری"),
     "walletTransactionDate": MessageLookupByLibrary.simpleMessage(
       "تاریخ تراکنش",

@@ -1,3 +1,6 @@
+import 'package:pishkhan_mobile/features/loans/domain/repositories/support_reports_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/support_reports_usecase.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_support_reports_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/supporter_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/supporter_usecase.dart';
 import 'package:pishkhan_mobile/features/loans/data/repositories/mock_supporter_repository.dart';
@@ -112,6 +115,15 @@ void configureDependencies({GetIt? container}) {
   dependencies.registerLazySingleton<GuaranteeDocumentsRepository>(
     () =>
         MockGuaranteeDocumentsRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<SupportReportsRepository>(
+    () => MockSupportReportsRepository(),
+  );
+  dependencies.registerLazySingleton<FetchSupportReportsUseCase>(
+    () => FetchSupportReportsUseCase(dependencies<SupportReportsRepository>()),
+  );
+  dependencies.registerLazySingleton<ReturnSupportCreditUseCase>(
+    () => ReturnSupportCreditUseCase(dependencies<SupportReportsRepository>()),
   );
   dependencies.registerLazySingleton<SupporterRepository>(
     () => MockSupporterRepository(dependencies<SubmittedRequestStore>()),

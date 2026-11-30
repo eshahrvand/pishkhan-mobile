@@ -6,6 +6,7 @@ abstract final class AppRoutes {
 
   static const loanRequest = '/loans/request';
   static const guaranteeDocuments = '/loans/guarantee-documents';
+  static const supportReports = '/loans/support-reports';
   static const supporter = '/loans/supporter';
   static const depositCredit = '/loans/deposit-credit';
   static const loanCorrection = '/loans/installment-correction';

@@ -12209,6 +12209,191 @@ class S {
       args: [],
     );
   }
+
+  /// `گزارش حمایت‌ها`
+  String get supportReportsTitle {
+    return Intl.message(
+      'گزارش حمایت‌ها',
+      name: 'supportReportsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حمایت دیگران از من`
+  String get supportReportsReceived {
+    return Intl.message(
+      'حمایت دیگران از من',
+      name: 'supportReportsReceived',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حمایت من از دیگران`
+  String get supportReportsSent {
+    return Intl.message(
+      'حمایت من از دیگران',
+      name: 'supportReportsSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در این بخش، فهرست اعتبارهایی که دیگران از ۳ ماه تا ۳ ساعت گذشته به سپرده شما منتقل کرده‌اند نمایش داده می‌شود.`
+  String get supportReportsReceivedIntro {
+    return Intl.message(
+      'در این بخش، فهرست اعتبارهایی که دیگران از ۳ ماه تا ۳ ساعت گذشته به سپرده شما منتقل کرده‌اند نمایش داده می‌شود.',
+      name: 'supportReportsReceivedIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در این بخش، فهرست اعتبارهایی که از ۳ ماه تا ۳ ساعت گذشته به سپرده دیگران منتقل کرده‌اید نمایش داده می‌شود.`
+  String get supportReportsSentIntro {
+    return Intl.message(
+      'در این بخش، فهرست اعتبارهایی که از ۳ ماه تا ۳ ساعت گذشته به سپرده دیگران منتقل کرده‌اید نمایش داده می‌شود.',
+      name: 'supportReportsSentIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در ۳ ماه گذشته، هیچ اعتباری از سوی دیگران به سپرده شما منتقل نشده است.`
+  String get supportReportsReceivedEmpty {
+    return Intl.message(
+      'در ۳ ماه گذشته، هیچ اعتباری از سوی دیگران به سپرده شما منتقل نشده است.',
+      name: 'supportReportsReceivedEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در ۳ ماه گذشته، هیچ اعتباری به سپرده دیگران منتقل نکرده‌اید.`
+  String get supportReportsSentEmpty {
+    return Intl.message(
+      'در ۳ ماه گذشته، هیچ اعتباری به سپرده دیگران منتقل نکرده‌اید.',
+      name: 'supportReportsSentEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده حامی:`
+  String get supportReportsSupporterDeposit {
+    return Intl.message(
+      'سپرده حامی:',
+      name: 'supportReportsSupporterDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده گیرنده:`
+  String get supportReportsRecipientDeposit {
+    return Intl.message(
+      'سپرده گیرنده:',
+      name: 'supportReportsRecipientDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده شما:`
+  String get supportReportsMyDeposit {
+    return Intl.message(
+      'سپرده شما:',
+      name: 'supportReportsMyDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ و مدت اعتبار:`
+  String get supportReportsAmountPeriod {
+    return Intl.message(
+      'مبلغ و مدت اعتبار:',
+      name: 'supportReportsAmountPeriod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ماهه`
+  String get supportReportsMonthSuffix {
+    return Intl.message(
+      'ماهه',
+      name: 'supportReportsMonthSuffix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ انتقال:`
+  String get supportReportsDate {
+    return Intl.message(
+      'تاریخ انتقال:',
+      name: 'supportReportsDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بازگرداندن اعتبار`
+  String get supportReportsReturn {
+    return Intl.message(
+      'بازگرداندن اعتبار',
+      name: 'supportReportsReturn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بازگردانده شده`
+  String get supportReportsReturned {
+    return Intl.message(
+      'بازگردانده شده',
+      name: 'supportReportsReturned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بازگرداندن اعتبار حمایت`
+  String get supportReportsReturnTitle {
+    return Intl.message(
+      'بازگرداندن اعتبار حمایت',
+      name: 'supportReportsReturnTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بله، اعتبار بازگردانده شود`
+  String get supportReportsConfirmReturn {
+    return Intl.message(
+      'بله، اعتبار بازگردانده شود',
+      name: 'supportReportsConfirmReturn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `با تأیید این درخواست، اعتبار {amount} ریال ({months} ماهه) که به سپرده شما ({deposit}) منتقل شده بود، به سپرده حامی («{name}») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟`
+  String supportReportsReturnBody(
+    String amount,
+    String months,
+    String deposit,
+    String name,
+  ) {
+    return Intl.message(
+      'با تأیید این درخواست، اعتبار $amount ریال ($months ماهه) که به سپرده شما ($deposit) منتقل شده بود، به سپرده حامی («$name») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟',
+      name: 'supportReportsReturnBody',
+      desc: '',
+      args: [amount, months, deposit, name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

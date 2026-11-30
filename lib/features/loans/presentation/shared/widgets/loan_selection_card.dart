@@ -26,7 +26,9 @@ class LoanSelectionCard extends StatelessWidget {
     this.showDivider = true,
     this.dividerSpacing = 8,
     this.dividerLayoutHeight = 1,
+    this.dividerPaintHeight = 1,
     this.titleStyle,
+    this.contentPadding = const EdgeInsets.all(16),
     this.onSelected,
     required this.onDetails,
   });
@@ -43,7 +45,9 @@ class LoanSelectionCard extends StatelessWidget {
   final bool showDivider;
   final double dividerSpacing;
   final double dividerLayoutHeight;
+  final double dividerPaintHeight;
   final TextStyle? titleStyle;
+  final EdgeInsetsGeometry contentPadding;
   final VoidCallback? onSelected;
   final VoidCallback onDetails;
   @override
@@ -65,7 +69,7 @@ class LoanSelectionCard extends StatelessWidget {
         splashFactory: NoSplash.splashFactory,
         borderRadius: borderRadius,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: contentPadding,
           child: Column(
             children: [
               Row(
@@ -122,12 +126,12 @@ class LoanSelectionCard extends StatelessWidget {
                           SizedBox(
                             height: dividerLayoutHeight,
                             child: OverflowBox(
-                              minHeight: 1,
-                              maxHeight: 1,
+                              minHeight: dividerPaintHeight,
+                              maxHeight: dividerPaintHeight,
                               child: AvpImage(
                                 image: dividerAsset,
                                 width: double.infinity,
-                                height: 1,
+                                height: dividerPaintHeight,
                               ),
                             ),
                           ),

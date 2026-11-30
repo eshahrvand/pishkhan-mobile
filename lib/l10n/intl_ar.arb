@@ -1359,5 +1359,39 @@
   "supporterReceipt": "تم تسجيل طلب تحويل الرصيد بنجاح. تابع حالته في تقارير الطلبات.",
   "supporterTransferType": "نوع التحويل:",
   "supporterRecipientsStep": "تحديد المستفيدين",
-  "supporterCsvTitle": "تحميل ملف المستفيدين"
+  "supporterCsvTitle": "تحميل ملف المستفيدين",
+  "supportReportsTitle": "تقارير الدعم",
+  "supportReportsReceived": "دعم الآخرين لي",
+  "supportReportsSent": "دعمي للآخرين",
+  "supportReportsReceivedIntro": "تُعرض هنا الأرصدة التي حوّلها الآخرون إلى حسابك بين ثلاثة أشهر وثلاث ساعات مضت.",
+  "supportReportsSentIntro": "تُعرض هنا الأرصدة التي حوّلتها للآخرين بين ثلاثة أشهر وثلاث ساعات مضت.",
+  "supportReportsReceivedEmpty": "لم يحوّل الآخرون أي رصيد إلى حسابك خلال الأشهر الثلاثة الماضية.",
+  "supportReportsSentEmpty": "لم تحوّل أي رصيد إلى الآخرين خلال الأشهر الثلاثة الماضية.",
+  "supportReportsSupporterDeposit": "حساب الداعم:",
+  "supportReportsRecipientDeposit": "حساب المستفيد:",
+  "supportReportsMyDeposit": "حسابك:",
+  "supportReportsAmountPeriod": "المبلغ والمدة:",
+  "supportReportsMonthSuffix": "أشهر",
+  "supportReportsDate": "تاريخ التحويل:",
+  "supportReportsReturn": "إعادة الرصيد",
+  "supportReportsReturned": "تمت الإعادة",
+  "supportReportsReturnTitle": "إعادة رصيد الدعم",
+  "supportReportsConfirmReturn": "نعم، أعد الرصيد",
+  "supportReportsReturnBody": "بتأكيد الطلب، يُعاد رصيد {amount} ريال ({months} أشهر)، الذي حُوّل إلى حسابك ({deposit})، إلى حساب الداعم ({name}). هل تريد إعادة هذا الرصيد؟",
+  "@supportReportsReturnBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

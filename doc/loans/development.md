@@ -1,5 +1,7 @@
 # Dashboard Loans development and review
 
+Support reports: [implementation, shared UI, bank boundaries and verification](support-reports.md).
+
 Supporter: [implementation, CSV contract, stepper identity and verification](supporter.md).
 
 Deposit credit consolidation: [implementation, design mapping and demo boundaries](deposit-credit.md).

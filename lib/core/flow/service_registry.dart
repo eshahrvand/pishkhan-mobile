@@ -29,6 +29,10 @@ abstract final class ServiceRegistry {
     String? initialCardNumber,
     String? initialLoanNumber,
   }) {
+    if (id == 'loan-report') {
+      context.push<void>(AppRoutes.supportReports);
+      return true;
+    }
     if (id == 'loan-introduce') {
       context.push<void>(
         AppRoutes.supporter,

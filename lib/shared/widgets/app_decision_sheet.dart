@@ -34,6 +34,12 @@ class AppDecisionSheet extends StatelessWidget {
     this.title,
     this.cancelLabel,
     this.messageContent,
+    this.isLoading = false,
+    this.isConfirmActive = true,
+    this.isCancelActive = true,
+    this.confirmFlex = 1,
+    this.cancelFlex = 1,
+    this.buttonHorizontalPadding,
   });
   final String? title;
   final String message;
@@ -41,6 +47,12 @@ class AppDecisionSheet extends StatelessWidget {
   final String confirmLabel;
   final String? cancelLabel;
   final VoidCallback onConfirm;
+  final bool isLoading;
+  final bool isConfirmActive;
+  final bool isCancelActive;
+  final int confirmFlex;
+  final int cancelFlex;
+  final double? buttonHorizontalPadding;
   final VoidCallback? onCancel;
   @override
   Widget build(BuildContext context) {
@@ -75,8 +87,11 @@ class AppDecisionSheet extends StatelessWidget {
             children: [
               if (cancelLabel != null) ...[
                 Expanded(
+                  flex: cancelFlex,
                   child: AppButton(
                     label: cancelLabel!,
+                    horizontalPadding: buttonHorizontalPadding,
+                    isActive: isCancelActive,
                     size: AppButtonSize.lg,
                     constrainLabel: true,
                     variant: AppButtonVariant.secondaryGray,
@@ -90,8 +105,12 @@ class AppDecisionSheet extends StatelessWidget {
                 const SizedBox(width: 12),
               ],
               Expanded(
+                flex: confirmFlex,
                 child: AppButton(
                   label: confirmLabel,
+                  horizontalPadding: buttonHorizontalPadding,
+                  isLoading: isLoading,
+                  isActive: isConfirmActive,
                   size: AppButtonSize.lg,
                   constrainLabel: true,
                   isDestructive: cancelLabel != null,

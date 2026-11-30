@@ -3,6 +3,10 @@ import 'package:pishkhan_mobile/core/result/failure.dart';
 /// Prepared request-error text; no State publication or Flutter dependency.
 String getRequestErrorMessage(Failure failure) {
   switch (failure.code) {
+    case 'support-report.return.unavailable':
+      return 'این اعتبار در حال حاضر قابل بازگرداندن نیست. گزارش‌ها را به‌روزرسانی کنید.';
+    case 'support-report.return.identity_changed':
+      return 'اطلاعات حمایت تغییر کرده است. گزارش‌ها را به‌روزرسانی کنید.';
     case 'supporter.csv.invalid':
       return 'فایل CSV معتبر با حداکثر حجم ۱۰۰ کیلوبایت و مطابق فایل نمونه انتخاب کنید.';
     case 'supporter.csv.unavailable':

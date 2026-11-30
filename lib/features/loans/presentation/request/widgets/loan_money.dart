@@ -12,6 +12,7 @@ class LoanMoney extends StatelessWidget {
     this.fontSize = 14,
     this.fontWeight = FontWeight.w600,
     this.unitSize = 16,
+    this.unitImage,
   });
   final int amountRial;
   final Color? color;
@@ -19,6 +20,7 @@ class LoanMoney extends StatelessWidget {
   final double fontSize;
   final FontWeight fontWeight;
   final double unitSize;
+  final String? unitImage;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -30,11 +32,13 @@ class LoanMoney extends StatelessWidget {
           height: highlightUnit ? 18 : unitSize,
           child: Center(
             child: AvpImage(
-              image: highlightUnit
-                  ? '${AppConstants.baseImage}loan_request_currency_blue.svg'
-                  : unitSize == 20
-                  ? '${AppConstants.baseImage}loan_request_currency_score.svg'
-                  : '${AppConstants.baseImage}loan_request_currency_gray.svg',
+              image:
+                  unitImage ??
+                  (highlightUnit
+                      ? '${AppConstants.baseImage}loan_request_currency_blue.svg'
+                      : unitSize == 20
+                      ? '${AppConstants.baseImage}loan_request_currency_score.svg'
+                      : '${AppConstants.baseImage}loan_request_currency_gray.svg'),
               width: highlightUnit
                   ? 12.7952
                   : unitSize == 20

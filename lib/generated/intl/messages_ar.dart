@@ -72,11 +72,14 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m20(previous, selected) =>
       "يتطلب التغيير من ${previous} إلى ${selected} مراجعة الموظف وستظهر التغييرات بعد الموافقة.";
 
-  static String m21(max) => "يجب أن يكون عدد البطاقات بين 1 و${max}.";
+  static String m21(amount, months, deposit, name) =>
+      "بتأكيد الطلب، يُعاد رصيد ${amount} ريال (${months} أشهر)، الذي حُوّل إلى حسابك (${deposit})، إلى حساب الداعم (${name}). هل تريد إعادة هذا الرصيد؟";
 
-  static String m22(amount) => "رسوم إصدار كل بطاقة هي ${amount}";
+  static String m22(max) => "يجب أن يكون عدد البطاقات بين 1 و${max}.";
 
-  static String m23(amount) => "${amount} تومان";
+  static String m23(amount) => "رسوم إصدار كل بطاقة هي ${amount}";
+
+  static String m24(amount) => "${amount} تومان";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2357,6 +2360,50 @@ class MessageLookup extends MessageLookupByLibrary {
       "إعدادات الرسائل النصية",
     ),
     "submitRequest": MessageLookupByLibrary.simpleMessage("إرسال الطلب"),
+    "supportReportsAmountPeriod": MessageLookupByLibrary.simpleMessage(
+      "المبلغ والمدة:",
+    ),
+    "supportReportsConfirmReturn": MessageLookupByLibrary.simpleMessage(
+      "نعم، أعد الرصيد",
+    ),
+    "supportReportsDate": MessageLookupByLibrary.simpleMessage(
+      "تاريخ التحويل:",
+    ),
+    "supportReportsMonthSuffix": MessageLookupByLibrary.simpleMessage("أشهر"),
+    "supportReportsMyDeposit": MessageLookupByLibrary.simpleMessage("حسابك:"),
+    "supportReportsReceived": MessageLookupByLibrary.simpleMessage(
+      "دعم الآخرين لي",
+    ),
+    "supportReportsReceivedEmpty": MessageLookupByLibrary.simpleMessage(
+      "لم يحوّل الآخرون أي رصيد إلى حسابك خلال الأشهر الثلاثة الماضية.",
+    ),
+    "supportReportsReceivedIntro": MessageLookupByLibrary.simpleMessage(
+      "تُعرض هنا الأرصدة التي حوّلها الآخرون إلى حسابك بين ثلاثة أشهر وثلاث ساعات مضت.",
+    ),
+    "supportReportsRecipientDeposit": MessageLookupByLibrary.simpleMessage(
+      "حساب المستفيد:",
+    ),
+    "supportReportsReturn": MessageLookupByLibrary.simpleMessage(
+      "إعادة الرصيد",
+    ),
+    "supportReportsReturnBody": m21,
+    "supportReportsReturnTitle": MessageLookupByLibrary.simpleMessage(
+      "إعادة رصيد الدعم",
+    ),
+    "supportReportsReturned": MessageLookupByLibrary.simpleMessage(
+      "تمت الإعادة",
+    ),
+    "supportReportsSent": MessageLookupByLibrary.simpleMessage("دعمي للآخرين"),
+    "supportReportsSentEmpty": MessageLookupByLibrary.simpleMessage(
+      "لم تحوّل أي رصيد إلى الآخرين خلال الأشهر الثلاثة الماضية.",
+    ),
+    "supportReportsSentIntro": MessageLookupByLibrary.simpleMessage(
+      "تُعرض هنا الأرصدة التي حوّلتها للآخرين بين ثلاثة أشهر وثلاث ساعات مضت.",
+    ),
+    "supportReportsSupporterDeposit": MessageLookupByLibrary.simpleMessage(
+      "حساب الداعم:",
+    ),
+    "supportReportsTitle": MessageLookupByLibrary.simpleMessage("تقارير الدعم"),
     "supporterAccount": MessageLookupByLibrary.simpleMessage(
       "رقم حساب المستفيد",
     ),
@@ -2620,7 +2667,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestCount": MessageLookupByLibrary.simpleMessage(
       "عدد البطاقات الافتراضية",
     ),
-    "virtualRequestCountError": m21,
+    "virtualRequestCountError": m22,
     "virtualRequestCountHint": MessageLookupByLibrary.simpleMessage(
       "أدخل عدد البطاقات الافتراضية المطلوبة",
     ),
@@ -2633,7 +2680,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "virtualRequestEmpty": MessageLookupByLibrary.simpleMessage(
       "لا توجد ودائع متاحة لإصدار بطاقة افتراضية.",
     ),
-    "virtualRequestFeeNotice": m22,
+    "virtualRequestFeeNotice": m23,
     "virtualRequestMockReceipt": MessageLookupByLibrary.simpleMessage(
       "تم تسجيل طلب تجريبي. لم تُنشأ بطاقات افتراضية ولم تُدفع أي مبالغ.",
     ),
@@ -2769,7 +2816,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletToDate": MessageLookupByLibrary.simpleMessage("إلى تاريخ"),
     "walletToDeposit": MessageLookupByLibrary.simpleMessage("إلى الحساب"),
     "walletToday": MessageLookupByLibrary.simpleMessage("اليوم"),
-    "walletTomanAmount": m23,
+    "walletTomanAmount": m24,
     "walletTrackingId": MessageLookupByLibrary.simpleMessage("رقم التتبع"),
     "walletTransactionDate": MessageLookupByLibrary.simpleMessage(
       "تاريخ العملية",
