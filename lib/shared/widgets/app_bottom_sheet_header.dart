@@ -19,6 +19,7 @@ class AppBottomSheetHeader extends StatelessWidget {
     this.leftIcon,
     this.rightIcon,
     this.onLeftAction,
+    this.titleStyle,
     this.textActionColor,
   });
 
@@ -32,6 +33,7 @@ class AppBottomSheetHeader extends StatelessWidget {
   final Widget? leftIcon;
   final Widget? rightIcon;
   final VoidCallback? onLeftAction;
+  final TextStyle? titleStyle;
   final Color? textActionColor;
 
   bool get _hasHeader => type == AppBottomSheetHeaderType.withHeader;
@@ -82,6 +84,7 @@ class AppBottomSheetHeader extends StatelessWidget {
                   textActionColor: textActionColor,
                   textActionLabel: textActionLabel,
                   title: title,
+                  titleStyle: titleStyle,
                 ),
               ),
             ],

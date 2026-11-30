@@ -1,5 +1,7 @@
 # Dashboard Loans development and review
 
+Deposit credit consolidation: [implementation, design mapping and demo boundaries](deposit-credit.md).
+
 Loan-request follow-up: [live assessment slider and Figma verification,
 2026-11-14](loan-assessment-slider-2026-11-14.md).
 

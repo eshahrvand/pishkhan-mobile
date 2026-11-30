@@ -11409,6 +11409,311 @@ class S {
       args: [],
     );
   }
+
+  /// `مدیریت اعتبار سپرده‌های من`
+  String get depositCreditTitle {
+    return Intl.message(
+      'مدیریت اعتبار سپرده‌های من',
+      name: 'depositCreditTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده جاری`
+  String get depositCreditCurrent {
+    return Intl.message(
+      'سپرده جاری',
+      name: 'depositCreditCurrent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده قرض الحسنه`
+  String get depositCreditInterestFree {
+    return Intl.message(
+      'سپرده قرض الحسنه',
+      name: 'depositCreditInterestFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب سپرده مقصد`
+  String get depositCreditDestinationStep {
+    return Intl.message(
+      'انتخاب سپرده مقصد',
+      name: 'depositCreditDestinationStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب سپرده‌های مبدأ`
+  String get depositCreditSourcesStep {
+    return Intl.message(
+      'انتخاب سپرده‌های مبدأ',
+      name: 'depositCreditSourcesStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تایید و ثبت`
+  String get depositCreditReviewStep {
+    return Intl.message(
+      'تایید و ثبت',
+      name: 'depositCreditReviewStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بعدی: انتخاب سپرده‌های مبدأ`
+  String get depositCreditNextSources {
+    return Intl.message(
+      'بعدی: انتخاب سپرده‌های مبدأ',
+      name: 'depositCreditNextSources',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بعدی: تایید و ثبت`
+  String get depositCreditNextReview {
+    return Intl.message(
+      'بعدی: تایید و ثبت',
+      name: 'depositCreditNextReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پایان`
+  String get depositCreditEnd {
+    return Intl.message('پایان', name: 'depositCreditEnd', desc: '', args: []);
+  }
+
+  /// `فهرست سپرده‌ها و اعتبار فعلی آن‌ها در ادامه نمایش داده شده است. سپرده‌ای را که می‌خواهید اعتبارها در آن تجمیع شود، به عنوان «سپرده مقصد» انتخاب کنید.`
+  String get depositCreditDestinationIntro {
+    return Intl.message(
+      'فهرست سپرده‌ها و اعتبار فعلی آن‌ها در ادامه نمایش داده شده است. سپرده‌ای را که می‌خواهید اعتبارها در آن تجمیع شود، به عنوان «سپرده مقصد» انتخاب کنید.',
+      name: 'depositCreditDestinationIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده‌های مبدا را انتخاب کرده و میزان اعتبار انتقالی از هر سپرده را مشخص کنید.`
+  String get depositCreditSourcesIntro {
+    return Intl.message(
+      'سپرده‌های مبدا را انتخاب کرده و میزان اعتبار انتقالی از هر سپرده را مشخص کنید.',
+      name: 'depositCreditSourcesIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اطلاعات ثبت‌شده را بررسی کرده و در صورت تایید، درخواست تجمیع اعتبار را نهایی کنید.`
+  String get depositCreditReviewIntro {
+    return Intl.message(
+      'اطلاعات ثبت‌شده را بررسی کرده و در صورت تایید، درخواست تجمیع اعتبار را نهایی کنید.',
+      name: 'depositCreditReviewIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اعتبار ۱۰ ماهه:`
+  String get depositCreditBalance {
+    return Intl.message(
+      'اعتبار ۱۰ ماهه:',
+      name: 'depositCreditBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ اعتبار انتقالی (۱۰ ماهه)`
+  String get depositCreditTransferAmount {
+    return Intl.message(
+      'مبلغ اعتبار انتقالی (۱۰ ماهه)',
+      name: 'depositCreditTransferAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ انتقالی (۱۰ ماهه):`
+  String get depositCreditTransferredAmount {
+    return Intl.message(
+      'مبلغ انتقالی (۱۰ ماهه):',
+      name: 'depositCreditTransferredAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{amount} میلیون تومان`
+  String depositCreditTomanAmount(String amount) {
+    return Intl.message(
+      '$amount میلیون تومان',
+      name: 'depositCreditTomanAmount',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `سپرده مقصد:`
+  String get depositCreditDestinationLabel {
+    return Intl.message(
+      'سپرده مقصد:',
+      name: 'depositCreditDestinationLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع سپرده:`
+  String get depositCreditTypeLabel {
+    return Intl.message(
+      'نوع سپرده:',
+      name: 'depositCreditTypeLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مجموع اعتبار انتقالی (۱۰ ماهه):`
+  String get depositCreditTotalTransfer {
+    return Intl.message(
+      'مجموع اعتبار انتقالی (۱۰ ماهه):',
+      name: 'depositCreditTotalTransfer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مشخصات سپرده‌های مبدا`
+  String get depositCreditSourceDetails {
+    return Intl.message(
+      'مشخصات سپرده‌های مبدا',
+      name: 'depositCreditSourceDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `توضیحات`
+  String get depositCreditDescription {
+    return Intl.message(
+      'توضیحات',
+      name: 'depositCreditDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `توضیحات را وارد کنید...`
+  String get depositCreditDescriptionHint {
+    return Intl.message(
+      'توضیحات را وارد کنید...',
+      name: 'depositCreditDescriptionHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مجموع اعتبار انتخابی:`
+  String get depositCreditSelectedTotal {
+    return Intl.message(
+      'مجموع اعتبار انتخابی:',
+      name: 'depositCreditSelectedTotal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `- ریال`
+  String get depositCreditNoAmount {
+    return Intl.message(
+      '- ریال',
+      name: 'depositCreditNoAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتقال تمام اعتبار موجود در همه سپرده‌ها`
+  String get depositCreditTransferAll {
+    return Intl.message(
+      'انتقال تمام اعتبار موجود در همه سپرده‌ها',
+      name: 'depositCreditTransferAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مرحله بعد`
+  String get depositCreditNext {
+    return Intl.message(
+      'مرحله بعد',
+      name: 'depositCreditNext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تایید و ادامه`
+  String get depositCreditContinue {
+    return Intl.message(
+      'تایید و ادامه',
+      name: 'depositCreditContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست انتقال اعتبار سپرده‌های شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String get depositCreditReceipt {
+    return Intl.message(
+      'درخواست انتقال اعتبار سپرده‌های شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'depositCreditReceipt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `گزارش درخواست‌های من`
+  String get depositCreditReports {
+    return Intl.message(
+      'گزارش درخواست‌های من',
+      name: 'depositCreditReports',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده‌ای برای مدیریت اعتبار موجود نیست.`
+  String get depositCreditEmpty {
+    return Intl.message(
+      'سپرده‌ای برای مدیریت اعتبار موجود نیست.',
+      name: 'depositCreditEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپردهٔ مبدأ با اعتبار قابل انتقال موجود نیست.`
+  String get depositCreditNoSources {
+    return Intl.message(
+      'سپردهٔ مبدأ با اعتبار قابل انتقال موجود نیست.',
+      name: 'depositCreditNoSources',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

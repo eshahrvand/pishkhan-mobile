@@ -20,6 +20,7 @@ class LoanValueRow extends StatelessWidget {
     this.valueWidth,
     this.backgroundColor,
     this.bordered = true,
+    this.borderColor,
     this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
   });
   final String label;
@@ -36,6 +37,7 @@ class LoanValueRow extends StatelessWidget {
   final double? valueWidth;
   final Color? backgroundColor;
   final bool bordered;
+  final Color? borderColor;
   final EdgeInsetsGeometry padding;
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,7 @@ class LoanValueRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor ?? context.colors.surface,
         border: bordered
-            ? Border.all(color: context.colors.borderSubtle)
+            ? Border.all(color: borderColor ?? context.colors.borderSubtle)
             : null,
         borderRadius: AppRadius.borderSm,
       ),

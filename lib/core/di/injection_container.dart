@@ -1,4 +1,7 @@
 import 'package:pishkhan_mobile/features/loans/domain/repositories/guarantee_documents_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/repositories/deposit_credit_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/deposit_credit_usecase.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_deposit_credit_repository.dart';
 import 'package:pishkhan_mobile/features/loans/data/repositories/mock_guarantee_documents_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/guarantee_documents_usecase.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/loan_correction_repository.dart';
@@ -106,6 +109,17 @@ void configureDependencies({GetIt? container}) {
   dependencies.registerLazySingleton<GuaranteeDocumentsRepository>(
     () =>
         MockGuaranteeDocumentsRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<DepositCreditRepository>(
+    () => MockDepositCreditRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<FetchDepositCreditCatalogUseCase>(
+    () => FetchDepositCreditCatalogUseCase(
+      dependencies<DepositCreditRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<SubmitDepositCreditUseCase>(
+    () => SubmitDepositCreditUseCase(dependencies<DepositCreditRepository>()),
   );
   dependencies.registerLazySingleton<FetchGuaranteeDocumentsUseCase>(
     () => FetchGuaranteeDocumentsUseCase(

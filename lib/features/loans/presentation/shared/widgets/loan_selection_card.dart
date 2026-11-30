@@ -22,6 +22,11 @@ class LoanSelectionCard extends StatelessWidget {
     this.dividerAsset = '${AppConstants.baseImage}loan_deferral_divider.svg',
     this.borderRadius = AppRadius.borderSm,
     required this.child,
+    this.expandedContent,
+    this.showDivider = true,
+    this.dividerSpacing = 8,
+    this.dividerLayoutHeight = 1,
+    this.titleStyle,
     this.onSelected,
     required this.onDetails,
   });
@@ -34,6 +39,11 @@ class LoanSelectionCard extends StatelessWidget {
   final Widget? selection;
   final Widget? leadingIcon;
   final Widget child;
+  final Widget? expandedContent;
+  final bool showDivider;
+  final double dividerSpacing;
+  final double dividerLayoutHeight;
+  final TextStyle? titleStyle;
   final VoidCallback? onSelected;
   final VoidCallback onDetails;
   @override
@@ -56,62 +66,83 @@ class LoanSelectionCard extends StatelessWidget {
         borderRadius: borderRadius,
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
             children: [
-              if (selection != null) ...[
-                SizedBox(
-                  width: 28,
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: selection,
-                  ),
-                ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: Column(
-                  children: [
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 22),
-                      child: Row(
-                        children: [
-                          if (leadingIcon != null) ...[
-                            leadingIcon!,
-                            const SizedBox(width: 4),
-                          ],
-                          Expanded(
-                            child: Text(
-                              title,
-                              textDirection: titleDirection,
-                              textAlign: TextAlign.right,
-                              style: AppTypography.bodySmall.copyWith(
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (selection != null) ...[
+                    SizedBox(
+                      width: 28,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: selection,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: Column(
+                      children: [
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 22),
+                          child: Row(
+                            children: [
+                              if (leadingIcon != null) ...[
+                                leadingIcon!,
+                                const SizedBox(width: 4),
+                              ],
+                              Expanded(
+                                child: Text(
+                                  title,
+                                  textDirection: titleDirection,
+                                  textAlign: TextAlign.right,
+                                  style:
+                                      titleStyle ??
+                                      AppTypography.bodySmall.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        letterSpacing: 0,
+                                      ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              trailingAction ??
+                                  LoanTextLink(
+                                    label: S.current.loanRequestDetails,
+                                    onPressed: onDetails,
+                                    showArrow: false,
+                                  ),
+                            ],
+                          ),
+                        ),
+                        if (showDivider) ...[
+                          SizedBox(height: dividerSpacing),
+                          // Figma's zero-height rules paint a one-pixel stroke
+                          // without adding that pixel to the card's layout.
+                          SizedBox(
+                            height: dividerLayoutHeight,
+                            child: OverflowBox(
+                              minHeight: 1,
+                              maxHeight: 1,
+                              child: AvpImage(
+                                image: dividerAsset,
+                                width: double.infinity,
+                                height: 1,
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          trailingAction ??
-                              LoanTextLink(
-                                label: S.current.loanRequestDetails,
-                                onPressed: onDetails,
-                                showArrow: false,
-                              ),
+                          SizedBox(height: dividerSpacing),
                         ],
-                      ),
+                        child,
+                      ],
                     ),
-                    const SizedBox(height: 8),
-                    AvpImage(
-                      image: dividerAsset,
-                      width: double.infinity,
-                      height: 1,
-                    ),
-                    const SizedBox(height: 8),
-                    child,
-                  ],
-                ),
+                  ),
+                ],
               ),
+              if (expandedContent != null) ...[
+                const SizedBox(height: 16),
+                expandedContent!,
+              ],
             ],
           ),
         ),

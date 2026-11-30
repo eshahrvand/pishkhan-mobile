@@ -29,6 +29,10 @@ abstract final class ServiceRegistry {
     String? initialCardNumber,
     String? initialLoanNumber,
   }) {
+    if (id == 'loan-consolidate') {
+      context.push<void>(AppRoutes.depositCredit);
+      return true;
+    }
     if (id == 'loan-guarantee-documents') {
       context.push<void>(AppRoutes.guaranteeDocuments);
       return true;

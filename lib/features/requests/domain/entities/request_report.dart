@@ -13,6 +13,7 @@ enum ReportRequestType {
   loanDeferral,
   loanCorrection,
   guaranteeReturn,
+  depositCredit,
 }
 
 enum ReportRequestStatus {

@@ -20,6 +20,7 @@ class DepositRequestFooter extends StatelessWidget {
     this.termsLabel,
     this.termsPrompt,
     this.bottomPadding = 20,
+    this.disabledAppearance = AppButtonDisabledAppearance.service,
   });
   final bool termsAccepted;
   final ValueChanged<bool>? onTermsChanged;
@@ -32,6 +33,7 @@ class DepositRequestFooter extends StatelessWidget {
   final String? termsLabel;
   final String? termsPrompt;
   final double bottomPadding;
+  final AppButtonDisabledAppearance disabledAppearance;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -60,7 +62,7 @@ class DepositRequestFooter extends StatelessWidget {
             label: submitLabel ?? S.current.issuanceSubmit,
             size: AppButtonSize.lg,
             constrainLabel: true,
-            disabledAppearance: AppButtonDisabledAppearance.service,
+            disabledAppearance: disabledAppearance,
             isLoading: isLoading,
             isActive: isActive,
             onPressed: onSubmit,

@@ -15,6 +15,7 @@ String reportTypeLabel(ReportRequestType type) => switch (type) {
   ReportRequestType.chequeClearance => S.current.reportTypeChequeClearance,
   ReportRequestType.onSiteTransfer => S.current.reportTypeOnSiteTransfer,
   ReportRequestType.guaranteeReturn => S.current.guaranteeTitle,
+  ReportRequestType.depositCredit => S.current.depositCreditTitle,
   ReportRequestType.loanCorrection => S.current.loanCorrectionTitle,
   ReportRequestType.loanDeferral => S.current.dashboardDeferLoan,
 };

@@ -15,6 +15,7 @@ class AppBottomSheetHeaderTitleRow extends StatelessWidget {
     required this.textActionColor,
     required this.textActionLabel,
     required this.title,
+    this.titleStyle,
   });
   final Widget? leftIcon;
   final VoidCallback? onLeftAction;
@@ -26,6 +27,7 @@ class AppBottomSheetHeaderTitleRow extends StatelessWidget {
   final Color? textActionColor;
   final String textActionLabel;
   final String title;
+  final TextStyle? titleStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -75,13 +77,15 @@ class AppBottomSheetHeaderTitleRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.right,
                     textDirection: TextDirection.rtl,
-                    style: AppTypography.titleSmall.copyWith(
-                      color: context.colors.textPrimary,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                    style:
+                        titleStyle ??
+                        AppTypography.titleSmall.copyWith(
+                          color: context.colors.textPrimary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
 
-                      letterSpacing: 0,
-                    ),
+                          letterSpacing: 0,
+                        ),
                   ),
                 ),
               if (showRightIcon) ...[
