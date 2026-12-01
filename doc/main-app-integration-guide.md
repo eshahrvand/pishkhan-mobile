@@ -58,6 +58,8 @@ Unless a row explicitly says **Not implemented**, the component is implemented a
 
 | Figma component | Figma node | Flutter component | Notes |
 | --- | --- | --- | --- |
+| Jalali calendar / date range | `29327:43665`, selected range in `29327:43754` | `AppCalendar`, `showAppDatePicker`, `showAppDateRangePicker` | Single date or inclusive range; Gregorian UTC output, Jalali display. |
+| Calendar month/year selection | `29327:43882` in `29327:43817` | Built into `AppCalendar` | Three-column modal grid with staged selection; years use the same layout and page in groups of 12. |
 | Stepper | `27984:8986` | `AppStepper` | Controlled step count, title, next/end text; see issuance notes below. |
 | Chips (default / selected) | `27902:85120`, `27902:85127` | `AppChips` | 40px category chips; optional icon and labelStyle for reviewed frame instances. |
 | Button | `15699:34979` | `AppButton` | Variants, sizes, destructive, loading, icons, tooltip, disabled state. |
@@ -551,3 +553,101 @@ the sheet does not decide whether the parent flow exits. Keep pending-request
 Back gates, form values and confirmation-command consumption unchanged. The
 shared decision sheet's existing default Cancel result remains `null` unless a
 caller supplies its explicit `onCancel` callback.
+
+## Jalali calendar: single date and date range
+
+The package owns the calendar, its original Figma icons, and all nested sheets.
+Use the public barrel. Execute these Flutter picker calls at the existing
+listener/effect boundary, using parameters prepared by the owning Cubit:
+
+```dart
+final date = await showAppDatePicker(
+  context,
+  initialDate: selectedDate,
+  firstDate: DateTime.utc(1921, 3, 21),
+  lastDate: DateTime.utc(2100, 12, 31),
+);
+
+final range = await showAppDateRangePicker(
+  context,
+  initialDateRange: selectedRange,
+  firstDate: DateTime.utc(2020),
+  lastDate: DateTime.utc(2030, 12, 31),
+);
+```
+
+Pass the raw nullable picker result back to an explicit action on the owning
+Cubit. The Cubit interprets confirmation/cancellation, validates the chosen day
+or range, and prepares subsequent flow state or API parameters. UI callbacks
+and listeners do not decide whether to apply the result. Localized labels come
+from `S.current` through `AppCalendarLabels`. Do not introduce `setState`, a
+parallel notifier, or app-owned copies of the calendar/sheet layout. Package
+gallery examples demonstrate the API and do not replace the application
+[UI/Cubit/State contract](ui-cubit-state-agent-rules-en.md).
+
+Only `ثبت` returns the selected value. Outside dismissal and Back return null;
+changes remain local until confirmation. Confirm is disabled for an empty date
+or an incomplete range. `پاک کردن` resets the draft; it does not close the sheet
+or submit an empty result. `امروز` selects today (a one-day range in range mode)
+and navigates to its month. It is disabled if today is outside the bounds.
+
+Both pickers accept `initialDisplayedDate`, `currentDate` (for deterministic
+previews/tests), inclusive `firstDate`/`lastDate`, and `AppCalendarLabels` for
+caller-owned copy, month names, weekday labels and accessible weekday names.
+Default bounds are Gregorian 1900-01-01 through 2100-12-31. Explicit bounds must
+be within Jalali years 1–3176; invalid bounds or out-of-bounds initial selections
+throw `ArgumentError`. An initial display month outside the bounds is clamped.
+
+All inputs use Gregorian `DateTime` fields. Time-of-day and timezone offsets are
+ignored: year/month/day identify the calendar day, and returned dates use UTC
+midnight for that day. Convert an instant to the intended user's calendar day
+before calling; the widget does not apply timezone conversion. The app owns API
+serialization and any inclusive-end versus exclusive-end query conversion.
+
+For inline composition, `AppCalendar` is controlled. Store the value in the
+existing flow State and bind an explicit Cubit action (the field/action names
+below illustrate the contract):
+
+```dart
+AppCalendar(
+  mode: AppCalendarMode.range, // single by default
+  value: state.calendarValue,
+  onChanged: cubit.calendarSelectionChanged,
+)
+```
+
+The State field `calendarValue` starts as `const AppCalendarValue.empty()`.
+For single mode,
+`AppCalendarValue(start: selectedDate)` holds the selected date. Range mode
+emits a start with no end on the first tap and a complete selection on the
+second. Tapping before the start restarts the range; tapping after completing a
+range starts another. Equal endpoints are supported. `.range` is null until
+both endpoints exist. Tapping a read-only endpoint field lets the user edit
+that endpoint and navigates to its month. Single mode omits both fields.
+`onChanged: null` disables calendar interaction.
+
+Month/year choices are drafts in a nested sheet: `انتخاب` applies the displayed
+period; Close, outside dismissal and Back discard it. Changing displayed periods
+does not change the selected date. Calendar weeks begin on Saturday on the
+physical right, using Persian digits; the two endpoint dates have explicit LTR
+number order. Short viewports scroll while the confirmation button stays visible.
+
+`shamsi_date ^1.1.1` supplies leap-aware Jalali conversion, weekday/month-length
+calculation and safe month arithmetic. It is pure Dart, supports the package's
+platforms, and uses the BSD-3-Clause license. This dependency is internal; its
+types do not appear in the public calendar API. See the
+[package documentation](https://pub.dev/packages/shamsi_date). Existing
+`JalaliDateFormatter` remains the public display formatter.
+
+The original month/year/day data in the provided Figma screen is illustrative
+(including repeated day labels). The implementation computes real dates and
+weekdays. Range bands follow the selected dates across rows/months. The selected
+circles and bands are dynamic Flutter geometry; static day-number snapshots are
+not used as calendar cells. Day and choice cells grow with text scaling; the
+three-column month grid shrinks to available width instead of overflowing its
+335px reference surface with three fixed 100px tiles plus padding.
+
+Live examples are in the avp_ui example application's Components and Figma name
+mapper tabs. Package validation (run from the avp_ui repository root):
+`flutter test test/widgets/app_calendar_test.dart`. This documentation update
+does not migrate application flows or require an application-wide test run.

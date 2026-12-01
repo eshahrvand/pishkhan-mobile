@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/core/security/access_token_store.dart';
+import 'package:pishkhan_mobile/core/security/customer_session_store.dart';
 import 'package:pishkhan_mobile/features/deposits/domain/usecases/average_balance_usecase.dart';
 import 'package:pishkhan_mobile/features/deposits/domain/entities/certificate_data.dart';
 
@@ -133,6 +135,31 @@ void main() {
     );
     expect(financialUseCase, isNot(same(averageUseCase)));
   });
+
+  test(
+    'customer session data is shared by credentials and invoice initial data',
+    () async {
+      expect(
+        container<AccessTokenStore>().customerSessionStore,
+        same(container<CustomerSessionStore>()),
+      );
+      container<CustomerSessionStore>().replace(
+        SessionCustomer(
+          firstName: 'Initial',
+          lastName: 'Customer',
+          nationalCode: '0081234562',
+          mobile: '09120000000',
+        ),
+      );
+      final result =
+          await container<DepositCertificatesRepository>().load()
+              as Success<CertificateCatalog>;
+      expect(result.data.invoiceData!.applicant.firstName, 'Initial');
+      expect(result.data.invoiceData!.applicant.mobile, '09120000000');
+      // The real nonempty login-deposit contract is still required, never fabricated.
+      expect(result.data.deposits, isEmpty);
+    },
+  );
 
   test('registered login use cases use their container repository', () async {
     final repository = FakeAuthRepository();

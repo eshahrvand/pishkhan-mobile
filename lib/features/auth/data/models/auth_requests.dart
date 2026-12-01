@@ -33,7 +33,13 @@ class CheckSmsRequestDto {
 
 @JsonSerializable(createToJson: false)
 class AuthResponseDto {
-  const AuthResponseDto({this.status, this.message, this.token, this.customer});
+  const AuthResponseDto({
+    this.status,
+    this.message,
+    this.token,
+    this.customer,
+    this.deposits = const [],
+  });
 
   factory AuthResponseDto.fromJson(Map<String, dynamic> json) =>
       _$AuthResponseDtoFromJson(json);
@@ -42,6 +48,7 @@ class AuthResponseDto {
   final String? message;
   final String? token;
   final AuthCustomerDto? customer;
+  final List<AuthDepositDto> deposits;
 }
 
 @JsonSerializable(createToJson: false)
@@ -51,6 +58,13 @@ class AuthCustomerDto {
     required this.nationalCode,
     required this.firstName,
     required this.lastName,
+    this.mobile,
+    this.cellPhoneNo,
+    this.address,
+    this.postalCode,
+    this.ostan,
+    this.shahr,
+    this.addresses = const [],
   });
 
   factory AuthCustomerDto.fromJson(Map<String, dynamic> json) =>
@@ -60,4 +74,28 @@ class AuthCustomerDto {
   final String nationalCode;
   final String firstName;
   final String lastName;
+  final String? mobile, cellPhoneNo, address, postalCode, ostan, shahr;
+  final List<AuthAddressDto> addresses;
+}
+
+@JsonSerializable(createToJson: false)
+class AuthDepositDto {
+  const AuthDepositDto({required this.depositNumber});
+  factory AuthDepositDto.fromJson(Map<String, dynamic> json) =>
+      _$AuthDepositDtoFromJson(json);
+  final String depositNumber;
+}
+
+@JsonSerializable(createToJson: false)
+class AuthAddressDto {
+  const AuthAddressDto({
+    this.address,
+    this.postalCode,
+    this.cellPhoneNo,
+    this.city,
+    this.province,
+  });
+  factory AuthAddressDto.fromJson(Map<String, dynamic> json) =>
+      _$AuthAddressDtoFromJson(json);
+  final String? address, postalCode, cellPhoneNo, city, province;
 }

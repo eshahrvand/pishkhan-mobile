@@ -254,3 +254,16 @@ The shared phase-1/2/3 regression command passed 385 tests after the card-list a
 virtual-request screen composition change. This flow’s existing composition and
 local resource/modal consumers were preserved. See the command and final checks
 in [the follow-up report](../cards/virtual-card-request.md#listener-composition-follow-up-verification).
+
+
+## Memory-only invoice applicant data (2026-12-01)
+
+Validated OTP success retains the returned first/last name and national code plus
+the challenge mobile in the token owner's `CustomerSessionStore`, after secure
+token writing succeeds. Invoice Data reads that same owner to prefill its body;
+no new login/UI controls are introduced. No new PII is persisted. Successful
+credential replacement/deletion and token-only restore clear the profile; failed
+storage transitions retain the previous token/profile pair. This does not decode
+login deposit items or invent a profile/bootstrap request: their real schemas
+remain required. Token-only app resume therefore has no restored applicant until
+initial profile data is retrieved through a supplied contract or fresh login.

@@ -5,12 +5,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pishkhan_mobile/core/security/access_token_store.dart';
+import 'package:pishkhan_mobile/core/security/customer_session_store.dart';
 
 import '../../support/secure_storage_test_driver.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late SecureStorageTestDriver device;
+  final customer = SessionCustomer(
+    firstName: 'Sample',
+    lastName: 'Customer',
+    nationalCode: '0081234562',
+    mobile: '09120000000',
+  );
 
   setUp(() {
     device = SecureStorageTestDriver()..install();
@@ -114,6 +121,89 @@ void main() {
         device.values[SecureStorageTestDriver.tokenKey],
         'synthetic-token',
       );
+    },
+  );
+
+  test(
+    'profile follows token replacement only after its write succeeds',
+    () async {
+      final customers = CustomerSessionStore();
+      final store = AccessTokenStore(
+        storage: const FlutterSecureStorage(),
+        customerSessionStore: customers,
+      );
+      await store.replace('first-token');
+      customers.replace(customer);
+      device.writeCompletion = Completer<void>();
+      final replacement = store.replace('second-token');
+      expect(store.accessToken, 'first-token');
+      expect(customers.customer, customer);
+      device.writeCompletion!.complete();
+      await replacement;
+      expect(store.accessToken, 'second-token');
+      expect(customers.customer, isNull);
+      expect(device.values, {SecureStorageTestDriver.tokenKey: 'second-token'});
+    },
+  );
+
+  test(
+    'failed token writes and deletion retain their associated profile',
+    () async {
+      final store = AccessTokenStore(storage: const FlutterSecureStorage());
+      await store.replace('first-token');
+      store.customerSessionStore.replace(customer);
+      device.failingMethod = 'write';
+      await expectLater(
+        store.replace('second-token'),
+        throwsA(isA<PlatformException>()),
+      );
+      expect(store.accessToken, 'first-token');
+      expect(store.customerSessionStore.customer, customer);
+      device.failingMethod = 'delete';
+      await expectLater(store.clear(), throwsA(isA<PlatformException>()));
+      expect(store.accessToken, 'first-token');
+      expect(store.customerSessionStore.customer, customer);
+      device.failingMethod = null;
+      await store.clear();
+      expect(store.accessToken, isNull);
+      expect(store.customerSessionStore.customer, isNull);
+      expect(device.values, isEmpty);
+    },
+  );
+
+  test('token-only restore clears an earlier in-memory identity', () async {
+    final customers = CustomerSessionStore()..replace(customer);
+    device.values[SecureStorageTestDriver.tokenKey] = 'saved-token';
+    final store = AccessTokenStore(
+      storage: const FlutterSecureStorage(),
+      customerSessionStore: customers,
+    );
+    await store.restore();
+    expect(store.accessToken, 'saved-token');
+    expect(customers.customer, isNull);
+    customers.replace(customer);
+    device.failingMethod = 'read';
+    await store.restore();
+    expect(store.accessToken, isNull);
+    expect(customers.customer, isNull);
+  });
+
+  test(
+    'factory shares the supplied profile owner without persisting PII',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final customers = CustomerSessionStore();
+      final store = createAccessTokenStore(customerSessionStore: customers);
+      expect(identical(store.customerSessionStore, customers), isTrue);
+      await store.replace('saved-token');
+      customers.replace(customer);
+      expect(customer.toString(), isNot(contains(customer.nationalCode)));
+      expect(
+        device.values,
+        kIsWeb ? isEmpty : {SecureStorageTestDriver.tokenKey: 'saved-token'},
+      );
+      await store.clear();
+      expect(customers.customer, isNull);
     },
   );
 }

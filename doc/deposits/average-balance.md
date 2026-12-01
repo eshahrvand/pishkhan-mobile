@@ -20,33 +20,38 @@ selected account number; explicit host callbacks retain precedence.
 
 Plain Freezed State and direct Cubit `emit(state.copyWith(...))` transitions
 own deposit/condition selection, delivery information, fee display and submission.
-Changing the deposit clears dependent conditions. Language and transaction type
-are required before continuing. Back retains entered data. Other-recipient
+Selecting a catalog deposit clears language, turnover and dates. Language,
+transaction type and a complete date range are required before continuing. Back retains entered data. Other-recipient
 details are required only when enabled; bank agent input is optional.
 
-No calendar picker exists in the installed UI package; only Jalali formatting
-is available. Per the owner instruction, dates remain optional, their picker
-interaction is deferred, and they do not gate the Next button. Nullable domain
-dates are Gregorian/UTC, with Jalali display formatting only in UI.
+Owner update (2026-12-01): preserve the authored UI and source API-body values
+from initial data. Dates are selected using the package date-range picker and
+remain Gregorian UTC in Domain, with Jalali serialization in Data. The original
+deposit selector/bottom sheet, address selector/editor and dependent resets stay.
+No extra applicant, English or province/city code form is inserted.
 
 The address selector, local add/delete actions, conditional recipient fields,
 optional agent field and expandable summary/invoice use existing package and
 app components. Agent lookup is an explicit integration-unavailable action.
 Local address changes last only for the flow lifetime.
 
-The adapter supplies print/delivery fees and wallet balance. The sample costs
-300,000 + 1,000,000 = 1,300,000 rial are illustrative. Server authorization,
-official tariffs, real documents and wallet execution are not connected.
-Mock submission returns a clearly marked demo receipt without charging or
-issuing a certificate. Submission locks edits and duplicate requests; unchanged
-retry retains its idempotency key. Catalog controls gate invocation; no
-speculative request ID or disposal guard is used. Provider owns
-the Cubit lifetime under the current UI/Cubit contract.
+Invoice submission uses POST `/v2/request/invoice` and interprets business status
+separately from HTTP status. Validated login names/national code/mobile are kept
+in memory for the body without additional UI. Existing sample addresses, fees and
+wallet display remain until their services arrive; no invented geographic IDs
+are sent. The nonempty login-account item schema and geographic/English metadata
+contracts are still missing, so the live catalog has no accounts and the original
+empty-account surface is shown. **The selector implementation is restored, but
+login-account population and complete live submission are not ready.**
+
+The bank receipt uses its request ID. Unchanged retry keeps a local key; no server
+idempotency header or automatic POST retry is invented. Submission gating,
+Provider ownership and request feedback retain the existing contract.
 
 ## Validation
 
 `test/deposits/average_balance_*_test.dart` covers six frame states, complete
-navigation/submission, nullable dates, recipient requirements, optional agent
+navigation/submission, required dates, recipient requirements, optional agent
 data, hidden-field omission, wallet gates, retry identity and Provider ownership,
 service routing and 320px screens with larger text in fa/en/ar.
 
@@ -119,4 +124,14 @@ The exact submitted request/key and UnexpectedFailure mapping are preserved.
 Catalog validation is covered by the existing failure policy too.
 Catalog entry still resolves supplied initial data and derives its validity;
 subsequent input actions validate only the changed field and use stored sibling
-flags. No additional passport-expiry or date policy was introduced.
+flags. The December service integration adds required date-range and English-identity validation; bank eligibility remains server-owned.
+
+
+## Invoice integration and UI preservation review
+
+See [the integration reference and review](invoice-service-reference.md) for
+field sources, exact result mapping, missing contracts and verification. The
+financial-certificate widgets are unchanged from HEAD. Calendar modal drafts stay
+inside `avp_ui`; a focused listener forwards raw nullable results to the specific
+Cubit action. Cancel keeps dates, changing deposit resets dates, and Back retains
+other entered data. Calendar copy uses `S.current` in fa/en/ar.

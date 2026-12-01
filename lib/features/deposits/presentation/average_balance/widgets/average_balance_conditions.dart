@@ -29,6 +29,7 @@ class AverageBalanceConditions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CertificateSelect<ListedDeposit>(
+              emptyMessage: S.current.depositsEmpty,
               label: S.current.issuanceDeposit,
               hint: S.current.issuanceDepositHint,
               value: state.deposit,
@@ -89,7 +90,9 @@ class AverageBalanceConditions extends StatelessWidget {
                       BlocBuilder<AverageBalanceCubit, AverageBalanceState>(
                         buildWhen: (previous, current) =>
                             previous.fromDate != current.fromDate ||
-                            previous.toDate != current.toDate,
+                            previous.toDate != current.toDate ||
+                            previous.isDateRangeValid !=
+                                current.isDateRangeValid,
                         builder: (context, state) {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,12 +101,23 @@ class AverageBalanceConditions extends StatelessWidget {
                                 label: S.current.certificateFromDate,
                                 hint: S.current.certificateFromDateHint,
                                 value: state.fromDate,
+                                onPressed: context
+                                    .read<AverageBalanceCubit>()
+                                    .requestDateRangePicker,
                               ),
                               const SizedBox(height: 20),
                               AverageBalanceDateField(
                                 label: S.current.certificateToDate,
                                 hint: S.current.certificateToDateHint,
                                 value: state.toDate,
+                                errorText:
+                                    state.toDate != null &&
+                                        !state.isDateRangeValid
+                                    ? S.current.invoiceInvalidField
+                                    : null,
+                                onPressed: context
+                                    .read<AverageBalanceCubit>()
+                                    .requestDateRangePicker,
                               ),
                             ],
                           );

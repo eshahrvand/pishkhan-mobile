@@ -1,3 +1,7 @@
+import 'package:pishkhan_mobile/generated/l10n.dart';
+
+import 'average_balance_cubit_test.dart' show completeInvoiceInputs;
+
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +15,13 @@ import 'package:pishkhan_mobile/shared/widgets/app_invoice.dart';
 import 'certificate_test_support.dart';
 
 void main() {
-  setUp(configureDependencies);
+  setUp(() {
+    configureDependencies();
+    getIt.unregister<DepositCertificatesRepository>();
+    getIt.registerSingleton<DepositCertificatesRepository>(
+      MockDepositCertificatesRepository(),
+    );
+  });
   tearDown(() => getIt.reset());
   setUpAll(loadCertificateFonts);
   final catalog = MockDepositCertificatesRepository.examples;
@@ -65,12 +75,16 @@ void main() {
       if (entry.key == 'average-address') {
         expect(find.text('افزودن آدرس جدید'), findsOneWidget);
       }
+      if (entry.key == 'average-filled') {
+        // Only the two authored date fields remain: no new applicant/English form.
+        expect(find.byType(AppTextField), findsNWidgets(2));
+      }
       expect(tester.takeException(), isNull);
       await captureCertificate(tester, entry.key);
     });
   }
   testWidgets(
-    'conditions, optional dates, delivery, invoice and mock submission form one flow',
+    'conditions, required invoice inputs, delivery and isolated mock submission form one flow',
     (tester) async {
       CertificateReceipt? receipt;
       await mountCertificate(
@@ -87,6 +101,7 @@ void main() {
       await tester.tap(find.text('10.1234567.1').last);
       await tester.pumpAndSettle();
       expect(find.byType(AppSelect<CertificateLanguage>), findsOneWidget);
+      completeInvoiceInputs(cubit);
       cubit.selectLanguage(CertificateLanguage.english);
       cubit.selectTurnover(StatementTurnover.depositsAndWithdrawals);
       await tester.pumpAndSettle();
@@ -95,6 +110,7 @@ void main() {
       );
       await tester.tap(next);
       await tester.pumpAndSettle();
+
       cubit.selectAddress(cubit.state.addresses.first);
       await tester.pumpAndSettle();
       await tester.tap(next);
@@ -112,6 +128,27 @@ void main() {
       expect(find.textContaining('گواهی صادر نشده'), findsOneWidget);
     },
   );
+  testWidgets('empty accounts stay inside the original deposit bottom sheet', (
+    tester,
+  ) async {
+    await getIt.unregister<DepositCertificatesRepository>();
+    getIt.registerSingleton<DepositCertificatesRepository>(
+      MockDepositCertificatesRepository(
+        catalog: CertificateCatalog(deposits: const [], addresses: const []),
+      ),
+    );
+    await mountCertificate(tester, const AverageBalanceScreen());
+    expect(find.text(S.current.depositsEmpty), findsNothing);
+    expect(find.byType(AppSelect<ListedDeposit>), findsOneWidget);
+    await tester.tap(find.byType(AppSelect<ListedDeposit>));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppSelectSheet<ListedDeposit>), findsOneWidget);
+    expect(find.text(S.current.depositsEmpty), findsOneWidget);
+    expect(find.byType(AppTextField), findsNothing);
+    expect(find.text('شماره سپرده برای ثبت درخواست'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final locale in ['fa', 'en', 'ar']) {
     testWidgets('$locale delivery on a compact phone supports larger text', (
       tester,

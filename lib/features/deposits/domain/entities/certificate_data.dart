@@ -2,6 +2,7 @@ import 'package:pishkhan_mobile/core/domain/entities/delivery_address.dart';
 import 'package:equatable/equatable.dart';
 
 import 'listed_deposit.dart';
+import 'invoice_identity.dart';
 
 typedef CertificateAddress = DeliveryAddress;
 
@@ -30,6 +31,7 @@ class CertificateCatalog extends Equatable {
     this.printFeeRial = 300000,
     this.deliveryFeeRial = 1000000,
     this.walletBalanceRial = 2000000,
+    this.invoiceData,
     Iterable<CertificateEmbassy> embassies = const [
       CertificateEmbassy(id: 'demo-embassy', label: 'سفارت نمونه'),
     ],
@@ -47,6 +49,7 @@ class CertificateCatalog extends Equatable {
   final List<ListedDeposit> deposits;
   final List<CertificateAddress> addresses;
   final int printFeeRial, deliveryFeeRial, walletBalanceRial;
+  final InvoiceInitialData? invoiceData;
   @override
   List<Object?> get props => [
     deposits,
@@ -56,31 +59,46 @@ class CertificateCatalog extends Equatable {
     walletBalanceRial,
     embassies,
     currencies,
+    invoiceData,
   ];
 }
 
 class AverageBalanceRequest extends Equatable {
   const AverageBalanceRequest({
     required this.depositId,
+    required this.depositNumber,
+    required this.applicant,
+    required this.province,
+    required this.city,
+    this.englishIdentity,
     required this.language,
     required this.turnover,
     required this.address,
-    this.fromDate,
-    this.toDate,
+    required this.fromDate,
+    required this.toDate,
     this.recipientName,
     this.recipientNationalId,
     this.agentIdentifier,
     required this.idempotencyKey,
   });
   final String depositId, idempotencyKey;
+  final String depositNumber;
+  final String? province, city;
+  final InvoiceApplicant? applicant;
+  final InvoiceEnglishIdentity? englishIdentity;
   final CertificateLanguage language;
   final StatementTurnover turnover;
   final CertificateAddress address;
-  final DateTime? fromDate, toDate;
+  final DateTime fromDate, toDate;
   final String? recipientName, recipientNationalId, agentIdentifier;
   @override
   List<Object?> get props => [
     depositId,
+    depositNumber,
+    applicant,
+    englishIdentity,
+    province,
+    city,
     language,
     turnover,
     address,

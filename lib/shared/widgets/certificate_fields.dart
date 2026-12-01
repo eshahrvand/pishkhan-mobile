@@ -23,6 +23,7 @@ class CertificateSelect<T> extends StatelessWidget {
     this.value,
     this.trailing,
     this.enabled = true,
+    this.emptyMessage,
   });
   final String label;
   final String hint;
@@ -31,6 +32,28 @@ class CertificateSelect<T> extends StatelessWidget {
   final T? value;
   final Widget? trailing;
   final bool enabled;
+  final String? emptyMessage;
+
+  Future<T?> _showOptions(
+    BuildContext context,
+    List<AppSelectOption<T>> options,
+    T? selected,
+  ) {
+    return showAppSelectSheetContent<T>(
+      context,
+      builder: (sheetContext) => AppSelectSheet<T>(
+        title: label,
+        options: options,
+        selected: selected,
+        onSelected: (value) => Navigator.of(sheetContext).pop(value),
+        onClose: () => Navigator.of(sheetContext).pop(),
+        footer: options.isEmpty
+            ? Text(emptyMessage!, style: certificateValueStyle(sheetContext))
+            : null,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppSelect<T>(
@@ -40,6 +63,7 @@ class CertificateSelect<T> extends StatelessWidget {
       options: options,
       onChanged: onChanged,
       enabled: enabled,
+      menuBuilder: emptyMessage == null ? null : _showOptions,
       labelSpacing: 8,
       labelStyle: certificateLabelStyle(context),
       textStyle: certificateValueStyle(context).copyWith(

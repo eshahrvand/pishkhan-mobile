@@ -13794,6 +13794,301 @@ class S {
       args: [],
     );
   }
+
+  /// `مقدار واردشده معتبر نیست.`
+  String get invoiceInvalidField {
+    return Intl.message(
+      'مقدار واردشده معتبر نیست.',
+      name: 'invoiceInvalidField',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست باز دیگری برای صورتحساب دارید؛ ابتدا وضعیت آن را پیگیری کنید.`
+  String get invoiceOpenRequest {
+    return Intl.message(
+      'درخواست باز دیگری برای صورتحساب دارید؛ ابتدا وضعیت آن را پیگیری کنید.',
+      name: 'invoiceOpenRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برای ثبت درخواست دوباره وارد حساب کاربری شوید.`
+  String get invoiceAuthenticationRequired {
+    return Intl.message(
+      'برای ثبت درخواست دوباره وارد حساب کاربری شوید.',
+      name: 'invoiceAuthenticationRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پاسخ معتبر ثبت درخواست دریافت نشد؛ وضعیت درخواست را پیش از ارسال مجدد بررسی کنید.`
+  String get invoiceInvalidResponse {
+    return Intl.message(
+      'پاسخ معتبر ثبت درخواست دریافت نشد؛ وضعیت درخواست را پیش از ارسال مجدد بررسی کنید.',
+      name: 'invoiceInvalidResponse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست صورتحساب توسط بانک پذیرفته نشد.`
+  String get invoiceRejected {
+    return Intl.message(
+      'درخواست صورتحساب توسط بانک پذیرفته نشد.',
+      name: 'invoiceRejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب تاریخ`
+  String get calendarSingleTitle {
+    return Intl.message(
+      'انتخاب تاریخ',
+      name: 'calendarSingleTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب بازه زمانی`
+  String get calendarRangeTitle {
+    return Intl.message(
+      'انتخاب بازه زمانی',
+      name: 'calendarRangeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ مورد نظر را انتخاب کنید`
+  String get calendarDescription {
+    return Intl.message(
+      'تاریخ مورد نظر را انتخاب کنید',
+      name: 'calendarDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امروز`
+  String get calendarToday {
+    return Intl.message('امروز', name: 'calendarToday', desc: '', args: []);
+  }
+
+  /// `پاک کردن`
+  String get calendarClear {
+    return Intl.message('پاک کردن', name: 'calendarClear', desc: '', args: []);
+  }
+
+  /// `ثبت`
+  String get calendarConfirm {
+    return Intl.message('ثبت', name: 'calendarConfirm', desc: '', args: []);
+  }
+
+  /// `انتخاب`
+  String get calendarSelect {
+    return Intl.message('انتخاب', name: 'calendarSelect', desc: '', args: []);
+  }
+
+  /// `انتخاب ماه`
+  String get calendarMonth {
+    return Intl.message(
+      'انتخاب ماه',
+      name: 'calendarMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب سال`
+  String get calendarYear {
+    return Intl.message('انتخاب سال', name: 'calendarYear', desc: '', args: []);
+  }
+
+  /// `قبلی`
+  String get calendarPrevious {
+    return Intl.message('قبلی', name: 'calendarPrevious', desc: '', args: []);
+  }
+
+  /// `بعدی`
+  String get calendarNext {
+    return Intl.message('بعدی', name: 'calendarNext', desc: '', args: []);
+  }
+
+  /// `فروردین`
+  String get calendarFarvardin {
+    return Intl.message(
+      'فروردین',
+      name: 'calendarFarvardin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اردیبهشت`
+  String get calendarOrdibehesht {
+    return Intl.message(
+      'اردیبهشت',
+      name: 'calendarOrdibehesht',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خرداد`
+  String get calendarKhordad {
+    return Intl.message('خرداد', name: 'calendarKhordad', desc: '', args: []);
+  }
+
+  /// `تیر`
+  String get calendarTir {
+    return Intl.message('تیر', name: 'calendarTir', desc: '', args: []);
+  }
+
+  /// `مرداد`
+  String get calendarMordad {
+    return Intl.message('مرداد', name: 'calendarMordad', desc: '', args: []);
+  }
+
+  /// `شهریور`
+  String get calendarShahrivar {
+    return Intl.message(
+      'شهریور',
+      name: 'calendarShahrivar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مهر`
+  String get calendarMehr {
+    return Intl.message('مهر', name: 'calendarMehr', desc: '', args: []);
+  }
+
+  /// `آبان`
+  String get calendarAban {
+    return Intl.message('آبان', name: 'calendarAban', desc: '', args: []);
+  }
+
+  /// `آذر`
+  String get calendarAzar {
+    return Intl.message('آذر', name: 'calendarAzar', desc: '', args: []);
+  }
+
+  /// `دی`
+  String get calendarDey {
+    return Intl.message('دی', name: 'calendarDey', desc: '', args: []);
+  }
+
+  /// `بهمن`
+  String get calendarBahman {
+    return Intl.message('بهمن', name: 'calendarBahman', desc: '', args: []);
+  }
+
+  /// `اسفند`
+  String get calendarEsfand {
+    return Intl.message('اسفند', name: 'calendarEsfand', desc: '', args: []);
+  }
+
+  /// `شنبه`
+  String get calendarSaturday {
+    return Intl.message('شنبه', name: 'calendarSaturday', desc: '', args: []);
+  }
+
+  /// `ش`
+  String get calendarSaturdayShort {
+    return Intl.message('ش', name: 'calendarSaturdayShort', desc: '', args: []);
+  }
+
+  /// `یکشنبه`
+  String get calendarSunday {
+    return Intl.message('یکشنبه', name: 'calendarSunday', desc: '', args: []);
+  }
+
+  /// `ی`
+  String get calendarSundayShort {
+    return Intl.message('ی', name: 'calendarSundayShort', desc: '', args: []);
+  }
+
+  /// `دوشنبه`
+  String get calendarMonday {
+    return Intl.message('دوشنبه', name: 'calendarMonday', desc: '', args: []);
+  }
+
+  /// `د`
+  String get calendarMondayShort {
+    return Intl.message('د', name: 'calendarMondayShort', desc: '', args: []);
+  }
+
+  /// `سه‌شنبه`
+  String get calendarTuesday {
+    return Intl.message('سه‌شنبه', name: 'calendarTuesday', desc: '', args: []);
+  }
+
+  /// `س`
+  String get calendarTuesdayShort {
+    return Intl.message('س', name: 'calendarTuesdayShort', desc: '', args: []);
+  }
+
+  /// `چهارشنبه`
+  String get calendarWednesday {
+    return Intl.message(
+      'چهارشنبه',
+      name: 'calendarWednesday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `چ`
+  String get calendarWednesdayShort {
+    return Intl.message(
+      'چ',
+      name: 'calendarWednesdayShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پنجشنبه`
+  String get calendarThursday {
+    return Intl.message(
+      'پنجشنبه',
+      name: 'calendarThursday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `پ`
+  String get calendarThursdayShort {
+    return Intl.message('پ', name: 'calendarThursdayShort', desc: '', args: []);
+  }
+
+  /// `جمعه`
+  String get calendarFriday {
+    return Intl.message('جمعه', name: 'calendarFriday', desc: '', args: []);
+  }
+
+  /// `ج`
+  String get calendarFridayShort {
+    return Intl.message('ج', name: 'calendarFridayShort', desc: '', args: []);
+  }
+
+  /// `اطلاعات لازم برای ثبت درخواست از سرویس‌های اولیه دریافت نشده است. اطلاعات حساب و نشانی را به‌روز کنید.`
+  String get invoiceDataUnavailable {
+    return Intl.message(
+      'اطلاعات لازم برای ثبت درخواست از سرویس‌های اولیه دریافت نشده است. اطلاعات حساب و نشانی را به‌روز کنید.',
+      name: 'invoiceDataUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

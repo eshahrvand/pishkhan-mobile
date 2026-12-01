@@ -8,6 +8,7 @@ abstract class AverageBalanceState with _$AverageBalanceState {
     FlowNavigation? navigation,
     @Default(false) bool canCheckAgent,
     CertificateEffect? effect,
+    AverageBalanceDateRangeRequested? calendarRequest,
 
     @Default(RequestStatus.initial) RequestStatus catalogStatus,
     @Default(RequestStatus.initial) RequestStatus submissionStatus,
@@ -16,6 +17,7 @@ abstract class AverageBalanceState with _$AverageBalanceState {
     ListedDeposit? deposit,
     CertificateLanguage? language,
     StatementTurnover? turnover,
+    @Default(false) bool isDateRangeValid,
     DateTime? fromDate,
     DateTime? toDate,
     @Default(<CertificateAddress>[]) List<CertificateAddress> addresses,

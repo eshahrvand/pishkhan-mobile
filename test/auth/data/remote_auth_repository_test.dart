@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pishkhan_mobile/core/security/access_token_store.dart';
+import 'package:pishkhan_mobile/core/security/customer_session_store.dart';
 import 'package:pishkhan_mobile/core/result/result.dart';
 import 'package:pishkhan_mobile/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:pishkhan_mobile/features/auth/data/repositories/remote_auth_repository.dart';
@@ -245,7 +246,74 @@ void main() {
     );
     expect(adapter.requests.single.headers.containsKey('version'), isFalse);
     expect(tokens.accessToken, 'test-final-token');
+    expect(
+      tokens.customerSessionStore.customer,
+      SessionCustomer(
+        firstName: 'Test',
+        lastName: 'Customer',
+        nationalCode: challenge.identity.nationalCode,
+        mobile: challenge.identity.mobile,
+      ),
+    );
   });
+
+  test(
+    'rejected or mismatched verification retains the active customer',
+    () async {
+      final activeCustomer = SessionCustomer(
+        firstName: 'Active',
+        lastName: 'Customer',
+        nationalCode: '0081234562',
+        mobile: '09120000000',
+      );
+      await tokens.replace('active-token');
+      tokens.customerSessionStore.replace(activeCustomer);
+      adapter.responses.addAll([
+        json('{"status":1,"token":"rejected-token"}'),
+        json('''{"status":0,"token":"other-token",
+      "customer":{"customerCode":"other-customer","nationalCode":"1234567890",
+      "firstName":"Other","lastName":"Customer"}}'''),
+      ]);
+      for (var attempt = 0; attempt < 2; attempt++) {
+        expect(
+          await repository.verifyOtp(testOtpChallenge, '000000'),
+          isA<Err<AuthenticatedCustomer>>(),
+        );
+        expect(tokens.accessToken, 'active-token');
+        expect(tokens.customerSessionStore.customer, activeCustomer);
+      }
+    },
+  );
+
+  test(
+    'secure-write failure cannot replace the active customer profile',
+    () async {
+      final device = SecureStorageTestDriver()..install();
+      addTearDown(device.uninstall);
+      tokens = AccessTokenStore(storage: const FlutterSecureStorage());
+      repository = RemoteAuthRepository(AuthRemoteDataSource(dio), tokens);
+      await tokens.replace('active-token');
+      final activeCustomer = SessionCustomer(
+        firstName: 'Active',
+        lastName: 'Customer',
+        nationalCode: '0081234562',
+        mobile: '09120000000',
+      );
+      tokens.customerSessionStore.replace(activeCustomer);
+      device.failingMethod = 'write';
+      adapter.responses.add(
+        json('''{"status":0,"token":"next-token",
+      "customer":{"customerCode":"test-customer","nationalCode":"0081234562",
+      "firstName":"Next","lastName":"Customer"}}'''),
+      );
+      expect(
+        await repository.verifyOtp(testOtpChallenge, '123456'),
+        isA<Err<AuthenticatedCustomer>>(),
+      );
+      expect(tokens.accessToken, 'active-token');
+      expect(tokens.customerSessionStore.customer, activeCustomer);
+    },
+  );
 
   for (final response in [
     '{"status":1,"message":"rejected","token":"test-token"}',

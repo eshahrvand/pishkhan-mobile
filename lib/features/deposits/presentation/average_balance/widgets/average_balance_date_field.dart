@@ -10,26 +10,37 @@ class AverageBalanceDateField extends StatelessWidget {
     super.key,
     required this.label,
     required this.hint,
-    this.value,
+    required this.value,
+    required this.onPressed,
+    this.errorText,
   });
   final String label, hint;
   final DateTime? value;
+  final VoidCallback onPressed;
+  final String? errorText;
   @override
   Widget build(BuildContext context) {
-    return CertificateInput(
-      label: label,
-      hint: hint,
-      value: value == null ? '' : JalaliDateFormatter.format(value!),
-      readOnly: true,
-      addonEnd: ColoredBox(
-        color: AppPalette.brand500,
-        child: SizedBox(
-          width: 48,
-          height: 44,
-          child: Center(
-            child: depositIcon(
-              '${AppConstants.baseImage}certificate_certCalendar.svg',
-              size: 20,
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onPressed,
+      child: AbsorbPointer(
+        child: CertificateInput(
+          label: label,
+          hint: hint,
+          value: value == null ? '' : JalaliDateFormatter.format(value!),
+          readOnly: true,
+          errorText: errorText,
+          addonEnd: ColoredBox(
+            color: AppPalette.brand500,
+            child: SizedBox(
+              width: 48,
+              height: 44,
+              child: Center(
+                child: depositIcon(
+                  '${AppConstants.baseImage}certificate_certCalendar.svg',
+                  size: 20,
+                ),
+              ),
             ),
           ),
         ),

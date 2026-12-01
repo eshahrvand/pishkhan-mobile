@@ -66,7 +66,10 @@ import 'package:pishkhan_mobile/features/cheque/domain/repositories/cheque_book_
 import 'package:pishkhan_mobile/features/cheque/data/repositories/mock_cheque_clearance_repository.dart';
 import 'package:pishkhan_mobile/features/cheque/domain/repositories/cheque_clearance_repository.dart';
 import 'package:pishkhan_mobile/features/deposits/data/repositories/mock_deposits_repository.dart';
-import 'package:pishkhan_mobile/features/deposits/data/repositories/mock_deposit_certificates_repository.dart';
+import 'package:pishkhan_mobile/features/deposits/domain/entities/certificate_data.dart';
+import 'package:pishkhan_mobile/core/security/customer_session_store.dart';
+import 'package:pishkhan_mobile/features/deposits/data/repositories/remote_deposit_certificates_repository.dart';
+import 'package:pishkhan_mobile/features/deposits/data/datasources/invoice_remote_data_source.dart';
 import 'package:pishkhan_mobile/features/deposits/data/repositories/mock_financial_certificate_repository.dart';
 import 'package:pishkhan_mobile/features/deposits/domain/repositories/deposits_repository.dart';
 import 'package:pishkhan_mobile/features/deposits/domain/repositories/deposit_certificates_repository.dart';
@@ -324,7 +327,12 @@ void configureDependencies({GetIt? container}) {
   );
 
   dependencies.registerLazySingleton(createBankDio);
-  dependencies.registerLazySingleton(createAccessTokenStore);
+  dependencies.registerLazySingleton(CustomerSessionStore.new);
+  dependencies.registerLazySingleton(
+    () => createAccessTokenStore(
+      customerSessionStore: dependencies<CustomerSessionStore>(),
+    ),
+  );
   dependencies.registerLazySingleton<PostalOfficesRepository>(
     MockPostalOfficesRepository.new,
   );
@@ -604,7 +612,16 @@ void configureDependencies({GetIt? container}) {
     () => FetchAgentsUseCase(dependencies<AgentSettingsRepository>()),
   );
   dependencies.registerLazySingleton<DepositCertificatesRepository>(
-    MockDepositCertificatesRepository.new,
+    () => RemoteDepositCertificatesRepository(
+      dependencies<InvoiceRemoteDataSource>(),
+      dependencies(),
+      // Only tariffs/wallet remain illustrative; account/address lists come
+      // from the active check-sms session, not the local catalog.
+      CertificateCatalog(deposits: const [], addresses: const []),
+    ),
+  );
+  dependencies.registerLazySingleton<InvoiceRemoteDataSource>(
+    () => InvoiceRemoteDataSource(dependencies()),
   );
   dependencies.registerLazySingleton<FinancialCertificateRepository>(
     MockFinancialCertificateRepository.new,

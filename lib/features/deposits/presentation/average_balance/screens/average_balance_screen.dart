@@ -1,3 +1,5 @@
+import '../../shared/certificate_calendar_labels.dart';
+
 import 'package:pishkhan_mobile/core/config/constant.dart';
 import 'package:pishkhan_mobile/core/flow/service_registry.dart';
 
@@ -103,6 +105,21 @@ class AverageBalanceScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _handleCalendarRequest(
+    BuildContext context,
+    AverageBalanceState state,
+  ) async {
+    context.read<AverageBalanceCubit>().consumeCalendarRequest();
+    final result = await showAppDateRangePicker(
+      context,
+      initialDateRange: state.calendarRequest!.initialRange,
+      labels: getCertificateCalendarLabels(),
+    );
+    if (context.mounted) {
+      context.read<AverageBalanceCubit>().applyDateRangeSelection(result);
+    }
+  }
+
   Future<void> _handleReceipt(
     BuildContext context,
     AverageBalanceState state,
@@ -123,6 +140,12 @@ class AverageBalanceScreen extends StatelessWidget {
       )..fetchCatalog(),
       child: MultiBlocListener(
         listeners: [
+          BlocListener<AverageBalanceCubit, AverageBalanceState>(
+            listenWhen: (previous, current) =>
+                previous.calendarRequest != current.calendarRequest &&
+                current.calendarRequest != null,
+            listener: _handleCalendarRequest,
+          ),
           BlocListener<AverageBalanceCubit, AverageBalanceState>(
             listenWhen: (previous, current) =>
                 previous.catalogStatus != current.catalogStatus &&

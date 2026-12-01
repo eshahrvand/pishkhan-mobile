@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/features/deposits/domain/repositories/deposit_certificates_repository.dart';
+import 'package:pishkhan_mobile/features/deposits/data/repositories/mock_deposit_certificates_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
 import 'package:pishkhan_mobile/features/cards/presentation/card_issuance/cubit/card_issuance_cubit.dart';
@@ -89,6 +91,10 @@ void main() {
   );
 
   test('average balance compares seeded deposit against entry, then confirms edits', () async {
+    await getIt.unregister<DepositCertificatesRepository>();
+    getIt.registerSingleton<DepositCertificatesRepository>(
+      MockDepositCertificatesRepository(),
+    );
     final cubit = AverageBalanceCubit();
     await cubit.fetchCatalog();
     cubit.selectDeposit(cubit.state.catalog!.deposits.first);

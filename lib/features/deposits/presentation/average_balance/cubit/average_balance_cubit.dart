@@ -1,3 +1,10 @@
+import 'package:flutter/material.dart' show DateTimeRange;
+
+import 'average_balance_calendar_request.dart';
+export 'average_balance_calendar_request.dart';
+
+import '../../../domain/rules/invoice_rules.dart';
+
 import 'package:pishkhan_mobile/core/validators/required_text_validator.dart';
 
 import 'dart:math';
@@ -157,10 +164,15 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
         final nationalIdValid = NationalCodeValidator.isValid(
           state.recipientNationalId,
         );
+        final dateRangeValid = InvoiceRules.dateRange(
+          state.fromDate,
+          state.toDate,
+        );
         emit(
           state.copyWith(
             catalogStatus: RequestStatus.success,
             catalog: data,
+            isDateRangeValid: dateRangeValid,
             deposit: deposit,
             addresses: data.addresses,
             totalRial: total,
@@ -175,10 +187,13 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
               AverageBalanceStep.confirmation => 1,
             },
             canContinue: _canContinueAfterCatalog(
-              deposit,
               nameValid,
               nationalIdValid,
               _isWalletSufficient(data, total),
+              conditionsComplete: _areConditionsComplete(
+                deposit,
+                dateRangeValid: dateRangeValid,
+              ),
             ),
           ),
         );
@@ -194,6 +209,7 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
         turnover: null,
         fromDate: null,
         toDate: null,
+        isDateRangeValid: false,
         canContinue: false,
       ),
     );
@@ -201,14 +217,53 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
 
   void selectLanguage(CertificateLanguage language) {
     emit(
-      state.copyWith(language: language, canContinue: state.turnover != null),
+      state.copyWith(
+        language: language,
+        canContinue: _areConditionsComplete(state.deposit, language: language),
+      ),
     );
   }
 
   void selectTurnover(StatementTurnover turnover) {
     emit(
-      state.copyWith(turnover: turnover, canContinue: state.language != null),
+      state.copyWith(
+        turnover: turnover,
+        canContinue: _areConditionsComplete(state.deposit, turnover: turnover),
+      ),
     );
+  }
+
+  void requestDateRangePicker() {
+    emit(
+      state.copyWith(
+        calendarRequest: AverageBalanceDateRangeRequested(
+          state.isDateRangeValid
+              ? DateTimeRange(start: state.fromDate!, end: state.toDate!)
+              : null,
+        ),
+      ),
+    );
+  }
+
+  void consumeCalendarRequest() {
+    emit(state.copyWith(calendarRequest: null));
+  }
+
+  void applyDateRangeSelection(DateTimeRange? range) {
+    if (range != null) {
+      final valid = InvoiceRules.dateRange(range.start, range.end);
+      emit(
+        state.copyWith(
+          fromDate: range.start,
+          toDate: range.end,
+          isDateRangeValid: valid,
+          canContinue: _areConditionsComplete(
+            state.deposit,
+            dateRangeValid: valid,
+          ),
+        ),
+      );
+    }
   }
 
   void selectAddress(CertificateAddress address) {
@@ -342,18 +397,28 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
   AverageBalanceRequest _createRequest(String? idempotencyKey) {
     return AverageBalanceRequest(
       depositId: state.deposit!.id,
+      depositNumber: state.deposit!.number,
+      applicant: state.catalog!.invoiceData?.applicant,
+      province: state
+          .catalog!
+          .invoiceData
+          ?.addressLocations[state.address!.id]
+          ?.province,
+      city:
+          state.catalog!.invoiceData?.addressLocations[state.address!.id]?.city,
+      englishIdentity: state.language == CertificateLanguage.english
+          ? state.catalog!.invoiceData?.englishIdentity
+          : null,
       language: state.language!,
       turnover: state.turnover!,
       address: state.address!,
-      fromDate: state.fromDate?.toUtc(),
-      toDate: state.toDate?.toUtc(),
+      fromDate: state.fromDate!.toUtc(),
+      toDate: state.toDate!.toUtc(),
       recipientName: state.isOtherRecipient ? state.recipientName.trim() : null,
       recipientNationalId: state.isOtherRecipient
           ? state.recipientNationalId
           : null,
-      agentIdentifier:
-          state.isIncludeAgent &&
-              RequiredTextValidator.isValid(state.agentIdentifier)
+      agentIdentifier: state.isIncludeAgent && state.canCheckAgent
           ? state.agentIdentifier
           : null,
       idempotencyKey:
@@ -394,16 +459,24 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
                     state.isRecipientNationalIdValid)));
   }
 
-  bool _areConditionsComplete(ListedDeposit? deposit) =>
-      deposit != null && state.language != null && state.turnover != null;
+  bool _areConditionsComplete(
+    ListedDeposit? deposit, {
+    CertificateLanguage? language,
+    StatementTurnover? turnover,
+    bool? dateRangeValid,
+  }) =>
+      deposit != null &&
+      (language ?? state.language) != null &&
+      (turnover ?? state.turnover) != null &&
+      (dateRangeValid ?? state.isDateRangeValid);
 
   bool _canContinueAfterCatalog(
-    ListedDeposit? deposit,
     bool nameValid,
     bool nationalIdValid,
-    bool isWalletSufficient,
-  ) {
-    return _areConditionsComplete(deposit) &&
+    bool isWalletSufficient, {
+    required bool conditionsComplete,
+  }) {
+    return conditionsComplete &&
         switch (state.step) {
           AverageBalanceStep.conditions => true,
           AverageBalanceStep.delivery => _canContinueDelivery(

@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/features/deposits/data/repositories/mock_deposit_certificates_repository.dart';
+import 'package:pishkhan_mobile/features/deposits/domain/repositories/deposit_certificates_repository.dart';
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,7 +14,13 @@ import 'package:pishkhan_mobile/features/deposits/presentation/financial_certifi
 import 'package:pishkhan_mobile/generated/l10n.dart';
 
 void main() {
-  setUp(configureDependencies);
+  setUp(() {
+    configureDependencies();
+    getIt.unregister<DepositCertificatesRepository>();
+    getIt.registerSingleton<DepositCertificatesRepository>(
+      MockDepositCertificatesRepository(),
+    );
+  });
   tearDown(() => getIt.reset());
 
   for (final financial in [false, true]) {

@@ -1,8 +1,19 @@
+import 'package:pishkhan_mobile/generated/l10n.dart';
 import 'package:pishkhan_mobile/core/result/failure.dart';
 
-/// Prepared request-error text; no State publication or Flutter dependency.
+/// Prepared request-error text; no State publication or UI effects.
 String getRequestErrorMessage(Failure failure) {
   switch (failure.code) {
+    case 'invoice.open_request':
+      return S.current.invoiceOpenRequest;
+    case 'invoice.authentication_required':
+      return S.current.invoiceAuthenticationRequired;
+    case 'invoice.invalid_response':
+      return S.current.invoiceInvalidResponse;
+    case 'invoice.rejected':
+      return S.current.invoiceRejected;
+    case 'invoice.data_unavailable':
+      return S.current.invoiceDataUnavailable;
     case 'continuous.inquiry.unavailable':
       return 'اطلاعات سپرده و کد ملی دریافت‌کننده تطبیق ندارد.';
     case 'continuous.inquiry.expired':

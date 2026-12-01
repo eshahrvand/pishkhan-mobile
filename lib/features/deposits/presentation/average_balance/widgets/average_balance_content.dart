@@ -30,8 +30,7 @@ class AverageBalanceContent extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (state.catalogStatus != RequestStatus.success ||
-                      state.catalog!.deposits.isEmpty)
+                  if (state.catalogStatus != RequestStatus.success)
                     Column(
                       children: [
                         Text(

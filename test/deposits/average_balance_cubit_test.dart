@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/features/deposits/domain/entities/invoice_identity.dart';
+import 'package:flutter/material.dart' show DateTimeRange;
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
 
 import '../support/registered_dependency.dart';
@@ -15,7 +17,7 @@ import 'package:pishkhan_mobile/features/deposits/presentation/average_balance/c
 
 class CertificateTestRepository implements DepositCertificatesRepository {
   CertificateTestRepository({CertificateCatalog? catalog})
-    : catalog = catalog ?? MockDepositCertificatesRepository.examples;
+    : catalog = catalog ?? invoiceTestCatalog;
   final CertificateCatalog catalog;
   final requests = <AverageBalanceRequest>[];
   Future<Result<CertificateReceipt>> Function(AverageBalanceRequest)? submit;
@@ -39,24 +41,59 @@ Future<void> readyAverage(AverageBalanceCubit cubit) async {
   cubit.selectDeposit(cubit.state.catalog!.deposits.first);
   cubit.selectLanguage(CertificateLanguage.english);
   cubit.selectTurnover(StatementTurnover.depositsAndWithdrawals);
+  completeInvoiceInputs(cubit);
+}
+
+final invoiceTestCatalog = CertificateCatalog(
+  deposits: MockDepositCertificatesRepository.examples.deposits,
+  addresses: MockDepositCertificatesRepository.examples.addresses,
+  invoiceData: InvoiceInitialData(
+    applicant: const InvoiceApplicant(
+      firstName: 'کاربر',
+      lastName: 'نمونه',
+      nationalCode: '0081234562',
+      mobile: '09120000000',
+    ),
+    englishIdentity: InvoiceEnglishIdentity(
+      firstName: 'Sample',
+      lastName: 'Customer',
+      fatherName: 'Father',
+      address: 'Tehran, Iran',
+      passportNumber: 'A12345678',
+      passportExpiry: DateTime.utc(2026, 12, 15),
+    ),
+    addressLocations: const {
+      'home': InvoiceAddressLocation(province: '1', city: '1'),
+    },
+  ),
+);
+
+void completeInvoiceInputs(AverageBalanceCubit cubit) {
+  cubit.applyDateRangeSelection(
+    DateTimeRange(
+      start: DateTime.utc(2026, 11, 22),
+      end: DateTime.utc(2026, 12, 1),
+    ),
+  );
 }
 
 void main() {
   setUp(configureDependencies);
   tearDown(() => getIt.reset());
-  test('dates are optional; selection resets dependent conditions; back retains fields', () async {
+  test('required invoice fields enable conditions; selection resets language; back retains fields', () async {
     final cubit =
         withRegisteredDependency<
           DepositCertificatesRepository,
           AverageBalanceCubit
         >(CertificateTestRepository(), () => AverageBalanceCubit());
     await readyAverage(cubit);
-    expect(cubit.state.fromDate, isNull);
-    expect(cubit.state.toDate, isNull);
+    expect(cubit.state.fromDate, isNotNull);
+    expect(cubit.state.toDate, isNotNull);
     expect(cubit.state.canContinue, isTrue);
     await cubit.continueFlow();
     expect(cubit.state.step, AverageBalanceStep.delivery);
     expect(cubit.state.canContinue, isFalse);
+
     cubit.selectAddress(cubit.state.addresses.first);
     await cubit.continueFlow();
     expect(cubit.state.step, AverageBalanceStep.confirmation);
@@ -68,6 +105,78 @@ void main() {
     expect(cubit.state.canContinue, isFalse);
     await cubit.close();
   });
+  test('only catalog accounts are selected; changing account resets dependent dates', () async {
+    final cubit =
+        withRegisteredDependency<
+          DepositCertificatesRepository,
+          AverageBalanceCubit
+        >(
+          CertificateTestRepository(),
+          () => AverageBalanceCubit(initialDepositNumber: 'unknown-account'),
+        );
+    await cubit.fetchCatalog();
+    expect(cubit.state.deposit, isNull);
+    cubit.selectDeposit(cubit.state.catalog!.deposits.first);
+    cubit.selectLanguage(CertificateLanguage.english);
+    cubit.selectTurnover(StatementTurnover.averageBalance);
+    expect(cubit.state.canContinue, isFalse);
+    completeInvoiceInputs(cubit);
+    expect(cubit.state.canContinue, isTrue);
+    cubit.selectDeposit(cubit.state.catalog!.deposits.last);
+    expect(cubit.state.fromDate, isNull);
+    expect(cubit.state.toDate, isNull);
+    expect(cubit.state.language, isNull);
+    expect(cubit.state.isDateRangeValid, isFalse);
+    expect(cubit.state.canContinue, isFalse);
+    await cubit.close();
+  });
+
+  test('calendar confirms both endpoints once; cancellation keeps empty required dates', () async {
+    final cubit =
+        withRegisteredDependency<
+          DepositCertificatesRepository,
+          AverageBalanceCubit
+        >(
+          CertificateTestRepository(),
+          () => AverageBalanceCubit(
+            initialState: const AverageBalanceState.initial(
+              message: 'retained failure',
+            ),
+          ),
+        );
+    await cubit.fetchCatalog();
+    cubit.selectDeposit(cubit.state.catalog!.deposits.first);
+    cubit.selectLanguage(CertificateLanguage.persian);
+    cubit.selectTurnover(StatementTurnover.averageBalance);
+    cubit.requestDateRangePicker();
+    expect(
+      (cubit.state.calendarRequest as AverageBalanceDateRangeRequested)
+          .initialRange,
+      isNull,
+    );
+    cubit.consumeCalendarRequest();
+    cubit.applyDateRangeSelection(null);
+    expect(cubit.state.fromDate, isNull);
+    expect(cubit.state.toDate, isNull);
+    expect(cubit.state.canContinue, isFalse);
+    expect(cubit.state.message, 'retained failure');
+    cubit.applyDateRangeSelection(
+      DateTimeRange(
+        start: DateTime.utc(2026, 12, 1),
+        end: DateTime.utc(2026, 12, 1),
+      ),
+    );
+    expect(cubit.state.isDateRangeValid, isTrue);
+    expect(cubit.state.fromDate, cubit.state.toDate);
+    cubit.requestDateRangePicker();
+    expect(
+      (cubit.state.calendarRequest as AverageBalanceDateRangeRequested)
+          .initialRange,
+      isNotNull,
+    );
+    await cubit.close();
+  });
+
   test(
     'recipient is conditional; optional agent and hidden fields are omitted',
     () async {
@@ -79,6 +188,7 @@ void main() {
           >(repository, () => AverageBalanceCubit());
       await readyAverage(cubit);
       await cubit.continueFlow();
+
       cubit.selectAddress(cubit.state.addresses.first);
       cubit.updateOtherRecipient(true);
       expect(cubit.state.canContinue, isFalse);
@@ -110,6 +220,7 @@ void main() {
           >(repository, () => AverageBalanceCubit());
       await readyAverage(cubit);
       await cubit.continueFlow();
+
       cubit.selectAddress(cubit.state.addresses.first);
       await cubit.continueFlow();
       final first = cubit.submitCertificate();
@@ -144,6 +255,7 @@ void main() {
           );
       await readyAverage(cubit);
       await cubit.continueFlow();
+
       cubit.selectAddress(cubit.state.addresses.first);
       await cubit.continueFlow();
       expect(cubit.state.canContinue, isFalse);
@@ -178,6 +290,7 @@ void main() {
           >(repository, () => AverageBalanceCubit());
       await readyAverage(cubit);
       await cubit.continueFlow();
+
       cubit.selectAddress(cubit.state.addresses.first);
       await cubit.continueFlow();
       await cubit.submitCertificate();
