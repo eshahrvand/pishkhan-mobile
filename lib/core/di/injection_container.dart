@@ -1,3 +1,6 @@
+import 'package:pishkhan_mobile/features/loans/domain/repositories/continuous_support_repository.dart';
+import 'package:pishkhan_mobile/features/loans/domain/usecases/continuous_support_usecase.dart';
+import 'package:pishkhan_mobile/features/loans/data/repositories/mock_continuous_support_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/repositories/installment_debit_repository.dart';
 import 'package:pishkhan_mobile/features/loans/domain/usecases/installment_debit_usecase.dart';
 import 'package:pishkhan_mobile/features/loans/data/repositories/mock_installment_debit_repository.dart';
@@ -114,6 +117,40 @@ void configureDependencies({GetIt? container}) {
   final dependencies = container ?? getIt;
   dependencies.registerLazySingleton<SubmittedRequestStore>(
     SubmittedRequestStore.new,
+  );
+  dependencies.registerLazySingleton<ContinuousSupportRepository>(
+    () =>
+        MockContinuousSupportRepository(dependencies<SubmittedRequestStore>()),
+  );
+  dependencies.registerLazySingleton<FetchContinuousSupportCatalogUseCase>(
+    () => FetchContinuousSupportCatalogUseCase(
+      dependencies<ContinuousSupportRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<InquireContinuousRecipientUseCase>(
+    () => InquireContinuousRecipientUseCase(
+      dependencies<ContinuousSupportRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<SubmitContinuousSupportUseCase>(
+    () => SubmitContinuousSupportUseCase(
+      dependencies<ContinuousSupportRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<FetchContinuousSupportReportsUseCase>(
+    () => FetchContinuousSupportReportsUseCase(
+      dependencies<ContinuousSupportRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<CancelContinuousOccurrenceUseCase>(
+    () => CancelContinuousOccurrenceUseCase(
+      dependencies<ContinuousSupportRepository>(),
+    ),
+  );
+  dependencies.registerLazySingleton<CancelContinuousPlanUseCase>(
+    () => CancelContinuousPlanUseCase(
+      dependencies<ContinuousSupportRepository>(),
+    ),
   );
   dependencies.registerLazySingleton<GuaranteeDocumentsRepository>(
     () =>

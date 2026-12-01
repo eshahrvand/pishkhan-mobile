@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/features/loans/presentation/continuous_support/screens/continuous_support_screen.dart';
+import 'package:pishkhan_mobile/features/loans/presentation/continuous_support_reports/screens/continuous_support_reports_screen.dart';
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +48,16 @@ void main() {
 
   const destinations = [
     (
+      DashboardService.continuousSupport,
+      AppRoutes.continuousSupport,
+      ContinuousSupportScreen,
+    ),
+    (
+      DashboardService.continuousSupportReports,
+      AppRoutes.continuousSupportReports,
+      ContinuousSupportReportsScreen,
+    ),
+    (
       DashboardService.loanDeposit,
       AppRoutes.installmentDebit,
       InstallmentDebitScreen,
@@ -77,7 +89,7 @@ void main() {
   ];
 
   testWidgets(
-    'drawer contains every loan service once, including the nine implemented flows',
+    'drawer contains every loan service once, including the eleven implemented flows',
     (tester) async {
       await openLoans(tester);
       final drawer = tester.widget<AppDrawer>(find.byType(AppDrawer));
@@ -95,6 +107,8 @@ void main() {
         'loan-correct-installments',
         'loan-guarantee-documents',
         'loan-deposit',
+        'loan-continuous-support',
+        'loan-continuous-support-reports',
       ]);
       expect(
         group.children.map((item) => item.id).toSet().length,
@@ -172,7 +186,7 @@ void main() {
             .singleWhere((item) => item.id == 'loans')
             .children
             .length,
-        10,
+        12,
       );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

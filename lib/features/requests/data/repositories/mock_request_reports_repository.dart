@@ -31,7 +31,8 @@ class MockRequestReportsRepository implements RequestReportsRepository {
               request.serviceId == 'loan-guarantee-documents' ||
               request.serviceId == 'loan-consolidate' ||
               request.serviceId == 'loan-introduce' ||
-              request.serviceId == 'loan-deposit'))
+              request.serviceId == 'loan-deposit' ||
+              request.serviceId == 'loan-continuous-support'))
             RequestReport(
               trackingId: request.trackingId,
               type: switch (request.serviceId) {
@@ -40,6 +41,8 @@ class MockRequestReportsRepository implements RequestReportsRepository {
                 'loan-consolidate' => ReportRequestType.depositCredit,
                 'loan-introduce' => ReportRequestType.supporter,
                 'loan-deposit' => ReportRequestType.installmentDeposit,
+                'loan-continuous-support' =>
+                  ReportRequestType.continuousSupport,
                 _ => ReportRequestType.guaranteeReturn,
               },
               createdAt: request.createdAt,

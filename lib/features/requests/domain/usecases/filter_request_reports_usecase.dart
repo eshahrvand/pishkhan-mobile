@@ -50,6 +50,8 @@ String _normalize(String value) => value
 
 // Search aliases are independent of translated display labels and option identity.
 const _searchTerms = {
+  ReportRequestType.continuousSupport:
+      'حمایت مستمر continuous recurring support الدعم المستمر',
   ReportRequestType.supporter:
       'حامی باش معرفی وام انتقال اعتبار supporter transfer دعم',
   ReportRequestType.depositCredit:

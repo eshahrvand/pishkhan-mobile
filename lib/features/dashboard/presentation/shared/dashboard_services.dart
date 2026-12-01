@@ -26,6 +26,8 @@ enum DashboardService {
   introduce('loan-introduce'),
   consolidation('loan-consolidate'),
   loanDeposit('loan-deposit'),
+  continuousSupport('loan-continuous-support'),
+  continuousSupportReports('loan-continuous-support-reports'),
   phoneBank('modern-phone'),
   mobileBank('modern-mobile'),
   mobileBankPasswordRecovery('modern-mobile-password-recovery'),
@@ -103,6 +105,8 @@ enum DashboardService {
     correctInstallments,
     guaranteeDocuments,
     loanDeposit,
+    continuousSupport,
+    continuousSupportReports,
   ];
   static const deposits = [
     depositsList,
@@ -150,6 +154,8 @@ enum DashboardService {
     introduce => S.current.supporterTitle,
     consolidation => S.current.depositCreditMenu,
     loanDeposit => S.current.changeInstallmentDeposit,
+    continuousSupport => S.current.continuousTitle,
+    continuousSupportReports => S.current.continuousReportsTitle,
     phoneBank => S.current.dashboardPhoneBank,
     mobileBank => S.current.mobileBankSettings,
     mobileBankPasswordRecovery => S.current.modernRecoveryTitle,

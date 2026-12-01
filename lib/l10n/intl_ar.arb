@@ -1489,5 +1489,123 @@
         "type": "String"
       }
     }
-  }
+  },
+  "continuousTitle": "الدعم المستمر",
+  "continuousReportsTitle": "تقارير الدعم المستمر",
+  "continuousDetailsTitle": "تفاصيل الدعم المستمر",
+  "continuousIdentityStep": "اختيار المصدر والمستفيد",
+  "continuousScheduleStep": "إعداد تفاصيل الدعم",
+  "continuousReviewStep": "المراجعة والتسجيل",
+  "continuousNextSchedule": "التالي: تفاصيل الدعم",
+  "continuousNextReview": "التالي: المراجعة والتسجيل",
+  "continuousIdentityIntro": "لبدء الدعم المستمر، اختر وديعة المصدر.",
+  "continuousSource": "وديعة الداعم*",
+  "continuousSourceHint": "اختر وديعتك",
+  "continuousRecipientIntro": "أدخل بيانات المستفيد من الدعم.",
+  "continuousRecipientKind": "نوع المستفيد*",
+  "continuousOrdinary": "وديعة عادية: وديعة شخص آخر",
+  "continuousOrganization": "وديعة خاصة: داعمو ثقافة القرض الحسن",
+  "continuousRecipientDeposit": "رقم وديعة المستفيد*",
+  "continuousRecipientDepositHint": "أدخل رقم وديعة المستفيد",
+  "continuousNationalId": "الرقم الوطني للمستفيد*",
+  "continuousNationalIdHint": "أدخل الرقم الوطني للمستفيد",
+  "continuousOrganizationLabel": "الجهة المستفيدة*",
+  "continuousOrganizationHint": "اختر الجهة المستفيدة",
+  "continuousRecipientName": "المستفيد من الدعم:",
+  "continuousTransferType": "نوع التحويل*",
+  "continuousAll": "كامل الرصيد الائتماني",
+  "continuousAmount": "مبلغ الرصيد المحوّل*",
+  "continuousAmountHint": "أدخل مبلغ الرصيد.",
+  "continuousMonths": "مدة السداد*",
+  "continuousMonthsHint": "أدخل مدة السداد",
+  "continuousInterval": "دورية التحويل*",
+  "continuousEvery": "كل",
+  "continuousDays": "يومًا",
+  "continuousCount": "عدد مرات الدعم*",
+  "continuousCountHint": "أدخل عدد مرات التكرار.",
+  "continuousStartDate": "تاريخ البدء*",
+  "continuousDateHint": "اختر تاريخ بدء الدعم.",
+  "continuousTime": "وقت التحويل*",
+  "continuousTimeHint": "اختر وقت تحويل الدعم",
+  "continuousMidnight": "منتصف الليل (00:00)",
+  "continuousEndDate": "تاريخ انتهاء الدعم:",
+  "continuousNumberInvalid": "القيمة المدخلة خارج النطاق المسموح.",
+  "continuousFutureRequired": "يجب أن يكون وقت بدء الدعم في المستقبل.",
+  "continuousTimeInvalid": "أدخل وقتًا صحيحًا بتنسيق HH:MM.",
+  "continuousApply": "تأكيد",
+  "continuousReviewIntro": "راجع البيانات ثم أكّد طلب الدعم المستمر.",
+  "continuousReviewSource": "وديعة الداعم",
+  "continuousReviewRecipient": "وديعة المستفيد من الدعم",
+  "continuousReviewAmount": "مبلغ الرصيد المحوّل",
+  "continuousReviewMonths": "مدة السداد",
+  "continuousReviewInterval": "دورية التحويل",
+  "continuousReviewCount": "عدد مرات الدعم",
+  "continuousReviewStart": "وقت بدء الدعم",
+  "continuousReviewEnd": "تاريخ انتهاء الدعم",
+  "continuousTimes": "مرة",
+  "continuousSms": "أرغب في إرسال رسالة نصية إليّ وإلى المستفيد عند كل تحويل للرصيد.",
+  "continuousDescriptionHint": "اكتب أي ملاحظات حول هذا الطلب...",
+  "continuousReceipt": "تم تسجيل طلب الدعم المستمر. يمكنك متابعته في تقارير طلباتي.",
+  "continuousReportsIntro": "اطّلع على خطط الدعم المستمر المسجلة وأدر تحويلاتها المجدولة.",
+  "continuousReportsEmpty": "لم تسجّل دعمًا مستمرًا خلال الأشهر الثلاثة الماضية.",
+  "continuousMyDeposit": "وديعتك:",
+  "continuousRecipientDepositLabel": "وديعة المستفيد:",
+  "continuousRecipientLabel": "المستفيد:",
+  "continuousCreditPeriod": "مبلغ الرصيد ومدته:",
+  "continuousPeriodLabel": "دورية التحويل:",
+  "continuousStartLabel": "تاريخ البدء:",
+  "continuousEndLabel": "تاريخ الانتهاء:",
+  "continuousCountLabel": "عدد مرات الدعم:",
+  "continuousRecipientNameLabel": "اسم المستفيد:",
+  "continuousCancelOne": "إلغاء الدعم",
+  "continuousCancelOneConfirm": "نعم، إلغاء",
+  "continuousCancelPlan": "إلغاء الدعم بالكامل",
+  "continuousCancelPlanTitle": "إلغاء خطة الدعم المستمر بالكامل",
+  "continuousCancelPlanConfirm": "نعم، إلغاء الكل",
+  "continuousWaiting": "قيد الانتظار",
+  "continuousTransferred": "تم التسجيل تلقائيًا",
+  "continuousCancelled": "ملغى",
+  "continuousStatusLabel": "الحالة:",
+  "continuousTransferredAt": "تاريخ التحويل:",
+  "continuousCancelledAt": "تاريخ الإلغاء:",
+  "continuousCancelOneBody": "بتأكيد الطلب، يُلغى تحويل {credit} بتاريخ {date} من وديعتك ({source}) إلى {recipient}. هل تؤكد إلغاء هذه المرة؟",
+  "@continuousCancelOneBody": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousCancelPlanBody": "بتأكيد الطلب، تتوقف خطة الدعم المستمر من وديعتك ({source}) إلى {recipient} وتُلغى جميع التحويلات المستقبلية. هل تؤكد إلغاء الخطة بالكامل؟",
+  "@continuousCancelPlanBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousCreditDescription": "رصيد {amount} ريال ({months} أشهر)",
+  "@continuousCreditDescription": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousClearDeposit": "مسح رقم الوديعة"
 }

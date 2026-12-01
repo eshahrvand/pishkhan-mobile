@@ -1561,5 +1561,123 @@
         "type": "String"
       }
     }
-  }
+  },
+  "continuousTitle": "Continuous support",
+  "continuousReportsTitle": "Continuous support reports",
+  "continuousDetailsTitle": "Continuous support details",
+  "continuousIdentityStep": "Select source and recipient",
+  "continuousScheduleStep": "Configure support details",
+  "continuousReviewStep": "Review and submit",
+  "continuousNextSchedule": "Next: support details",
+  "continuousNextReview": "Next: review and submit",
+  "continuousIdentityIntro": "To start continuous support, select your source deposit.",
+  "continuousSource": "Supporter deposit*",
+  "continuousSourceHint": "Select your deposit",
+  "continuousRecipientIntro": "Enter the support recipient details.",
+  "continuousRecipientKind": "Recipient type*",
+  "continuousOrdinary": "Regular deposit: another person",
+  "continuousOrganization": "Special deposit: Qard al-Hasan supporters",
+  "continuousRecipientDeposit": "Recipient deposit number*",
+  "continuousRecipientDepositHint": "Enter the recipient deposit number",
+  "continuousNationalId": "Recipient national ID*",
+  "continuousNationalIdHint": "Enter the recipient national ID",
+  "continuousOrganizationLabel": "Supported organization*",
+  "continuousOrganizationHint": "Select the supported organization",
+  "continuousRecipientName": "Support recipient:",
+  "continuousTransferType": "Transfer type*",
+  "continuousAll": "All credit",
+  "continuousAmount": "Credit transfer amount*",
+  "continuousAmountHint": "Enter the credit amount.",
+  "continuousMonths": "Repayment period*",
+  "continuousMonthsHint": "Enter the repayment period",
+  "continuousInterval": "Transfer interval*",
+  "continuousEvery": "Every",
+  "continuousDays": "days",
+  "continuousCount": "Number of support transfers*",
+  "continuousCountHint": "Enter the number of transfers.",
+  "continuousStartDate": "Start date*",
+  "continuousDateHint": "Select the support start date.",
+  "continuousTime": "Transfer time*",
+  "continuousTimeHint": "Select the support transfer time",
+  "continuousMidnight": "Midnight (00:00)",
+  "continuousEndDate": "Support end date:",
+  "continuousNumberInvalid": "The value is outside the allowed range.",
+  "continuousFutureRequired": "The support start time must be in the future.",
+  "continuousTimeInvalid": "Enter a valid time in HH:MM format.",
+  "continuousApply": "Confirm",
+  "continuousReviewIntro": "Review the information and confirm your continuous support request.",
+  "continuousReviewSource": "Supporter deposit",
+  "continuousReviewRecipient": "Recipient deposit",
+  "continuousReviewAmount": "Credit transfer amount",
+  "continuousReviewMonths": "Repayment period",
+  "continuousReviewInterval": "Transfer interval",
+  "continuousReviewCount": "Number of transfers",
+  "continuousReviewStart": "Support start time",
+  "continuousReviewEnd": "Support end date",
+  "continuousTimes": "times",
+  "continuousSms": "Send an SMS notification to me and the recipient for each credit transfer.",
+  "continuousDescriptionHint": "Add any comments about this request…",
+  "continuousReceipt": "Your continuous support request was registered. Track it in My requests.",
+  "continuousReportsIntro": "View registered continuous support plans and manage their scheduled transfers.",
+  "continuousReportsEmpty": "You have not registered continuous support in the past three months.",
+  "continuousMyDeposit": "Your deposit:",
+  "continuousRecipientDepositLabel": "Recipient deposit:",
+  "continuousRecipientLabel": "Recipient:",
+  "continuousCreditPeriod": "Credit amount and period:",
+  "continuousPeriodLabel": "Transfer interval:",
+  "continuousStartLabel": "Start date:",
+  "continuousEndLabel": "End date:",
+  "continuousCountLabel": "Number of transfers:",
+  "continuousRecipientNameLabel": "Recipient name:",
+  "continuousCancelOne": "Cancel support",
+  "continuousCancelOneConfirm": "Yes, cancel",
+  "continuousCancelPlan": "Cancel entire plan",
+  "continuousCancelPlanTitle": "Cancel continuous support plan",
+  "continuousCancelPlanConfirm": "Yes, cancel all",
+  "continuousWaiting": "Pending",
+  "continuousTransferred": "Automatically registered",
+  "continuousCancelled": "Cancelled",
+  "continuousStatusLabel": "Status:",
+  "continuousTransferredAt": "Transfer date:",
+  "continuousCancelledAt": "Cancellation date:",
+  "continuousCancelOneBody": "Confirming cancels the transfer of {credit} scheduled for {date} from your deposit ({source}) to {recipient}. Cancel this transfer?",
+  "@continuousCancelOneBody": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousCancelPlanBody": "Confirming stops the continuous support plan from your deposit ({source}) to {recipient} and cancels every future transfer. Cancel the entire plan?",
+  "@continuousCancelPlanBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousCreditDescription": "{amount} rial credit ({months} months)",
+  "@continuousCreditDescription": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousClearDeposit": "Clear deposit number"
 }

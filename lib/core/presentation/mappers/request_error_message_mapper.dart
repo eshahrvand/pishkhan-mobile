@@ -3,6 +3,18 @@ import 'package:pishkhan_mobile/core/result/failure.dart';
 /// Prepared request-error text; no State publication or Flutter dependency.
 String getRequestErrorMessage(Failure failure) {
   switch (failure.code) {
+    case 'continuous.inquiry.unavailable':
+      return 'اطلاعات سپرده و کد ملی دریافت‌کننده تطبیق ندارد.';
+    case 'continuous.inquiry.expired':
+      return 'اعتبار استعلام پایان یافته است؛ دوباره استعلام بگیرید.';
+    case 'continuous.request.identity_changed':
+      return 'اطلاعات حمایت تغییر کرده است؛ اطلاعات را دوباره بررسی کنید.';
+    case 'continuous.request.invalid':
+      return 'اطلاعات مبلغ، مدت یا زمان‌بندی حمایت معتبر نیست.';
+    case 'continuous.request.duplicate':
+      return 'این طرح حمایت مستمر قبلاً ثبت شده است.';
+    case 'continuous.cancel.unavailable':
+      return 'این حمایت تغییر کرده یا سررسید آن گذشته است؛ گزارش را به‌روز کنید.';
     case 'debit.inquiry.unavailable':
       return 'شماره پرونده و کد ملی صاحب وام مطابقت ندارند یا وام قابل استعلام نیست.';
     case 'debit.inquiry.identity_changed':

@@ -1588,5 +1588,123 @@
         "type": "String"
       }
     }
-  }
+  },
+  "continuousTitle": "حمایت مستمر",
+  "continuousReportsTitle": "گزارش حمایت مستمر",
+  "continuousDetailsTitle": "جزئیات حمایت مستمر",
+  "continuousIdentityStep": "انتخاب مبدا و مقصد",
+  "continuousScheduleStep": "تنظیم جزئیات حمایت",
+  "continuousReviewStep": "تایید و ثبت",
+  "continuousNextSchedule": "بعدی: تنظیم جزئیات حمایت",
+  "continuousNextReview": "بعدی: تایید و ثبت",
+  "continuousIdentityIntro": "برای شروع حمایت مستمر، ابتدا سپرده مبدا خود را انتخاب کنید.",
+  "continuousSource": "سپرده حامی*",
+  "continuousSourceHint": "سپرده خود را انتخاب کنید",
+  "continuousRecipientIntro": "مشخصات دریافت‌کننده حمایت را وارد کنید.",
+  "continuousRecipientKind": "نوع دریافت کننده حمایت*",
+  "continuousOrdinary": "سپرده عادی: سپرده دیگران",
+  "continuousOrganization": "سپرده خاص: حامیان فرهنگ قرض الحسنه",
+  "continuousRecipientDeposit": "شماره سپرده دریافت‌کننده*",
+  "continuousRecipientDepositHint": "شماره سپرده دریافت‌کننده را وارد کنید",
+  "continuousNationalId": "کد ملی دریافت‌کننده حمایت*",
+  "continuousNationalIdHint": "کد ملی گیرنده را وارد کنید",
+  "continuousOrganizationLabel": "سازمان حمایت شونده*",
+  "continuousOrganizationHint": "سازمان حمایت شونده را انتخاب کنید",
+  "continuousRecipientName": "دریافت کننده حمایت:",
+  "continuousTransferType": "نوع انتقال*",
+  "continuousAll": "همه اعتبار",
+  "continuousAmount": "مبلغ اعتبار انتقالی*",
+  "continuousAmountHint": "مبلغ اعتبار را وارد کنید.",
+  "continuousMonths": "مدت بازپرداخت*",
+  "continuousMonthsHint": "مدت بازپرداخت را وارد کنید",
+  "continuousInterval": "دوره انتقال*",
+  "continuousEvery": "هر",
+  "continuousDays": "روز یک‌بار",
+  "continuousCount": "تعداد دفعات حمایت*",
+  "continuousCountHint": "تعداد دفعات تکرار را وارد کنید.",
+  "continuousStartDate": "تاریخ شروع*",
+  "continuousDateHint": "تاریخ شروع حمایت را انتخاب کنید.",
+  "continuousTime": "ساعت انتقال*",
+  "continuousTimeHint": "ساعت انتقال حمایت را انتخاب کنید",
+  "continuousMidnight": "نیمه‌شب (۰۰:۰۰)",
+  "continuousEndDate": "تاریخ پایان حمایت:",
+  "continuousNumberInvalid": "مقدار واردشده در محدوده مجاز نیست.",
+  "continuousFutureRequired": "زمان شروع حمایت باید در آینده باشد.",
+  "continuousTimeInvalid": "ساعت معتبر با قالب HH:MM وارد کنید.",
+  "continuousApply": "تایید",
+  "continuousReviewIntro": "اطلاعات ثبت‌شده را بررسی کرده و در صورت تایید، درخواست حمایت مستمر را نهایی کنید.",
+  "continuousReviewSource": "سپرده حامی",
+  "continuousReviewRecipient": "سپرده دریافت کننده حمایت",
+  "continuousReviewAmount": "مبلغ اعتبار انتقالی",
+  "continuousReviewMonths": "مدت بازپرداخت",
+  "continuousReviewInterval": "دوره انتقال",
+  "continuousReviewCount": "تعداد دفعات حمایت",
+  "continuousReviewStart": "زمان شروع حمایت",
+  "continuousReviewEnd": "تاریخ پایان حمایت",
+  "continuousTimes": "بار",
+  "continuousSms": "مایل هستم در هر نوبت انتقال اعتبار، پیامک اطلاع‌رسانی برای من و دریافت‌کننده حمایت ارسال شود.",
+  "continuousDescriptionHint": "اگر توضیحی در مورد این درخواست دارید، بنویسید...",
+  "continuousReceipt": "درخواست حمایت مستمر شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.",
+  "continuousReportsIntro": "در این بخش، فهرست طرح‌های حمایت مستمر ثبت‌شده و وضعیت سررسیدهای آن‌ها را مشاهده و مدیریت کنید.",
+  "continuousReportsEmpty": "در ۳ ماه گذشته، هیچ حمایت مستمری ثبت نکرده‌اید.",
+  "continuousMyDeposit": "سپرده شما:",
+  "continuousRecipientDepositLabel": "سپرده دریافت‌کننده:",
+  "continuousRecipientLabel": "دریافت‌کننده:",
+  "continuousCreditPeriod": "مبلغ و مدت اعتبار:",
+  "continuousPeriodLabel": "دوره انتقال:",
+  "continuousStartLabel": "تاریخ شروع:",
+  "continuousEndLabel": "تاریخ پایان:",
+  "continuousCountLabel": "تعداد دفعات حمایت:",
+  "continuousRecipientNameLabel": "نام دریافت‌کننده:",
+  "continuousCancelOne": "لغو حمایت",
+  "continuousCancelOneConfirm": "بله، لغو شود",
+  "continuousCancelPlan": "لغو کل حمایت",
+  "continuousCancelPlanTitle": "لغو کل حمایت مستمر",
+  "continuousCancelPlanConfirm": "بله، کامل لغو شود",
+  "continuousWaiting": "در انتظار",
+  "continuousTransferred": "ثبت خودکار",
+  "continuousCancelled": "لغو شده",
+  "continuousStatusLabel": "وضعیت:",
+  "continuousTransferredAt": "تاریخ انتقال:",
+  "continuousCancelledAt": "تاریخ لغو:",
+  "continuousCancelOneBody": "با تایید این درخواست، نوبت انتقال {credit} در تاریخ {date} از سپرده شما ({source}) به سپرده «{recipient}» لغو می‌شود. آیا از لغو این نوبت اطمینان دارید؟",
+  "@continuousCancelOneBody": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousCancelPlanBody": "با تایید این درخواست، طرح حمایت مستمر از سپرده شما ({source}) به سپرده «{recipient}» متوقف شده و تمام سررسیدهای آینده آن لغو می‌شود. آیا از لغو کامل این حمایت اطمینان دارید؟",
+  "@continuousCancelPlanBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousCreditDescription": "اعتبار {amount} ریال ({months} ماهه)",
+  "@continuousCreditDescription": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "continuousClearDeposit": "پاک کردن شماره سپرده"
 }

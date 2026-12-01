@@ -12984,6 +12984,816 @@ class S {
       args: [loan, name],
     );
   }
+
+  /// `حمایت مستمر`
+  String get continuousTitle {
+    return Intl.message(
+      'حمایت مستمر',
+      name: 'continuousTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `گزارش حمایت مستمر`
+  String get continuousReportsTitle {
+    return Intl.message(
+      'گزارش حمایت مستمر',
+      name: 'continuousReportsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جزئیات حمایت مستمر`
+  String get continuousDetailsTitle {
+    return Intl.message(
+      'جزئیات حمایت مستمر',
+      name: 'continuousDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انتخاب مبدا و مقصد`
+  String get continuousIdentityStep {
+    return Intl.message(
+      'انتخاب مبدا و مقصد',
+      name: 'continuousIdentityStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تنظیم جزئیات حمایت`
+  String get continuousScheduleStep {
+    return Intl.message(
+      'تنظیم جزئیات حمایت',
+      name: 'continuousScheduleStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تایید و ثبت`
+  String get continuousReviewStep {
+    return Intl.message(
+      'تایید و ثبت',
+      name: 'continuousReviewStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بعدی: تنظیم جزئیات حمایت`
+  String get continuousNextSchedule {
+    return Intl.message(
+      'بعدی: تنظیم جزئیات حمایت',
+      name: 'continuousNextSchedule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بعدی: تایید و ثبت`
+  String get continuousNextReview {
+    return Intl.message(
+      'بعدی: تایید و ثبت',
+      name: 'continuousNextReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برای شروع حمایت مستمر، ابتدا سپرده مبدا خود را انتخاب کنید.`
+  String get continuousIdentityIntro {
+    return Intl.message(
+      'برای شروع حمایت مستمر، ابتدا سپرده مبدا خود را انتخاب کنید.',
+      name: 'continuousIdentityIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده حامی*`
+  String get continuousSource {
+    return Intl.message(
+      'سپرده حامی*',
+      name: 'continuousSource',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده خود را انتخاب کنید`
+  String get continuousSourceHint {
+    return Intl.message(
+      'سپرده خود را انتخاب کنید',
+      name: 'continuousSourceHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مشخصات دریافت‌کننده حمایت را وارد کنید.`
+  String get continuousRecipientIntro {
+    return Intl.message(
+      'مشخصات دریافت‌کننده حمایت را وارد کنید.',
+      name: 'continuousRecipientIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع دریافت کننده حمایت*`
+  String get continuousRecipientKind {
+    return Intl.message(
+      'نوع دریافت کننده حمایت*',
+      name: 'continuousRecipientKind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده عادی: سپرده دیگران`
+  String get continuousOrdinary {
+    return Intl.message(
+      'سپرده عادی: سپرده دیگران',
+      name: 'continuousOrdinary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده خاص: حامیان فرهنگ قرض الحسنه`
+  String get continuousOrganization {
+    return Intl.message(
+      'سپرده خاص: حامیان فرهنگ قرض الحسنه',
+      name: 'continuousOrganization',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده دریافت‌کننده*`
+  String get continuousRecipientDeposit {
+    return Intl.message(
+      'شماره سپرده دریافت‌کننده*',
+      name: 'continuousRecipientDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شماره سپرده دریافت‌کننده را وارد کنید`
+  String get continuousRecipientDepositHint {
+    return Intl.message(
+      'شماره سپرده دریافت‌کننده را وارد کنید',
+      name: 'continuousRecipientDepositHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی دریافت‌کننده حمایت*`
+  String get continuousNationalId {
+    return Intl.message(
+      'کد ملی دریافت‌کننده حمایت*',
+      name: 'continuousNationalId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `کد ملی گیرنده را وارد کنید`
+  String get continuousNationalIdHint {
+    return Intl.message(
+      'کد ملی گیرنده را وارد کنید',
+      name: 'continuousNationalIdHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سازمان حمایت شونده*`
+  String get continuousOrganizationLabel {
+    return Intl.message(
+      'سازمان حمایت شونده*',
+      name: 'continuousOrganizationLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سازمان حمایت شونده را انتخاب کنید`
+  String get continuousOrganizationHint {
+    return Intl.message(
+      'سازمان حمایت شونده را انتخاب کنید',
+      name: 'continuousOrganizationHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دریافت کننده حمایت:`
+  String get continuousRecipientName {
+    return Intl.message(
+      'دریافت کننده حمایت:',
+      name: 'continuousRecipientName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع انتقال*`
+  String get continuousTransferType {
+    return Intl.message(
+      'نوع انتقال*',
+      name: 'continuousTransferType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `همه اعتبار`
+  String get continuousAll {
+    return Intl.message(
+      'همه اعتبار',
+      name: 'continuousAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ اعتبار انتقالی*`
+  String get continuousAmount {
+    return Intl.message(
+      'مبلغ اعتبار انتقالی*',
+      name: 'continuousAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ اعتبار را وارد کنید.`
+  String get continuousAmountHint {
+    return Intl.message(
+      'مبلغ اعتبار را وارد کنید.',
+      name: 'continuousAmountHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدت بازپرداخت*`
+  String get continuousMonths {
+    return Intl.message(
+      'مدت بازپرداخت*',
+      name: 'continuousMonths',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدت بازپرداخت را وارد کنید`
+  String get continuousMonthsHint {
+    return Intl.message(
+      'مدت بازپرداخت را وارد کنید',
+      name: 'continuousMonthsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دوره انتقال*`
+  String get continuousInterval {
+    return Intl.message(
+      'دوره انتقال*',
+      name: 'continuousInterval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `هر`
+  String get continuousEvery {
+    return Intl.message('هر', name: 'continuousEvery', desc: '', args: []);
+  }
+
+  /// `روز یک‌بار`
+  String get continuousDays {
+    return Intl.message(
+      'روز یک‌بار',
+      name: 'continuousDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعداد دفعات حمایت*`
+  String get continuousCount {
+    return Intl.message(
+      'تعداد دفعات حمایت*',
+      name: 'continuousCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعداد دفعات تکرار را وارد کنید.`
+  String get continuousCountHint {
+    return Intl.message(
+      'تعداد دفعات تکرار را وارد کنید.',
+      name: 'continuousCountHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ شروع*`
+  String get continuousStartDate {
+    return Intl.message(
+      'تاریخ شروع*',
+      name: 'continuousStartDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ شروع حمایت را انتخاب کنید.`
+  String get continuousDateHint {
+    return Intl.message(
+      'تاریخ شروع حمایت را انتخاب کنید.',
+      name: 'continuousDateHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ساعت انتقال*`
+  String get continuousTime {
+    return Intl.message(
+      'ساعت انتقال*',
+      name: 'continuousTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ساعت انتقال حمایت را انتخاب کنید`
+  String get continuousTimeHint {
+    return Intl.message(
+      'ساعت انتقال حمایت را انتخاب کنید',
+      name: 'continuousTimeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نیمه‌شب (۰۰:۰۰)`
+  String get continuousMidnight {
+    return Intl.message(
+      'نیمه‌شب (۰۰:۰۰)',
+      name: 'continuousMidnight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ پایان حمایت:`
+  String get continuousEndDate {
+    return Intl.message(
+      'تاریخ پایان حمایت:',
+      name: 'continuousEndDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مقدار واردشده در محدوده مجاز نیست.`
+  String get continuousNumberInvalid {
+    return Intl.message(
+      'مقدار واردشده در محدوده مجاز نیست.',
+      name: 'continuousNumberInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `زمان شروع حمایت باید در آینده باشد.`
+  String get continuousFutureRequired {
+    return Intl.message(
+      'زمان شروع حمایت باید در آینده باشد.',
+      name: 'continuousFutureRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ساعت معتبر با قالب HH:MM وارد کنید.`
+  String get continuousTimeInvalid {
+    return Intl.message(
+      'ساعت معتبر با قالب HH:MM وارد کنید.',
+      name: 'continuousTimeInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تایید`
+  String get continuousApply {
+    return Intl.message('تایید', name: 'continuousApply', desc: '', args: []);
+  }
+
+  /// `اطلاعات ثبت‌شده را بررسی کرده و در صورت تایید، درخواست حمایت مستمر را نهایی کنید.`
+  String get continuousReviewIntro {
+    return Intl.message(
+      'اطلاعات ثبت‌شده را بررسی کرده و در صورت تایید، درخواست حمایت مستمر را نهایی کنید.',
+      name: 'continuousReviewIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده حامی`
+  String get continuousReviewSource {
+    return Intl.message(
+      'سپرده حامی',
+      name: 'continuousReviewSource',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده دریافت کننده حمایت`
+  String get continuousReviewRecipient {
+    return Intl.message(
+      'سپرده دریافت کننده حمایت',
+      name: 'continuousReviewRecipient',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ اعتبار انتقالی`
+  String get continuousReviewAmount {
+    return Intl.message(
+      'مبلغ اعتبار انتقالی',
+      name: 'continuousReviewAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدت بازپرداخت`
+  String get continuousReviewMonths {
+    return Intl.message(
+      'مدت بازپرداخت',
+      name: 'continuousReviewMonths',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دوره انتقال`
+  String get continuousReviewInterval {
+    return Intl.message(
+      'دوره انتقال',
+      name: 'continuousReviewInterval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعداد دفعات حمایت`
+  String get continuousReviewCount {
+    return Intl.message(
+      'تعداد دفعات حمایت',
+      name: 'continuousReviewCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `زمان شروع حمایت`
+  String get continuousReviewStart {
+    return Intl.message(
+      'زمان شروع حمایت',
+      name: 'continuousReviewStart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ پایان حمایت`
+  String get continuousReviewEnd {
+    return Intl.message(
+      'تاریخ پایان حمایت',
+      name: 'continuousReviewEnd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بار`
+  String get continuousTimes {
+    return Intl.message('بار', name: 'continuousTimes', desc: '', args: []);
+  }
+
+  /// `مایل هستم در هر نوبت انتقال اعتبار، پیامک اطلاع‌رسانی برای من و دریافت‌کننده حمایت ارسال شود.`
+  String get continuousSms {
+    return Intl.message(
+      'مایل هستم در هر نوبت انتقال اعتبار، پیامک اطلاع‌رسانی برای من و دریافت‌کننده حمایت ارسال شود.',
+      name: 'continuousSms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اگر توضیحی در مورد این درخواست دارید، بنویسید...`
+  String get continuousDescriptionHint {
+    return Intl.message(
+      'اگر توضیحی در مورد این درخواست دارید، بنویسید...',
+      name: 'continuousDescriptionHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `درخواست حمایت مستمر شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.`
+  String get continuousReceipt {
+    return Intl.message(
+      'درخواست حمایت مستمر شما ثبت شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.',
+      name: 'continuousReceipt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در این بخش، فهرست طرح‌های حمایت مستمر ثبت‌شده و وضعیت سررسیدهای آن‌ها را مشاهده و مدیریت کنید.`
+  String get continuousReportsIntro {
+    return Intl.message(
+      'در این بخش، فهرست طرح‌های حمایت مستمر ثبت‌شده و وضعیت سررسیدهای آن‌ها را مشاهده و مدیریت کنید.',
+      name: 'continuousReportsIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در ۳ ماه گذشته، هیچ حمایت مستمری ثبت نکرده‌اید.`
+  String get continuousReportsEmpty {
+    return Intl.message(
+      'در ۳ ماه گذشته، هیچ حمایت مستمری ثبت نکرده‌اید.',
+      name: 'continuousReportsEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده شما:`
+  String get continuousMyDeposit {
+    return Intl.message(
+      'سپرده شما:',
+      name: 'continuousMyDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سپرده دریافت‌کننده:`
+  String get continuousRecipientDepositLabel {
+    return Intl.message(
+      'سپرده دریافت‌کننده:',
+      name: 'continuousRecipientDepositLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دریافت‌کننده:`
+  String get continuousRecipientLabel {
+    return Intl.message(
+      'دریافت‌کننده:',
+      name: 'continuousRecipientLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مبلغ و مدت اعتبار:`
+  String get continuousCreditPeriod {
+    return Intl.message(
+      'مبلغ و مدت اعتبار:',
+      name: 'continuousCreditPeriod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دوره انتقال:`
+  String get continuousPeriodLabel {
+    return Intl.message(
+      'دوره انتقال:',
+      name: 'continuousPeriodLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ شروع:`
+  String get continuousStartLabel {
+    return Intl.message(
+      'تاریخ شروع:',
+      name: 'continuousStartLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ پایان:`
+  String get continuousEndLabel {
+    return Intl.message(
+      'تاریخ پایان:',
+      name: 'continuousEndLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعداد دفعات حمایت:`
+  String get continuousCountLabel {
+    return Intl.message(
+      'تعداد دفعات حمایت:',
+      name: 'continuousCountLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نام دریافت‌کننده:`
+  String get continuousRecipientNameLabel {
+    return Intl.message(
+      'نام دریافت‌کننده:',
+      name: 'continuousRecipientNameLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لغو حمایت`
+  String get continuousCancelOne {
+    return Intl.message(
+      'لغو حمایت',
+      name: 'continuousCancelOne',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بله، لغو شود`
+  String get continuousCancelOneConfirm {
+    return Intl.message(
+      'بله، لغو شود',
+      name: 'continuousCancelOneConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لغو کل حمایت`
+  String get continuousCancelPlan {
+    return Intl.message(
+      'لغو کل حمایت',
+      name: 'continuousCancelPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لغو کل حمایت مستمر`
+  String get continuousCancelPlanTitle {
+    return Intl.message(
+      'لغو کل حمایت مستمر',
+      name: 'continuousCancelPlanTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بله، کامل لغو شود`
+  String get continuousCancelPlanConfirm {
+    return Intl.message(
+      'بله، کامل لغو شود',
+      name: 'continuousCancelPlanConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `در انتظار`
+  String get continuousWaiting {
+    return Intl.message(
+      'در انتظار',
+      name: 'continuousWaiting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ثبت خودکار`
+  String get continuousTransferred {
+    return Intl.message(
+      'ثبت خودکار',
+      name: 'continuousTransferred',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لغو شده`
+  String get continuousCancelled {
+    return Intl.message(
+      'لغو شده',
+      name: 'continuousCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وضعیت:`
+  String get continuousStatusLabel {
+    return Intl.message(
+      'وضعیت:',
+      name: 'continuousStatusLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ انتقال:`
+  String get continuousTransferredAt {
+    return Intl.message(
+      'تاریخ انتقال:',
+      name: 'continuousTransferredAt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاریخ لغو:`
+  String get continuousCancelledAt {
+    return Intl.message(
+      'تاریخ لغو:',
+      name: 'continuousCancelledAt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `با تایید این درخواست، نوبت انتقال {credit} در تاریخ {date} از سپرده شما ({source}) به سپرده «{recipient}» لغو می‌شود. آیا از لغو این نوبت اطمینان دارید؟`
+  String continuousCancelOneBody(
+    String credit,
+    String date,
+    String source,
+    String recipient,
+  ) {
+    return Intl.message(
+      'با تایید این درخواست، نوبت انتقال $credit در تاریخ $date از سپرده شما ($source) به سپرده «$recipient» لغو می‌شود. آیا از لغو این نوبت اطمینان دارید؟',
+      name: 'continuousCancelOneBody',
+      desc: '',
+      args: [credit, date, source, recipient],
+    );
+  }
+
+  /// `با تایید این درخواست، طرح حمایت مستمر از سپرده شما ({source}) به سپرده «{recipient}» متوقف شده و تمام سررسیدهای آینده آن لغو می‌شود. آیا از لغو کامل این حمایت اطمینان دارید؟`
+  String continuousCancelPlanBody(String source, String recipient) {
+    return Intl.message(
+      'با تایید این درخواست، طرح حمایت مستمر از سپرده شما ($source) به سپرده «$recipient» متوقف شده و تمام سررسیدهای آینده آن لغو می‌شود. آیا از لغو کامل این حمایت اطمینان دارید؟',
+      name: 'continuousCancelPlanBody',
+      desc: '',
+      args: [source, recipient],
+    );
+  }
+
+  /// `اعتبار {amount} ریال ({months} ماهه)`
+  String continuousCreditDescription(String amount, String months) {
+    return Intl.message(
+      'اعتبار $amount ریال ($months ماهه)',
+      name: 'continuousCreditDescription',
+      desc: '',
+      args: [amount, months],
+    );
+  }
+
+  /// `پاک کردن شماره سپرده`
+  String get continuousClearDeposit {
+    return Intl.message(
+      'پاک کردن شماره سپرده',
+      name: 'continuousClearDeposit',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

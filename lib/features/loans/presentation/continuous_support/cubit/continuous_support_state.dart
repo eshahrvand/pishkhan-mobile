@@ -1,0 +1,80 @@
+part of 'continuous_support_cubit.dart';
+
+enum ContinuousStep { identity, schedule, review }
+
+enum ContinuousEffect {
+  date,
+  time,
+  closePicker,
+  receipt,
+  copyTracking,
+  terms,
+  termsUnavailable,
+  unavailable,
+  confirmExit,
+  back,
+  reports,
+}
+
+enum ContinuousReceiptAction { back, reports }
+
+@Freezed(toStringOverride: false)
+abstract class ContinuousSupportState with _$ContinuousSupportState {
+  const factory ContinuousSupportState.initial({
+    @Default(RequestStatus.initial) RequestStatus catalogStatus,
+    @Default(RequestStatus.initial) RequestStatus inquiryStatus,
+    @Default(RequestStatus.initial) RequestStatus submissionStatus,
+    ContinuousCatalog? catalog,
+    @Default(ContinuousStep.identity) ContinuousStep step,
+    CreditDeposit? source,
+    @Default(ContinuousRecipientKind.ordinary)
+    ContinuousRecipientKind recipientKind,
+    ContinuousRecipient? recipient,
+    @Default('') String recipientDeposit,
+    @Default('') String nationalId,
+    @Default(false) bool isDepositValid,
+    @Default(false) bool isDepositError,
+    @Default(false) bool isNationalIdValid,
+    @Default(false) bool isNationalIdError,
+    @Default(false) bool canInquire,
+    ContinuousInquiry? inquiry,
+    @Default(SupporterTransferMode.amount) SupporterTransferMode mode,
+    @Default('') String amountInput,
+    int? amountRial,
+    @Default(false) bool isAmountError,
+    @Default(0) double millionTomans,
+    @Default('') String monthsInput,
+    int? months,
+    @Default(false) bool isMonthsError,
+    @Default('30') String intervalInput,
+    @Default(30) int? intervalDays,
+    @Default(false) bool isIntervalError,
+    @Default('') String countInput,
+    int? count,
+    @Default(false) bool isCountError,
+    @Default('') String startDateInput,
+    DateTime? startDate,
+    @Default('') String startTimeInput,
+    int? startMinutes,
+    ContinuousSchedule? schedule,
+    @Default(false) bool isScheduleError,
+    @Default('') String dateDraftInput,
+    DateTime? dateDraft,
+    @Default(false) bool isDateDraftError,
+    @Default(false) bool canConfirmDate,
+    @Default('') String timeDraftInput,
+    int? timeDraftMinutes,
+    @Default(false) bool isTimeDraftError,
+    @Default(false) bool canConfirmTime,
+    @Default(false) bool canContinue,
+    @Default(false) bool smsEnabled,
+    @Default('') String description,
+    @Default(false) bool termsAccepted,
+    @Default(false) bool canSubmit,
+    ContinuousSupportRequest? submission,
+    ContinuousReceipt? receipt,
+    Failure? failure,
+    String? message,
+    ContinuousEffect? effect,
+  }) = _ContinuousSupportState;
+}

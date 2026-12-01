@@ -15,6 +15,7 @@ enum ReportRequestType {
   guaranteeReturn,
   depositCredit,
   supporter,
+  continuousSupport,
 }
 
 enum ReportRequestStatus {

@@ -93,14 +93,15 @@ for the supported stages, simulator inputs and tests. The subsequent
 differences and the now-implemented social-credit-core mock path.
 This does not connect the dashboard loan repository or any live bank endpoint.
 
-## Drawer coverage audit — 2026-11-30
+## Drawer coverage audit — 2026-12-01
 
-The actual `DashboardDrawer` Loans group contains all ten catalog services once.
+The actual `DashboardDrawer` Loans group contains all twelve catalog services once.
 `dashboardDrawerGroups` reuses `DashboardService.loans`; no separate list needs
 synchronizing. The rendered menu was tested through its real taps and router,
 including scrolling to the lower entries and searching by each displayed label.
-The subsequent installment-debit feature adds its destination and applies the
-owner-requested service labels; drawer ordering and warm-up remain unchanged.
+Installment-debit and continuous-support features add their destinations and use
+the owner-requested service labels. Existing ordering and warm-up remain unchanged;
+the two continuous-support entries are appended.
 
 | Feature | Existing drawer label | Service | Destination/status |
 | --- | --- | --- | --- |
@@ -114,8 +115,10 @@ owner-requested service labels; drawer ordering and warm-up remain unchanged.
 | Support reports | گزارش حمایت | loan-report | /loans/support-reports |
 | My loans | وام‌های من | loan-list | Present; existing unavailable-service feedback, no standalone destination |
 | Installment debit management | مدیریت کسر اقساط | loan-deposit | /loans/installment-debit |
+| Continuous support | حمایت مستمر | loan-continuous-support | /loans/continuous-support |
+| Continuous support reports | گزارش حمایت مستمر | loan-continuous-support-reports | /loans/continuous-support-reports |
 
-The nine implemented flows close the drawer and open their real screens. Only
+The eleven implemented flows close the drawer and open their real screens. Only
 «وام‌های من» remains an existing unavailable entry.
 
 Verification:
@@ -125,5 +128,5 @@ CAPTURE_CERTIFICATE_PREVIEWS=1 flutter test --no-pub test/dashboard/loans_drawer
 flutter analyze --no-pub test/dashboard/loans_drawer_test.dart
 ```
 
-Tests: **12 passed**. Analysis: **No issues found**. Drawer capture:
+Tests: **14 passed** as part of the [132-test continuous-support scoped run](continuous-support.md#verification--2026-12-01). Analysis: **No issues found**. Drawer capture:
 `build/previews/certificates/loans-drawer-complete.png`.

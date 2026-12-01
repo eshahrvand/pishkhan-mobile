@@ -1,3 +1,5 @@
+import 'package:pishkhan_mobile/features/loans/presentation/continuous_support/screens/continuous_support_screen.dart';
+import 'package:pishkhan_mobile/features/loans/presentation/continuous_support_reports/screens/continuous_support_reports_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/installment_debit/screens/installment_debit_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/support_reports/screens/support_reports_screen.dart';
 import 'package:pishkhan_mobile/features/loans/presentation/supporter/screens/supporter_screen.dart';
@@ -119,6 +121,14 @@ GoRouter createAppRouter({
         builder: (context, state) => const WalletTransactionsScreen(),
       ),
 
+      GoRoute(
+        path: AppRoutes.continuousSupport,
+        builder: (context, state) => const ContinuousSupportScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.continuousSupportReports,
+        builder: (context, state) => const ContinuousSupportReportsScreen(),
+      ),
       // Modern banking: feature screens own their Providers and dependencies.
       GoRoute(
         path: AppRoutes.guaranteeDocuments,
