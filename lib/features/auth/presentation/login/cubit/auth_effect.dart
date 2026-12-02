@@ -18,3 +18,5 @@ final class AuthCompleted extends AuthEffect {
 final class AuthOtpRequested extends AuthEffect {
   const AuthOtpRequested();
 }
+
+enum AuthInputFocus { phone, captcha }

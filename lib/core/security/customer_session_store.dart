@@ -4,7 +4,7 @@ import 'customer_session_data.dart';
 
 export 'customer_session_data.dart';
 
-/// Validated login identity for the current process; never persisted with tokens.
+/// Validated login identity for the active, time-limited session.
 class SessionCustomer extends Equatable {
   SessionCustomer({
     required this.firstName,
@@ -15,6 +15,47 @@ class SessionCustomer extends Equatable {
     Iterable<SessionAddress> addresses = const [],
   }) : deposits = List.unmodifiable(deposits),
        addresses = List.unmodifiable(addresses);
+
+  factory SessionCustomer.fromJson(Map<String, dynamic> json) =>
+      SessionCustomer(
+        firstName: json['firstName'] as String,
+        lastName: json['lastName'] as String,
+        nationalCode: json['nationalCode'] as String,
+        mobile: json['mobile'] as String,
+        deposits: (json['deposits'] as List).map(
+          (item) => SessionDeposit(number: (item as Map)['number'] as String),
+        ),
+        addresses: (json['addresses'] as List).map((item) {
+          final address = item as Map;
+          return SessionAddress(
+            detail: address['detail'] as String,
+            postalCode: address['postalCode'] as String,
+            phoneNumber: address['phoneNumber'] as String,
+            city: address['city'] as String?,
+            province: address['province'] as String?,
+          );
+        }),
+      );
+
+  Map<String, dynamic> toJson() => {
+    'firstName': firstName,
+    'lastName': lastName,
+    'nationalCode': nationalCode,
+    'mobile': mobile,
+    'deposits': [
+      for (final item in deposits) {'number': item.number},
+    ],
+    'addresses': [
+      for (final item in addresses)
+        {
+          'detail': item.detail,
+          'postalCode': item.postalCode,
+          'phoneNumber': item.phoneNumber,
+          'city': item.city,
+          'province': item.province,
+        },
+    ],
+  };
 
   final String firstName, lastName, nationalCode, mobile;
   final List<SessionDeposit> deposits;

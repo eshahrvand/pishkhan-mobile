@@ -1,4 +1,5 @@
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
+import 'package:pishkhan_mobile/core/config/constant.dart';
 
 import '../../../../support/home_tab_test_scope.dart';
 import '../../../../support/dashboard_ui_finders.dart';
@@ -202,6 +203,24 @@ void main() {
             of: operations,
             matching: find.byKey(const Key('app_service_grid_icon_card-list')),
           );
+          final cardsIcon = find.descendant(
+            of: cards,
+            matching: find.byType(AvpImage),
+          );
+          final virtualIcon = find.descendant(
+            of: virtualCards,
+            matching: find.byType(AvpImage),
+          );
+          expect(
+            tester.widget<AvpImage>(cardsIcon).image,
+            '${AppConstants.baseImage}deposits_cards.svg',
+          );
+          expect(
+            tester.widget<AvpImage>(virtualIcon).image,
+            '${AppConstants.baseImage}deposits_virtual.svg',
+          );
+          expect(tester.getSize(cardsIcon), const Size(32, 32));
+          expect(tester.getSize(virtualIcon), const Size(32, 32));
           expect(
             tester.getCenter(cards).dx,
             greaterThan(tester.getCenter(virtualCards).dx),

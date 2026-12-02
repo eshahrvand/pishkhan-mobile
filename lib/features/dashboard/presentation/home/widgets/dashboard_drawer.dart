@@ -10,6 +10,8 @@ import '../../shared/dashboard_drawer_group.dart';
 import '../../shared/dashboard_services.dart';
 import '../cubit/home_cubit.dart';
 
+import 'package:pishkhan_mobile/features/auth/presentation/session/widgets/drawer_account_footer.dart';
+
 class DashboardDrawer extends StatefulWidget {
   const DashboardDrawer({super.key});
 
@@ -100,6 +102,7 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
                       bottom: MediaQuery.viewInsetsOf(context).bottom,
                     ),
                     child: AppDrawer(
+                      footer: const DrawerAccountFooter(),
                       isOpen: true,
                       title: S.current.appTitle,
                       logo: AppDrawerIcons.resalat(),

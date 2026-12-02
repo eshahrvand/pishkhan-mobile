@@ -256,21 +256,39 @@ local resource/modal consumers were preserved. See the command and final checks
 in [the follow-up report](../cards/virtual-card-request.md#listener-composition-follow-up-verification).
 
 
-## Memory-only invoice applicant data (owner clarification, 2026-12-02)
+## Thirty-minute session (owner amendment, 2026-12-02)
 
-Validated OTP success retains the mapped customer, accounts, addresses and full
-check-sms data in the token owner's `CustomerSessionStore` only in RAM. Invoice
-Data reads that same owner; the existing account/address bottom sheets remain.
-No customer PII is written to SharedPreferences or restored from disk.
+The owner explicitly superseded the earlier RAM-only customer policy: retain the
+customer snapshot in SharedPreferences and restore it with its valid token on
+all platforms. Tokens remain in flutter_secure_storage, including its platform
+implementation on Web (HTTPS or localhost required). This is a scoped exception
+for the login snapshot, not permission to store raw tokens in SharedPreferences.
 
-The owner selected a fresh login after app restart. Startup discards the saved
-Android token and clears in-memory customer data before routing to login. It
-also removes the legacy `auth.customer_session.v1` preference left by the
-uncommitted persistence implementation; a failed removal is reported rather
-than treated as successful cleanup. Android's active token still uses the
-existing secure-storage write/delete safeguards. Failed secure transitions
-retain their previous in-memory token/profile pair. After a successful write,
-the RAM-only profile replacement is synchronous and cannot fail on preference IO.
+AccessTokenStore owns the final check-sms token, its UTC acquisition time and the
+matching customer/full check-sms data. A random snapshot ID binds the secure
+credential envelope to a separate preferences slot. New snapshots are written
+before credentials commit; failed writes preserve the previous valid pair. Data
+from a mismatched ID/time/customer, malformed legacy records, future-issued or
+expired sessions cannot authenticate. The old unbound customer key is removed.
+
+The deadline is acquisition + 30 minutes; restart/resume and user activity do not
+extend it. A monotonic elapsed clock also caps remaining time during the current
+process. RouterSession owns the one-shot expiry timer; app lifecycle resume checks
+the deadline before continuing. Expiry denies credentials and clears the RAM
+profile immediately even if disk cleanup fails. Logout/expiry clear pending route
+extras and return to login without reopening a previous customer's service flow.
+Without a trusted server-time contract, device-clock changes between separate
+processes cannot be fully detected; backend token validation remains authoritative.
+
+The pinned drawer footer uses the shared confirmation sheet and follows
+Cubit -> registered UseCase -> SessionRepository. The displayed version comes
+from this build's bundled pubspec.yaml, without a separate handwritten constant.
+Custom --build-name/--build-number overrides are not read by this source manifest.
+
+Login focus handoffs are prepared independently of authentication effects:
+valid national ID -> phone, valid phone -> CAPTCHA. UI owns/disposes FocusNodes.
+The final CAPTCHA/OTP fields keep focus and their existing Done action. Completing
+an input never automatically sends an OTP request or verifies login.
 
 Owner-approved temporary invoice geography remains province `1` and city `1`
 until the bank team supplies the actual location catalog. Data owns this fallback;

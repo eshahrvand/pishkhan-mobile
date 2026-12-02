@@ -1749,5 +1749,15 @@
   "calendarThursdayShort": "پ",
   "calendarFriday": "جمعه",
   "calendarFridayShort": "ج",
-  "invoiceDataUnavailable": "اطلاعات لازم برای ثبت درخواست از سرویس‌های اولیه دریافت نشده است. اطلاعات حساب و نشانی را به‌روز کنید."
+  "invoiceDataUnavailable": "اطلاعات لازم برای ثبت درخواست از سرویس‌های اولیه دریافت نشده است. اطلاعات حساب و نشانی را به‌روز کنید.",
+  "logoutLabel": "خروج از حساب کاربری",
+  "logoutConfirmation": "آیا از خروج از حساب کاربری اطمینان دارید؟",
+  "appVersion": "نسخه {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

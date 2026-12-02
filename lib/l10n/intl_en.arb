@@ -1722,5 +1722,15 @@
   "calendarThursdayShort": "Thu",
   "calendarFriday": "Friday",
   "calendarFridayShort": "Fri",
-  "invoiceDataUnavailable": "Required initial data is unavailable. Refresh account and address information."
+  "invoiceDataUnavailable": "Required initial data is unavailable. Refresh account and address information.",
+  "logoutLabel": "Sign out",
+  "logoutConfirmation": "Are you sure you want to sign out?",
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

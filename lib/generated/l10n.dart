@@ -14772,6 +14772,36 @@ class S {
       args: [],
     );
   }
+
+  /// `خروج از حساب کاربری`
+  String get logoutLabel {
+    return Intl.message(
+      'خروج از حساب کاربری',
+      name: 'logoutLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `آیا از خروج از حساب کاربری اطمینان دارید؟`
+  String get logoutConfirmation {
+    return Intl.message(
+      'آیا از خروج از حساب کاربری اطمینان دارید؟',
+      name: 'logoutConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نسخه {version}`
+  String appVersion(String version) {
+    return Intl.message(
+      'نسخه $version',
+      name: 'appVersion',
+      desc: '',
+      args: [version],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

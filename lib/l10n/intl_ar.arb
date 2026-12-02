@@ -1650,5 +1650,15 @@
   "calendarThursdayShort": "خ",
   "calendarFriday": "الجمعة",
   "calendarFridayShort": "ج",
-  "invoiceDataUnavailable": "بيانات الطلب الأولية غير متاحة. حدّث معلومات الحساب والعنوان."
+  "invoiceDataUnavailable": "بيانات الطلب الأولية غير متاحة. حدّث معلومات الحساب والعنوان.",
+  "logoutLabel": "تسجيل الخروج",
+  "logoutConfirmation": "هل أنت متأكد من تسجيل الخروج؟",
+  "appVersion": "الإصدار {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

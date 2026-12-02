@@ -8,7 +8,8 @@ import 'package:pishkhan_mobile/generated/l10n.dart';
 import 'package:pishkhan_mobile/core/enums/request_status.dart';
 
 class AuthCaptchaField extends StatelessWidget {
-  const AuthCaptchaField({super.key});
+  const AuthCaptchaField({super.key, this.focusNode});
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +26,7 @@ class AuthCaptchaField extends StatelessWidget {
                 previous.otpRequestStatus != current.otpRequestStatus,
             builder: (context, state) {
               return AppTextField(
+                focusNode: focusNode,
                 value: state.captcha,
                 enabled:
                     state.captchaStatus != RequestStatus.loading &&

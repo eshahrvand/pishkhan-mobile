@@ -32,11 +32,23 @@ class PishkhanApp extends StatefulWidget {
   State<PishkhanApp> createState() => _PishkhanAppState();
 }
 
-class _PishkhanAppState extends State<PishkhanApp> {
+class _PishkhanAppState extends State<PishkhanApp> with WidgetsBindingObserver {
   late final _session = widget.session ?? RouterSession.managed();
   late final _router = createAppRouter(session: _session);
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _session.checkExpiration();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _router.dispose();
     _session.dispose();
     super.dispose();

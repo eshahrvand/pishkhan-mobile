@@ -22,87 +22,89 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(percentage) => "${percentage}٪";
 
-  static String m1(credit, date, source, recipient) =>
+  static String m1(version) => "نسخه ${version}";
+
+  static String m2(credit, date, source, recipient) =>
       "با تایید این درخواست، نوبت انتقال ${credit} در تاریخ ${date} از سپرده شما (${source}) به سپرده «${recipient}» لغو می‌شود. آیا از لغو این نوبت اطمینان دارید؟";
 
-  static String m2(source, recipient) =>
+  static String m3(source, recipient) =>
       "با تایید این درخواست، طرح حمایت مستمر از سپرده شما (${source}) به سپرده «${recipient}» متوقف شده و تمام سررسیدهای آینده آن لغو می‌شود. آیا از لغو کامل این حمایت اطمینان دارید؟";
 
-  static String m3(amount, months) => "اعتبار ${amount} ریال (${months} ماهه)";
+  static String m4(amount, months) => "اعتبار ${amount} ریال (${months} ماهه)";
 
-  static String m4(loan, name) =>
+  static String m5(loan, name) =>
       "سپرده‌های شما پشت وام ${loan} به نام «${name}» از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.";
 
-  static String m5(numbers) =>
+  static String m6(numbers) =>
       "آیا از حذف سپرده خود با شماره ${numbers} اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.";
 
-  static String m6(numbers, name) =>
+  static String m7(numbers, name) =>
       "آیا از حذف سپرده شماره ${numbers} به نام «${name}» اطمینان دارید؟ این تغییر پس از تأیید نهایی اعمال خواهد شد.";
 
-  static String m7(loan, name) =>
+  static String m8(loan, name) =>
       "تغییرات سپرده‌های شما پشت وام ${loan} به نام «${name}» ثبت شد و از فردا اعمال خواهد شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.";
 
-  static String m8(amount) => "${amount} میلیون تومان";
+  static String m9(amount) => "${amount} میلیون تومان";
 
-  static String m9(amount) => "${amount} تومان";
+  static String m10(amount) => "${amount} تومان";
 
-  static String m10(number) => "حذف کارت ${number}";
+  static String m11(number) => "حذف کارت ${number}";
 
-  static String m11(count) => "لیست کارت‌های انتخاب شده (${count})";
+  static String m12(count) => "لیست کارت‌های انتخاب شده (${count})";
 
-  static String m12(current, total, title) =>
+  static String m13(current, total, title) =>
       "مرحله ${current} از ${total}، ${title}";
 
-  static String m13(number) =>
+  static String m14(number) =>
       "شما یک درخواست وام فعال به شماره ⁦${number}⁩ دارید. برای ثبت درخواست اصلاح اقساط، ابتدا باید وضعیت درخواست وام فعال خود را مشخص کنید.";
 
-  static String m14(name, nationalId, loanNumber, count) =>
+  static String m15(name, nationalId, loanNumber, count) =>
       "اینجانب [${name}] به شماره ملی [${nationalId}] به عنوان وام گیرنده در پرونده وام شماره [⁦${loanNumber}⁩] تقاضای مساعدت در خصوص امهال وام مذکور مبنی بر تجدید اقساط حداکثر در ${count} قسط را دارم. ضمناً بدینوسیله حق طرح هرگونه ادعا و اعتراض نسبت به وام دریافتی ذکر شده از بانک قرض الحسنه رسالت را از خود سلب و ساقط می‌نمایم.";
 
-  static String m15(count) => "${count} ماه";
+  static String m16(count) => "${count} ماه";
 
-  static String m16(loanNumber) =>
+  static String m17(loanNumber) =>
       "درخواست امهال وام شماره ⁦${loanNumber}⁩ ثبت و برای بررسی کارشناس بانک ارسال شد. وضعیت این درخواست را می‌توانید در بخش «گزارش درخواست‌های من» دنبال کنید.";
 
-  static String m17(amount) =>
+  static String m18(amount) =>
       "برای دریافت این مبلغ به ضامن نیاز دارید. شما و ضامن هر کدام باید یک فقره سفته الکترونیک به مبلغ ۱۲۰٪ مبلغ وام درخواستی، به ارزش ${amount} از سامانه آی‌کاپ خریداری یا چک الکترونیک در وجه بانک قرض‌الحسنه رسالت ثبت نمایید.";
 
-  static String m18(amount) =>
+  static String m19(amount) =>
       "برای ضمانت وام خود، لازم است سفته یا چک الکترونیک معادل ۱۲۰٪ مبلغ وام به ارزش ${amount} تهیه کنید.";
 
-  static String m19(phone) =>
+  static String m20(phone) =>
       "کد OTP ارسال شده به شماره ${phone} را وارد کنید.";
 
-  static String m20(amount) =>
+  static String m21(amount) =>
       "برای دریافت این مبلغ به ضامن نیاز ندارید. کافیست یک فقره سفته الکترونیک به مبلغ ۱۲۰٪ مبلغ وام خود به ارزش ${amount} از سامانه آی‌کاپ خریداری یا چک الکترونیک در وجه بانک قرض‌الحسنه رسالت ثبت نمایید.";
 
-  static String m21(page) => "مرحله ${page} از ۴";
+  static String m22(page) => "مرحله ${page} از ۴";
 
-  static String m22(amount) =>
+  static String m23(amount) =>
       "حداکثر مبلغ مجاز انتقال وجه روزانه: ${amount} ریال";
 
-  static String m23(amount) => "${amount} تومان";
+  static String m24(amount) => "${amount} تومان";
 
-  static String m24(phone) =>
+  static String m25(phone) =>
       "رمز پویای ارسال شده به شماره ${phone} را وارد کنید.";
 
-  static String m25(occupation) =>
+  static String m26(occupation) =>
       "از حذف شغل خود (${occupation}) مطمئن هستید؟";
 
-  static String m26(selected, existing) =>
+  static String m27(selected, existing) =>
       "عنوان شغلی انتخاب شده (${selected}) از گروه فاقدین شغل است و با شغل قبلی شما (${existing}) نمی‌تواند به صورت همزمان انتخاب شود.";
 
-  static String m27(previous, selected) =>
+  static String m28(previous, selected) =>
       "برای تغییر از عنوان شغلی ${previous} به ${selected} نیاز به بررسی اپراتور است که پس از تایید تغییرات در پنل کاربری شما قابل مشاهده خواهد بود.";
 
-  static String m28(amount, months, deposit, name) =>
+  static String m29(amount, months, deposit, name) =>
       "با تأیید این درخواست، اعتبار ${amount} ریال (${months} ماهه) که به سپرده شما (${deposit}) منتقل شده بود، به سپرده حامی («${name}») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟";
 
-  static String m29(max) => "تعداد کارت باید بین ۱ و ${max} باشد.";
+  static String m30(max) => "تعداد کارت باید بین ۱ و ${max} باشد.";
 
-  static String m30(amount) => "کارمزد صدور هر کارت ${amount} است";
+  static String m31(amount) => "کارمزد صدور هر کارت ${amount} است";
 
-  static String m31(amount) => "${amount} تومان";
+  static String m32(amount) => "${amount} تومان";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -178,6 +180,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "agentValidityHint":
             MessageLookupByLibrary.simpleMessage("تاریخ انقضا را تعیین کنید"),
         "appTitle": MessageLookupByLibrary.simpleMessage("پیشخوان مجازی رسالت"),
+        "appVersion": m1,
         "assetReport": MessageLookupByLibrary.simpleMessage("گزارش تمکن"),
         "authChangePhoneUnavailable": MessageLookupByLibrary.simpleMessage(
             "سرویس تغییر شماره همراه هنوز متصل نشده است."),
@@ -675,12 +678,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "continuousApply": MessageLookupByLibrary.simpleMessage("تایید"),
         "continuousCancelOne":
             MessageLookupByLibrary.simpleMessage("لغو حمایت"),
-        "continuousCancelOneBody": m1,
+        "continuousCancelOneBody": m2,
         "continuousCancelOneConfirm":
             MessageLookupByLibrary.simpleMessage("بله، لغو شود"),
         "continuousCancelPlan":
             MessageLookupByLibrary.simpleMessage("لغو کل حمایت"),
-        "continuousCancelPlanBody": m2,
+        "continuousCancelPlanBody": m3,
         "continuousCancelPlanConfirm":
             MessageLookupByLibrary.simpleMessage("بله، کامل لغو شود"),
         "continuousCancelPlanTitle":
@@ -696,7 +699,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "تعداد دفعات تکرار را وارد کنید."),
         "continuousCountLabel":
             MessageLookupByLibrary.simpleMessage("تعداد دفعات حمایت:"),
-        "continuousCreditDescription": m3,
+        "continuousCreditDescription": m4,
         "continuousCreditPeriod":
             MessageLookupByLibrary.simpleMessage("مبلغ و مدت اعتبار:"),
         "continuousDateHint": MessageLookupByLibrary.simpleMessage(
@@ -956,7 +959,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("افزودن سپرده به پشت وام"),
         "debitAddIntro": MessageLookupByLibrary.simpleMessage(
             "برای افزودن سپرده به پشت وام، شماره پرونده وام و کد ملی صاحب وام را استعلام بگیرید و سپس سپرده یا سپرده‌های مدنظر خود را انتخاب کنید. تغییرات ثبت‌شده از فردا اعمال خواهد شد."),
-        "debitAddReceipt": m4,
+        "debitAddReceipt": m5,
         "debitAddTitle":
             MessageLookupByLibrary.simpleMessage("افزودن سپرده به پشت وام"),
         "debitBackingCount":
@@ -974,8 +977,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "امروز برای این وام تغییر اولویت ثبت شده است. ثبت تغییر جدید از روز بعد امکان‌پذیر است."),
         "debitDeleteConfirm":
             MessageLookupByLibrary.simpleMessage("حذف از لیست"),
-        "debitDeleteMineBody": m5,
-        "debitDeleteOtherBody": m6,
+        "debitDeleteMineBody": m6,
+        "debitDeleteOtherBody": m7,
         "debitDeleteTitle":
             MessageLookupByLibrary.simpleMessage("حذف موقت از لیست"),
         "debitDepositNumber":
@@ -1026,7 +1029,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("سپرده‌های پشت وام دیگری"),
         "debitOtherEditIntro": MessageLookupByLibrary.simpleMessage(
             "تغییر اولویت سپرده‌ها برای هر پرونده وام، تنها یکبار در روز امکان‌پذیر است.\nبرای تغییر جایگاه، دستگیره (≡) کنار سپرده‌های خود را نگه دارید و به جایگاه‌های مجاز (قبل یا بعد از سپرده‌های صاحب وام) بکشید."),
-        "debitOtherReceipt": m7,
+        "debitOtherReceipt": m8,
         "debitOthersTab":
             MessageLookupByLibrary.simpleMessage("سپرده‌های من پشت وام دیگری"),
         "debitOverviewIntro": MessageLookupByLibrary.simpleMessage(
@@ -1114,7 +1117,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("انتخاب سپرده‌های مبدأ"),
         "depositCreditTitle":
             MessageLookupByLibrary.simpleMessage("مدیریت اعتبار سپرده‌های من"),
-        "depositCreditTomanAmount": m8,
+        "depositCreditTomanAmount": m9,
         "depositCreditTotalTransfer": MessageLookupByLibrary.simpleMessage(
             "مجموع اعتبار انتقالی (۱۰ ماهه):"),
         "depositCreditTransferAll": MessageLookupByLibrary.simpleMessage(
@@ -1166,7 +1169,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositListStatus": MessageLookupByLibrary.simpleMessage("وضعیت"),
         "depositMandate": MessageLookupByLibrary.simpleMessage("سپرده وکالتی"),
         "depositMandateAmount": MessageLookupByLibrary.simpleMessage("مبلغ"),
-        "depositMandateAmountToman": m9,
+        "depositMandateAmountToman": m10,
         "depositMandateBroker": MessageLookupByLibrary.simpleMessage("کارگزار"),
         "depositMandateCompany": MessageLookupByLibrary.simpleMessage("شرکت"),
         "depositMandateCompanyHint": MessageLookupByLibrary.simpleMessage(
@@ -1307,12 +1310,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "بعدی: انتخاب سپرده جهت واریز"),
         "giftBalanceRemaining":
             MessageLookupByLibrary.simpleMessage("مانده موجودی (ریال)"),
-        "giftBalanceRemoveCard": m10,
+        "giftBalanceRemoveCard": m11,
         "giftBalanceSearch":
             MessageLookupByLibrary.simpleMessage("جستجو بر اساس شماره کارت"),
         "giftBalanceSelectAll":
             MessageLookupByLibrary.simpleMessage("انتخاب همه"),
-        "giftBalanceSelectedList": m11,
+        "giftBalanceSelectedList": m12,
         "giftBalanceSelection":
             MessageLookupByLibrary.simpleMessage("انتخاب کارت‌ها"),
         "giftBalanceSubmit":
@@ -1487,7 +1490,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("انتخاب آدرس"),
         "issuanceSelectionTitle": MessageLookupByLibrary.simpleMessage(
             "انتخاب سپرده و نوع صدور کارت"),
-        "issuanceStepSemantic": m12,
+        "issuanceStepSemantic": m13,
         "issuanceSubmit":
             MessageLookupByLibrary.simpleMessage("تایید و ثبت درخواست"),
         "issuanceSubmitError": MessageLookupByLibrary.simpleMessage(
@@ -1518,7 +1521,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("آخرین درخواست‌های بروز شده"),
         "loanCorrectionAmount":
             MessageLookupByLibrary.simpleMessage("مبلغ واریز:"),
-        "loanCorrectionBlockedBody": m13,
+        "loanCorrectionBlockedBody": m14,
         "loanCorrectionBlockedTitle": MessageLookupByLibrary.simpleMessage(
             "امکان ثبت درخواست وجود ندارد"),
         "loanCorrectionCondition": MessageLookupByLibrary.simpleMessage(
@@ -1542,7 +1545,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "loanDeferralCancel": MessageLookupByLibrary.simpleMessage("انصراف"),
         "loanDeferralConfirm":
             MessageLookupByLibrary.simpleMessage("تایید تعهدنامه و ثبت نهایی"),
-        "loanDeferralConsent": m14,
+        "loanDeferralConsent": m15,
         "loanDeferralConsentTitle":
             MessageLookupByLibrary.simpleMessage("تاییدیه تعهدنامه"),
         "loanDeferralCopy":
@@ -1561,7 +1564,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "وام‌های واجد شرایط امهال (تجدید اقساط) در ادامه فهرست شده‌اند. پس از انتخاب وام و پذیرش قوانین، درخواست شما برای بررسی به کارشناس بانک ارسال می‌شود و نتیجه آن از بخش «گزارش درخواست‌های من» قابل پیگیری است."),
         "loanDeferralLast":
             MessageLookupByLibrary.simpleMessage("تاریخ آخرین قسط:"),
-        "loanDeferralMonths": m15,
+        "loanDeferralMonths": m16,
         "loanDeferralNotYetDue":
             MessageLookupByLibrary.simpleMessage("بعد از سررسید:"),
         "loanDeferralNumber":
@@ -1570,7 +1573,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("سررسید گذشته:"),
         "loanDeferralProduct": MessageLookupByLibrary.simpleMessage(
             "تسهیلات قرض الحسنه عادی بدون کارمزد"),
-        "loanDeferralReceipt": m16,
+        "loanDeferralReceipt": m17,
         "loanDeferralReceived":
             MessageLookupByLibrary.simpleMessage("تاریخ دریافت وام:"),
         "loanDeferralRemaining":
@@ -1642,7 +1645,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("در انتظار امضا"),
         "loanRequestBankDebt":
             MessageLookupByLibrary.simpleMessage("بدهی بانکی"),
-        "loanRequestBothAssessmentHint": m17,
+        "loanRequestBothAssessmentHint": m18,
         "loanRequestCancel": MessageLookupByLibrary.simpleMessage("انصراف"),
         "loanRequestCancelPrompt": MessageLookupByLibrary.simpleMessage(
             "از انصراف از درخواست جاری مطمئن هستید؟"),
@@ -1663,7 +1666,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("مبلغ تضمین مورد نیاز:"),
         "loanRequestCollateralBefore": MessageLookupByLibrary.simpleMessage(
             "برای ضمانت وام خود، لازم است سند الکترونیک معادل ۱۲۰٪ مبلغ وام، به ارزش "),
-        "loanRequestCollateralDetails": m18,
+        "loanRequestCollateralDetails": m19,
         "loanRequestContinue":
             MessageLookupByLibrary.simpleMessage("ادامه فرآیند"),
         "loanRequestContract":
@@ -1778,12 +1781,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "کد تایید ارسال‌شده به شماره زیر را وارد کنید."),
         "loanRequestOtpInvalid": MessageLookupByLibrary.simpleMessage(
             "کد تایید صحیح نیست یا منقضی شده است."),
-        "loanRequestOtpMessage": m19,
+        "loanRequestOtpMessage": m20,
         "loanRequestOtpTitle":
             MessageLookupByLibrary.simpleMessage("کد تایید را وارد کنید"),
         "loanRequestOutstandingDebt":
             MessageLookupByLibrary.simpleMessage("مانده بدهی"),
-        "loanRequestOwnAssessmentHint": m20,
+        "loanRequestOwnAssessmentHint": m21,
         "loanRequestOwnCollateralHint": MessageLookupByLibrary.simpleMessage(
             "برای ضمانت وام خود، چک یا سفته الکترونیک معادل ۱۲۰٪ مبلغ وام در وجه بانک تهیه و شناسه آن را وارد کنید."),
         "loanRequestOwnDetails": MessageLookupByLibrary.simpleMessage(
@@ -1872,6 +1875,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "loginPhoneHint": MessageLookupByLibrary.simpleMessage(
             "شماره همراه خود را وارد کنید"),
         "loginTitle": MessageLookupByLibrary.simpleMessage("ورود با کد ملی"),
+        "logoutConfirmation": MessageLookupByLibrary.simpleMessage(
+            "آیا از خروج از حساب کاربری اطمینان دارید؟"),
+        "logoutLabel":
+            MessageLookupByLibrary.simpleMessage("خروج از حساب کاربری"),
         "memberContactCenter":
             MessageLookupByLibrary.simpleMessage("مرکز ارتباط با اعضاء"),
         "mobileBank": MessageLookupByLibrary.simpleMessage("همراه بانک"),
@@ -1897,7 +1904,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "برای تغییر رمز موبایل بانک ابتدا وارد موبایل بانک خود شوید."),
         "modernGuideOther": MessageLookupByLibrary.simpleMessage(
             "از بخش سایر، گزینه تغییر رمز عبور را انتخاب کنید."),
-        "modernGuidePage": m21,
+        "modernGuidePage": m22,
         "modernGuidePassword": MessageLookupByLibrary.simpleMessage(
             "رمز عبور فعلی خود و رمز جدید خود را وارد و تکرار کنید."),
         "modernIdentityNotice": MessageLookupByLibrary.simpleMessage(
@@ -1914,7 +1921,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "سقف انتقال وجه در نسخهٔ آزمایشی ذخیره شد؛ تغییری در حساب بانکی انجام نشده است."),
         "modernLimitsTitle":
             MessageLookupByLibrary.simpleMessage("تغییر سقف انتقال وجه"),
-        "modernMaximumLimit": m22,
+        "modernMaximumLimit": m23,
         "modernOperations":
             MessageLookupByLibrary.simpleMessage("عملیات همراه بانک"),
         "modernOtherReason": MessageLookupByLibrary.simpleMessage("سایر"),
@@ -1944,7 +1951,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "وارد کردن سریال پشت کارت ملی"),
         "modernTermsUnavailable": MessageLookupByLibrary.simpleMessage(
             "متن قوانین این خدمت هنوز ارائه نشده است."),
-        "modernToman": m23,
+        "modernToman": m24,
         "modernUsername": MessageLookupByLibrary.simpleMessage("نام کاربری"),
         "modernUsernameNotice": MessageLookupByLibrary.simpleMessage(
             "نام کاربری شما به صورت پیش‌فرض، شماره مشتری می‌باشد. شماره مشتری روی کارت بانکی شما، درست بالای شماره کارت ثبت شده است."),
@@ -1992,7 +1999,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "notificationYesterday": MessageLookupByLibrary.simpleMessage("دیروز"),
         "notificationsLabel": MessageLookupByLibrary.simpleMessage("اعلان‌ها"),
         "otpHint": MessageLookupByLibrary.simpleMessage("وارد کردن رمز"),
-        "otpSentMessage": m24,
+        "otpSentMessage": m25,
         "otpSentTitle": MessageLookupByLibrary.simpleMessage("کد ارسال شد."),
         "passwordApprovedBody": MessageLookupByLibrary.simpleMessage(
             "پیامک حاوی نام کاربری و رمز ورود به موبایل بانک برای شما ارسال می‌شود. پس از دریافت پیامک شما قادر خواهید بود با نام کاربری و رمزی دریافتی در پیامک به موبایل بانک خود وارد شوید."),
@@ -2122,7 +2129,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("حذف آدرس"),
         "profileDeleteJobInformation":
             MessageLookupByLibrary.simpleMessage("حذف شغل"),
-        "profileDeleteJobInformationPrompt": m25,
+        "profileDeleteJobInformationPrompt": m26,
         "profileDescription": MessageLookupByLibrary.simpleMessage("شرح"),
         "profileDescriptionRequired":
             MessageLookupByLibrary.simpleMessage("شرح شغل را وارد کنید"),
@@ -2134,7 +2141,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "profileHome": MessageLookupByLibrary.simpleMessage("خانه"),
         "profileHomemaker": MessageLookupByLibrary.simpleMessage("خانه‌دار"),
         "profileJobInformation": MessageLookupByLibrary.simpleMessage("شغل"),
-        "profileJobInformationConflict": m26,
+        "profileJobInformationConflict": m27,
         "profileJobInformationDescription":
             MessageLookupByLibrary.simpleMessage("شرح شغل"),
         "profileJobInformationDescriptionHint":
@@ -2147,7 +2154,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "حداکثر تا ۳ ساعت پس از ثبت درخواست شغل جدید قابل مشاهده خواهد بود"),
         "profileJobInformationQueued": MessageLookupByLibrary.simpleMessage(
             "درخواست شغل ثبت شد و پس از بررسی قابل مشاهده خواهد بود."),
-        "profileJobInformationReview": m27,
+        "profileJobInformationReview": m28,
         "profileLabel": MessageLookupByLibrary.simpleMessage("پروفایل"),
         "profileMinimumAddress": MessageLookupByLibrary.simpleMessage(
             "وجود حداقل یک آدرس خانه در پیشخوان الزامی‌است. لطفا ابتدا آدرس خانه خود را ثبت کرده سپس اقدام به ویرایش یا حذف این آدرس کنید."),
@@ -2311,7 +2318,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("سپرده گیرنده:"),
         "supportReportsReturn":
             MessageLookupByLibrary.simpleMessage("بازگرداندن اعتبار"),
-        "supportReportsReturnBody": m28,
+        "supportReportsReturnBody": m29,
         "supportReportsReturnTitle":
             MessageLookupByLibrary.simpleMessage("بازگرداندن اعتبار حمایت"),
         "supportReportsReturned":
@@ -2533,7 +2540,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("راهنمای بروزرسانی"),
         "virtualRequestCount":
             MessageLookupByLibrary.simpleMessage("تعداد کارت مجازی"),
-        "virtualRequestCountError": m29,
+        "virtualRequestCountError": m30,
         "virtualRequestCountHint": MessageLookupByLibrary.simpleMessage(
             "تعداد کارت مجازی مورد نیاز خود را وارد کنید"),
         "virtualRequestDepositHint": MessageLookupByLibrary.simpleMessage(
@@ -2542,7 +2549,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("سپرده"),
         "virtualRequestEmpty": MessageLookupByLibrary.simpleMessage(
             "هیچ سپرده‌ای برای صدور کارت مجازی موجود نیست."),
-        "virtualRequestFeeNotice": m30,
+        "virtualRequestFeeNotice": m31,
         "virtualRequestMockReceipt": MessageLookupByLibrary.simpleMessage(
             "درخواست آزمایشی ثبت شد؛ کارت مجازی ایجاد نشده و مبلغی پرداخت نمی‌شود."),
         "virtualRequestNotice": MessageLookupByLibrary.simpleMessage(
@@ -2656,7 +2663,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "walletToDate": MessageLookupByLibrary.simpleMessage("تا تاریخ"),
         "walletToDeposit": MessageLookupByLibrary.simpleMessage("به سپرده"),
         "walletToday": MessageLookupByLibrary.simpleMessage("امروز"),
-        "walletTomanAmount": m31,
+        "walletTomanAmount": m32,
         "walletTrackingId":
             MessageLookupByLibrary.simpleMessage("شماره پیگیری"),
         "walletTransactionDate":

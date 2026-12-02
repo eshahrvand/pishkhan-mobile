@@ -179,6 +179,38 @@ void main() {
     ),
   ];
 
+  testWidgets(
+    'valid identity input advances focus without submitting or moving the fields',
+    (tester) async {
+      await mount(tester, keyboard: false);
+      EditableText editable(String name) => tester.widget<EditableText>(
+        find.descendant(
+          of: authControl(tester, name),
+          matching: find.byType(EditableText),
+        ),
+      );
+      final national = authControl(tester, 'login-national-id');
+      final phone = authControl(tester, 'login-phone');
+      final captcha = authControl(tester, 'login-captcha');
+      await tester.enterText(national, '008123456');
+      await tester.pump();
+      expect(editable('login-national-id').focusNode.hasFocus, isTrue);
+      await tester.enterText(national, '0081234562');
+      await tester.pump();
+      expect(editable('login-phone').focusNode.hasFocus, isTrue);
+      await tester.enterText(phone, '0912123456');
+      await tester.pump();
+      expect(editable('login-phone').focusNode.hasFocus, isTrue);
+      await tester.enterText(phone, '09121234567');
+      await tester.pump();
+      expect(editable('login-captcha').focusNode.hasFocus, isTrue);
+      await tester.enterText(captcha, '123456');
+      await tester.pump();
+      expect(editable('login-captcha').focusNode.hasFocus, isTrue);
+      expect((getIt<AuthRepository>() as FakeAuthRepository).otpCalls, 0);
+    },
+  );
+
   for (final (name, state) in cases) {
     testWidgets('$name matches the frame layout and available actions', (
       tester,

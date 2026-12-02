@@ -109,9 +109,11 @@ import 'package:pishkhan_mobile/features/cards/domain/repositories/card_issuance
 import 'package:pishkhan_mobile/features/cards/domain/repositories/card_services_repository.dart';
 import 'package:pishkhan_mobile/features/cards/domain/repositories/password_services_repository.dart';
 import 'package:pishkhan_mobile/features/cards/domain/repositories/virtual_card_repository.dart';
-
 import 'package:pishkhan_mobile/features/requests/data/repositories/mock_request_reports_repository.dart';
 import 'package:pishkhan_mobile/features/requests/domain/repositories/request_reports_repository.dart';
+import 'package:pishkhan_mobile/features/auth/data/repositories/local_session_repository.dart';
+import 'package:pishkhan_mobile/features/auth/domain/repositories/session_repository.dart';
+import 'package:pishkhan_mobile/features/auth/domain/usecases/session_usecase.dart';
 
 final getIt = GetIt.instance;
 
@@ -328,6 +330,15 @@ void configureDependencies({GetIt? container}) {
 
   dependencies.registerLazySingleton(createBankDio);
   dependencies.registerLazySingleton(createCustomerSessionStore);
+  dependencies.registerLazySingleton<SessionRepository>(
+    () => LocalSessionRepository(dependencies<AccessTokenStore>()),
+  );
+  dependencies.registerLazySingleton(
+    () => FetchSessionAccountUseCase(dependencies<SessionRepository>()),
+  );
+  dependencies.registerLazySingleton(
+    () => SignOutUseCase(dependencies<SessionRepository>()),
+  );
   dependencies.registerLazySingleton(
     () => createAccessTokenStore(
       customerSessionStore: dependencies<CustomerSessionStore>(),

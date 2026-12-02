@@ -8,6 +8,7 @@ String? authRedirect(RouterSession session, GoRouterState state) {
   if (state.matchedLocation == AppRoutes.splash) return null;
   final login = state.matchedLocation == AppRoutes.login;
   if (!session.isAuthenticated && !login) {
+    if (session.hasEndedSession) return AppRoutes.login;
     session.pendingExtra = state.extra;
     return Uri(
       path: AppRoutes.login,

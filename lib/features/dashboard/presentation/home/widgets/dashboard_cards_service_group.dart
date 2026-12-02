@@ -45,7 +45,12 @@ class DashboardCardsServiceGroup extends StatelessWidget {
             iconSize: Size.square(quick ? 64 : 32),
             icon: quick
                 ? AppServiceArtworkTile(asset: getCardActionAsset(action))
-                : AvpImage(image: getCardActionAsset(action)),
+                : AvpImage(
+                    image: getCardActionAsset(action),
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.contain,
+                  ),
           ),
       ],
     );
@@ -69,9 +74,8 @@ String getCardActionLabel(CardAction action) => switch (action) {
   CardAction.giftBalance => S.current.dashboardExpiredGift,
 };
 String getCardActionAsset(CardAction action) => switch (action) {
-  CardAction.list => '${AppConstants.baseImage}cards_list_credit_card.svg',
-  CardAction.virtualList =>
-    '${AppConstants.baseImage}cards_list_virtual_card.svg',
+  CardAction.list => '${AppConstants.baseImage}deposits_cards.svg',
+  CardAction.virtualList => '${AppConstants.baseImage}deposits_virtual.svg',
   CardAction.reissue => '${AppConstants.baseImage}cards_action_reissue.svg',
   CardAction.changeDeposit =>
     '${AppConstants.baseImage}cards_action_deposit.svg',

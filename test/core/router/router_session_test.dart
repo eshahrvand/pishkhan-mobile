@@ -103,52 +103,49 @@ void main() {
     expect(session.isAuthenticated, isFalse);
   });
 
-  test(
-    'Android startup discards saved credentials and requires a fresh login',
-    () async {
-      final device = SecureStorageTestDriver()..install();
-      addTearDown(device.uninstall);
-      debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      await getIt.unregister<AccessTokenStore>();
-      getIt.registerLazySingleton(
-        () => createAccessTokenStore(
-          customerSessionStore: getIt<CustomerSessionStore>(),
-        ),
-      );
-      final first = await RouterSession.restore();
-      addTearDown(first.dispose);
-      expect(first.isAuthenticated, isFalse);
-      await getIt<AccessTokenStore>().replace('synthetic-final-token');
-      getIt<CustomerSessionStore>().replace(
-        SessionCustomer(
-          firstName: 'Sample',
-          lastName: 'Customer',
-          nationalCode: '0081234562',
-          mobile: '09120000000',
-        ),
-      );
-      await first.signIn();
+  test('startup restores a valid time-limited session', () async {
+    final device = SecureStorageTestDriver()..install();
+    addTearDown(device.uninstall);
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    await getIt.unregister<AccessTokenStore>();
+    getIt.registerLazySingleton(
+      () => createAccessTokenStore(
+        customerSessionStore: getIt<CustomerSessionStore>(),
+      ),
+    );
+    final first = await RouterSession.restore();
+    addTearDown(first.dispose);
+    expect(first.isAuthenticated, isFalse);
+    await getIt<AccessTokenStore>().replace(
+      'synthetic-final-token',
+      customer: SessionCustomer(
+        firstName: 'Sample',
+        lastName: 'Customer',
+        nationalCode: '0081234562',
+        mobile: '09120000000',
+      ),
+    );
+    await first.signIn();
 
-      await getIt.resetLazySingleton<CustomerSessionStore>();
-      await getIt.resetLazySingleton<AccessTokenStore>();
-      final restarted = await RouterSession.restore();
-      addTearDown(restarted.dispose);
-      expect(restarted.isAuthenticated, isFalse);
-      expect(getIt<AccessTokenStore>().accessToken, isNull);
-      expect(getIt<CustomerSessionStore>().customer, isNull);
-      expect(device.methods, ['delete', 'write', 'delete']);
+    await getIt.resetLazySingleton<CustomerSessionStore>();
+    await getIt.resetLazySingleton<AccessTokenStore>();
+    final restarted = await RouterSession.restore();
+    addTearDown(restarted.dispose);
+    expect(restarted.isAuthenticated, isTrue);
+    expect(getIt<AccessTokenStore>().accessToken, 'synthetic-final-token');
+    expect(getIt<CustomerSessionStore>().customer?.firstName, 'Sample');
+    expect(device.methods, ['read', 'write', 'read']);
 
-      await restarted.signOut();
-      await getIt.resetLazySingleton<CustomerSessionStore>();
-      await getIt.resetLazySingleton<AccessTokenStore>();
-      final afterLogout = await RouterSession.restore();
-      addTearDown(afterLogout.dispose);
-      expect(afterLogout.isAuthenticated, isFalse);
-      expect(getIt<CustomerSessionStore>().customer, isNull);
-      expect(device.values, isEmpty);
-    },
-  );
+    await restarted.signOut();
+    await getIt.resetLazySingleton<CustomerSessionStore>();
+    await getIt.resetLazySingleton<AccessTokenStore>();
+    final afterLogout = await RouterSession.restore();
+    addTearDown(afterLogout.dispose);
+    expect(afterLogout.isAuthenticated, isFalse);
+    expect(getIt<CustomerSessionStore>().customer, isNull);
+    expect(device.values, isEmpty);
+  });
 
   test('failed secure deletion does not report successful logout', () async {
     final device = SecureStorageTestDriver()..install();

@@ -31,5 +31,6 @@ abstract class AuthState with _$AuthState {
     int? otpStartTick,
     @Default(RequestStatus.initial) RequestStatus loginStatus,
     AuthEffect? effect,
+    AuthInputFocus? focusRequest,
   }) = _AuthState;
 }

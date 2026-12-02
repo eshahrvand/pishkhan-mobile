@@ -93,6 +93,8 @@ class AuthCubit extends Cubit<AuthState> {
 
     emit(
       state.copyWith(
+        // Invalid input cancels a pending focus handoff; the UI consumes valid requests.
+        focusRequest: isNationalIdValid ? AuthInputFocus.phone : null,
         nationalId: value,
         isNationalIdValid: isNationalIdValid,
         // Empty input hides the typing error; reuse the validation result above.
@@ -107,6 +109,7 @@ class AuthCubit extends Cubit<AuthState> {
 
     emit(
       state.copyWith(
+        focusRequest: isPhoneNumberValid ? AuthInputFocus.captcha : null,
         phoneNumber: value,
         isPhoneNumberValid: isPhoneNumberValid,
         isPhoneNumberError: _isTypingError(value, isPhoneNumberValid),
@@ -336,6 +339,10 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> close() {
     _otpClock?.cancel();
     return super.close();
+  }
+
+  void consumeFocusRequest() {
+    emit(state.copyWith(focusRequest: null));
   }
 
   /// UI has accepted the pending interaction; data and request statuses stay intact.

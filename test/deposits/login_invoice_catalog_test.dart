@@ -317,7 +317,7 @@ void main() {
   });
 
   testWidgets(
-    'fresh login restores RAM-only account data and submits invoice after app restart',
+    'valid session restores the account data and submits invoice after app restart',
     (tester) async {
       final device = SecureStorageTestDriver()..install();
       addTearDown(device.uninstall);
@@ -341,8 +341,8 @@ void main() {
         expect(savedData.depositsRelated.single.depositNumber, '10.9999999.1');
         expect(savedData.apid, 2);
 
-        expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
-        // A cold app restart must not restore customer PII or authentication.
+        expect((await SharedPreferences.getInstance()).getKeys(), isNotEmpty);
+        // A cold restart restores the matching profile without a new check-sms.
         await getIt.reset();
         configureDependencies();
         getIt<Dio>().interceptors.clear();
@@ -352,10 +352,9 @@ void main() {
         debugDefaultTargetPlatformOverride = null;
       }
       addTearDown(restarted!.dispose);
-      expect(restarted.isAuthenticated, isFalse);
-      expect(getIt<CustomerSessionStore>().customer, isNull);
-      expect(getIt<CustomerSessionStore>().data, isNull);
-      await tester.runAsync(login);
+      expect(restarted.isAuthenticated, isTrue);
+      expect(getIt<CustomerSessionStore>().customer, isNotNull);
+      expect(getIt<CustomerSessionStore>().data, isNotNull);
 
       await mountCertificate(tester, const AverageBalanceScreen());
       final cubit = tester

@@ -127,6 +127,7 @@ class AppDrawer extends StatelessWidget {
     this.scrollController,
     this.onSearchChanged,
     this.scrimColor,
+    this.footer,
   });
 
   final bool isOpen;
@@ -144,6 +145,7 @@ class AppDrawer extends StatelessWidget {
   final ScrollController? scrollController;
   final ValueChanged<String>? onSearchChanged;
   final Color? scrimColor;
+  final Widget? footer;
 
   static const _drawerWidth = 295.0;
 
@@ -203,6 +205,7 @@ class AppDrawer extends StatelessWidget {
                               selectedSubItemId: selectedSubItemId,
                             ),
                           ),
+                          ?footer,
                         ],
                       ),
                     ),

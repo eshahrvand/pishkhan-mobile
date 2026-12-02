@@ -86,6 +86,12 @@ void main() {
         AppRoutes.mobileBankDeactivation,
       ],
       '/loans/': [
+        AppRoutes.continuousSupport,
+        AppRoutes.continuousSupportReports,
+        AppRoutes.installmentDebit,
+        AppRoutes.supportReports,
+        AppRoutes.supporter,
+        AppRoutes.depositCredit,
         AppRoutes.loanRequest,
         AppRoutes.loanEstimate,
         AppRoutes.loanDeferral,
