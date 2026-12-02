@@ -1777,6 +1777,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("أدخل رقم هاتفك المحمول"),
         "loginTitle":
             MessageLookupByLibrary.simpleMessage("الدخول برقم الهوية"),
+        "logoutConfirmLabel": MessageLookupByLibrary.simpleMessage("خروج"),
         "logoutConfirmation": MessageLookupByLibrary.simpleMessage(
             "هل أنت متأكد من تسجيل الخروج؟"),
         "logoutLabel": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),

@@ -17,7 +17,7 @@ class LogoutConfirmationSheet extends StatelessWidget {
           child: AppDecisionSheet(
             title: S.current.logoutLabel,
             message: S.current.logoutConfirmation,
-            confirmLabel: S.current.logoutLabel,
+            confirmLabel: S.current.logoutConfirmLabel,
             cancelLabel: S.current.backLabel,
             isLoading: state.signOutStatus == RequestStatus.loading,
             isConfirmActive: state.canSignOut,

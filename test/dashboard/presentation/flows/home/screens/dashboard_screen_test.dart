@@ -757,6 +757,62 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'drawer opens by dragging left from the right edge',
+    (tester) async {
+      await render(tester, subject(), size: const Size(375, 800));
+      expect(find.byType(AppDrawer), findsNothing);
+
+      // A tiny drag below the threshold leaves the drawer closed.
+      await tester.dragFrom(const Offset(368, 350), const Offset(-8, 0));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsNothing);
+
+      // Dragging left from the right edge opens the drawer.
+      await tester.dragFrom(const Offset(368, 350), const Offset(-60, 0));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsOneWidget);
+      expect(
+        tester.getTopRight(find.byKey(const Key('app_drawer_panel'))).dx,
+        375,
+      );
+
+      await tester.tap(find.byKey(const Key('app_drawer_close')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsNothing);
+
+      // A fast leftward fling from the right edge also opens the drawer.
+      await tester.flingFrom(
+        const Offset(368, 350),
+        const Offset(-40, 0),
+        800,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'right-edge drag opens drawer on cards tab without blocking carousel swipes',
+    (tester) async {
+      await render(tester, subject(), size: const Size(375, 800));
+      await tap(
+        tester,
+        find.descendant(
+          of: find.byType(AppPrimaryNavigation),
+          matching: find.text(S.current.dashboardCardsTab),
+        ),
+      );
+      expect(find.byType(AppDrawer), findsNothing);
+
+      await tester.dragFrom(const Offset(368, 220), const Offset(-200, 0));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDrawer), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 class DrawerCountingAssetBundle extends CachingAssetBundle {

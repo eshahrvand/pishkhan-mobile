@@ -69,16 +69,20 @@ class _PishkhanAppState extends State<PishkhanApp> with WidgetsBindingObserver {
         GlobalWidgetsLocalizations.delegate,
       ],
       theme: AppTheme.light(),
-      builder: (context, child) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle(
-            statusBarColor: context.colors.surface,
-            statusBarIconBrightness: Brightness.dark,
-            statusBarBrightness: Brightness.light,
-            systemStatusBarContrastEnforced: false,
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        minScaleFactor: 1.0,
+        maxScaleFactor: 1.15,
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle(
+              statusBarColor: context.colors.surface,
+              statusBarIconBrightness: Brightness.dark,
+              statusBarBrightness: Brightness.light,
+              systemStatusBarContrastEnforced: false,
+            ),
+            child: child ?? const SizedBox.shrink(),
           ),
-          child: child ?? const SizedBox.shrink(),
         ),
       ),
     );

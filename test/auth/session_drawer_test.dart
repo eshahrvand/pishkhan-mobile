@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
@@ -111,7 +112,11 @@ void main() {
     (widget) => widget is AppButton && widget.tooltip == S.current.logoutLabel,
   );
   Finder confirm() => find.byWidgetPredicate(
-    (widget) => widget is AppButton && widget.label == S.current.logoutLabel,
+    (widget) =>
+        widget is AppButton && widget.label == S.current.logoutConfirmLabel,
+  );
+  Finder cancel() => find.byWidgetPredicate(
+    (widget) => widget is AppButton && widget.label == S.current.backLabel,
   );
 
   testWidgets(
@@ -188,6 +193,50 @@ void main() {
       await tester.pumpAndSettle();
       expect(probe.calls, 2);
       expect(find.byType(AuthScreen), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'logout sheet buttons have equal dimensions, AppButtonSize.lg typography and do not truncate',
+    (tester) async {
+      final probe = await mount(tester);
+      tester.view.physicalSize = const Size(360, 800);
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 1.15;
+      addTearDown(
+        tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(logout());
+      await tester.pumpAndSettle();
+
+      final sheet = find.byType(LogoutConfirmationSheet);
+      final confirmTextFinder = find.descendant(
+        of: sheet,
+        matching: find.text(S.current.logoutConfirmLabel),
+      );
+      final cancelTextFinder = find.descendant(
+        of: sheet,
+        matching: find.text(S.current.backLabel),
+      );
+      expect(S.current.logoutConfirmLabel, 'خروج');
+      expect(tester.getSize(confirm()), tester.getSize(cancel()));
+      final confirmText = tester.widget<Text>(confirmTextFinder);
+      final cancelText = tester.widget<Text>(cancelTextFinder);
+      expect(confirmText.style?.fontSize, 14);
+      expect(confirmText.style?.fontWeight, FontWeight.w600);
+      expect(cancelText.style?.fontSize, 14);
+      expect(cancelText.style?.fontWeight, FontWeight.w600);
+
+      final confirmParagraph = tester.renderObject<RenderParagraph>(
+        confirmTextFinder,
+      );
+      final cancelParagraph = tester.renderObject<RenderParagraph>(
+        cancelTextFinder,
+      );
+      expect(confirmParagraph.didExceedMaxLines, isFalse);
+      expect(cancelParagraph.didExceedMaxLines, isFalse);
+
+      await probe.tokens.clear();
     },
   );
 }

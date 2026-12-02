@@ -14783,6 +14783,16 @@ class S {
     );
   }
 
+  /// `خروج`
+  String get logoutConfirmLabel {
+    return Intl.message(
+      'خروج',
+      name: 'logoutConfirmLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `آیا از خروج از حساب کاربری اطمینان دارید؟`
   String get logoutConfirmation {
     return Intl.message(

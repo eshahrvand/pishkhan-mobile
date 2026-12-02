@@ -1652,6 +1652,7 @@
   "calendarFridayShort": "ج",
   "invoiceDataUnavailable": "بيانات الطلب الأولية غير متاحة. حدّث معلومات الحساب والعنوان.",
   "logoutLabel": "تسجيل الخروج",
+  "logoutConfirmLabel": "خروج",
   "logoutConfirmation": "هل أنت متأكد من تسجيل الخروج؟",
   "appVersion": "الإصدار {version}",
   "@appVersion": {

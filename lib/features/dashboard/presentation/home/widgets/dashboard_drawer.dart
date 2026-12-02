@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:pishkhan_mobile/core/config/constant.dart';
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
@@ -20,11 +22,18 @@ class DashboardDrawer extends StatefulWidget {
 }
 
 class _DashboardDrawerState extends State<DashboardDrawer> {
+  static const _minEdgeDragWidth = 28.0;
+  static const _edgeGesturePadding = 16.0;
+  static const _minOpenDragDistance = 16.0;
+  static const _minFlingVelocity = 365.0;
+
   late final TextEditingController _searchController;
   final _scrollController = ScrollController();
   final _focusScope = FocusScopeNode(
     traversalEdgeBehavior: TraversalEdgeBehavior.closedLoop,
   );
+  double _dragDistance = 0;
+  bool _hasOpenedForDrag = false;
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is KeyDownEvent &&
@@ -33,6 +42,34 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
+  }
+
+  void _handleEdgeDragStart(DragStartDetails details) {
+    _dragDistance = 0;
+    _hasOpenedForDrag = false;
+  }
+
+  void _handleEdgeDragUpdate(DragUpdateDetails details) {
+    if (_hasOpenedForDrag) return;
+    _dragDistance += details.primaryDelta ?? 0;
+    if (_dragDistance <= -_minOpenDragDistance) {
+      _hasOpenedForDrag = true;
+      context.read<HomeCubit>().requestMenu();
+    }
+  }
+
+  void _handleEdgeDragEnd(DragEndDetails details) {
+    if (!_hasOpenedForDrag &&
+        (details.primaryVelocity ?? 0) < -_minFlingVelocity) {
+      context.read<HomeCubit>().requestMenu();
+    }
+    _dragDistance = 0;
+    _hasOpenedForDrag = false;
+  }
+
+  void _handleEdgeDragCancel() {
+    _dragDistance = 0;
+    _hasOpenedForDrag = false;
   }
 
   void _synchronizeDrawer(BuildContext context, HomeState state) {
@@ -81,72 +118,102 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
           previous.expandedDrawerSection != current.expandedDrawerSection ||
           previous.selectedDrawerSection != current.selectedDrawerSection,
       builder: (context, state) {
+        final edgeWidth = math.max(
+          _minEdgeDragWidth,
+          MediaQuery.systemGestureInsetsOf(context).right + _edgeGesturePadding,
+        );
         // Retain SVG element state while hidden: opening a new dialog would
         // recompile every AvpImage asset and briefly show blank placeholders.
-        return BlockSemantics(
-          blocking: state.isDrawerOpen,
-          child: Offstage(
-            offstage: !state.isDrawerOpen,
-            child: ExcludeFocus(
-              excluding: !state.isDrawerOpen,
-              child: FocusScope(
-                node: _focusScope,
-                onKeyEvent: _handleKeyEvent,
-                child: Semantics(
-                  scopesRoute: true,
-                  namesRoute: true,
-                  label: S.current.appTitle,
-                  explicitChildNodes: true,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      bottom: MediaQuery.viewInsetsOf(context).bottom,
-                    ),
-                    child: AppDrawer(
-                      footer: const DrawerAccountFooter(),
-                      isOpen: true,
-                      title: S.current.appTitle,
-                      logo: AppDrawerIcons.resalat(),
-                      searchHint: S.current.dashboardSearchHint,
-                      searchController: _searchController,
-                      scrollController: _scrollController,
-                      onSearchChanged: context
-                          .read<HomeCubit>()
-                          .updateDrawerSearchQuery,
-                      expandedItemId: state.expandedDrawerSection?.name,
-                      selectedItemId: state.selectedDrawerSection.name,
-                      onOpenChanged: (_) =>
-                          context.read<HomeCubit>().closeDrawer(),
-                      onItemSelected: (item) =>
-                          context.read<HomeCubit>().selectDrawerSection(
-                            (item as DashboardDrawerItem).section,
+        return SizedBox.expand(
+          child: Stack(
+            children: [
+              BlockSemantics(
+                blocking: state.isDrawerOpen,
+                child: Offstage(
+                  offstage: !state.isDrawerOpen,
+                  child: ExcludeFocus(
+                    excluding: !state.isDrawerOpen,
+                    child: FocusScope(
+                      node: _focusScope,
+                      onKeyEvent: _handleKeyEvent,
+                      child: Semantics(
+                        scopesRoute: true,
+                        namesRoute: true,
+                        label: S.current.appTitle,
+                        explicitChildNodes: true,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom: MediaQuery.viewInsetsOf(context).bottom,
                           ),
-                      onSubItemSelected: (item) =>
-                          context.read<HomeCubit>().selectDrawerService(
-                            (item as DashboardDrawerSubItem).service,
-                          ),
-                      items: [
-                        for (final group in state.drawerGroups)
-                          DashboardDrawerItem(
-                            section: group.section,
-                            label: dashboardDrawerSectionLabel(group.section),
-                            icon: dashboardDrawerSectionIcon(group.section),
-                            selectedIcon: dashboardDrawerSelectedIcon(
-                              group.section,
-                            ),
-                            children: [
-                              for (final service in group.services)
-                                DashboardDrawerSubItem(
-                                  service: service,
-                                  label: dashboardDrawerServiceLabel(service),
+                          child: AppDrawer(
+                            footer: const DrawerAccountFooter(),
+                            isOpen: true,
+                            title: S.current.appTitle,
+                            logo: AppDrawerIcons.resalat(),
+                            searchHint: S.current.dashboardSearchHint,
+                            searchController: _searchController,
+                            scrollController: _scrollController,
+                            onSearchChanged: context
+                                .read<HomeCubit>()
+                                .updateDrawerSearchQuery,
+                            expandedItemId: state.expandedDrawerSection?.name,
+                            selectedItemId: state.selectedDrawerSection.name,
+                            onOpenChanged: (_) =>
+                                context.read<HomeCubit>().closeDrawer(),
+                            onItemSelected: (item) =>
+                                context.read<HomeCubit>().selectDrawerSection(
+                                  (item as DashboardDrawerItem).section,
+                                ),
+                            onSubItemSelected: (item) =>
+                                context.read<HomeCubit>().selectDrawerService(
+                                  (item as DashboardDrawerSubItem).service,
+                                ),
+                            items: [
+                              for (final group in state.drawerGroups)
+                                DashboardDrawerItem(
+                                  section: group.section,
+                                  label: dashboardDrawerSectionLabel(
+                                    group.section,
+                                  ),
+                                  icon: dashboardDrawerSectionIcon(
+                                    group.section,
+                                  ),
+                                  selectedIcon: dashboardDrawerSelectedIcon(
+                                    group.section,
+                                  ),
+                                  children: [
+                                    for (final service in group.services)
+                                      DashboardDrawerSubItem(
+                                        service: service,
+                                        label: dashboardDrawerServiceLabel(
+                                          service,
+                                        ),
+                                      ),
+                                  ],
                                 ),
                             ],
                           ),
-                      ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
+              if (!state.isDrawerOpen)
+                Positioned(
+                  top: 0,
+                  bottom: 0,
+                  right: 0,
+                  width: edgeWidth,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onHorizontalDragStart: _handleEdgeDragStart,
+                    onHorizontalDragUpdate: _handleEdgeDragUpdate,
+                    onHorizontalDragEnd: _handleEdgeDragEnd,
+                    onHorizontalDragCancel: _handleEdgeDragCancel,
+                  ),
+                ),
+            ],
           ),
         );
       },

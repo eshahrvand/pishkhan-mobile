@@ -1915,6 +1915,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Enter your mobile number"),
         "loginTitle":
             MessageLookupByLibrary.simpleMessage("Sign in with national ID"),
+        "logoutConfirmLabel": MessageLookupByLibrary.simpleMessage("Sign out"),
         "logoutConfirmation": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to sign out?"),
         "logoutLabel": MessageLookupByLibrary.simpleMessage("Sign out"),

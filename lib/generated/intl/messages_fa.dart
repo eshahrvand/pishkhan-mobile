@@ -1875,6 +1875,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "loginPhoneHint": MessageLookupByLibrary.simpleMessage(
             "شماره همراه خود را وارد کنید"),
         "loginTitle": MessageLookupByLibrary.simpleMessage("ورود با کد ملی"),
+        "logoutConfirmLabel": MessageLookupByLibrary.simpleMessage("خروج"),
         "logoutConfirmation": MessageLookupByLibrary.simpleMessage(
             "آیا از خروج از حساب کاربری اطمینان دارید؟"),
         "logoutLabel":
