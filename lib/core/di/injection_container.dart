@@ -327,7 +327,7 @@ void configureDependencies({GetIt? container}) {
   );
 
   dependencies.registerLazySingleton(createBankDio);
-  dependencies.registerLazySingleton(CustomerSessionStore.new);
+  dependencies.registerLazySingleton(createCustomerSessionStore);
   dependencies.registerLazySingleton(
     () => createAccessTokenStore(
       customerSessionStore: dependencies<CustomerSessionStore>(),

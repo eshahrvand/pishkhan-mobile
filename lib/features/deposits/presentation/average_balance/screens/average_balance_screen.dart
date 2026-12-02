@@ -125,7 +125,11 @@ class AverageBalanceScreen extends StatelessWidget {
     AverageBalanceState state,
   ) async {
     onCompleted?.call(state.receipt!);
-    await showCertificateReceiptDialog(context, state.receipt!);
+    await showCertificateReceiptDialog(
+      context,
+      state.receipt!,
+      hideIssuanceBody: true,
+    );
     if (context.mounted) {
       context.read<AverageBalanceCubit>().applyReceiptDismissal();
     }

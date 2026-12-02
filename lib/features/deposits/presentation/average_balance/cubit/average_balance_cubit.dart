@@ -395,17 +395,15 @@ class AverageBalanceCubit extends Cubit<AverageBalanceState> {
   }
 
   AverageBalanceRequest _createRequest(String? idempotencyKey) {
+    final location =
+        state.catalog!.invoiceData?.addressLocations[state.address!.id] ??
+        state.catalog!.invoiceData?.fallbackAddressLocation;
     return AverageBalanceRequest(
       depositId: state.deposit!.id,
       depositNumber: state.deposit!.number,
       applicant: state.catalog!.invoiceData?.applicant,
-      province: state
-          .catalog!
-          .invoiceData
-          ?.addressLocations[state.address!.id]
-          ?.province,
-      city:
-          state.catalog!.invoiceData?.addressLocations[state.address!.id]?.city,
+      province: location?.province,
+      city: location?.city,
       englishIdentity: state.language == CertificateLanguage.english
           ? state.catalog!.invoiceData?.englishIdentity
           : null,

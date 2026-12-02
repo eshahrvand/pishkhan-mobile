@@ -187,9 +187,8 @@ void main() {
     expect(c.state.canSubmit, isFalse);
     c.requestDelete(c.state.draft[2].payer);
     c.consumeInteraction();
-    c.applyDeleteConfirmation(false);
     expect(c.state.draft.length, 4);
-    c.applyDeleteConfirmation(true);
+    c.removePayer(c.state.deletingPayer!);
     expect(c.state.draft.length, 3);
     expect(c.state.canSubmit, isTrue);
     expect(c.state.selectedLoan!.payers.length, 4);
@@ -598,7 +597,22 @@ void main() {
       );
       await t.pumpAndSettle();
       await captureLoan(t, 'debit-48487');
+      final beforeDeletion = c.state.draft;
+      await tap(t, S.current.supporterCancel);
+      expect(c.state.draft, beforeDeletion);
+      c.requestDelete(
+        c.state.draft.firstWhere((x) => x.payer.name == 'سامان پارسی').payer,
+      );
+      await t.pumpAndSettle();
+      await t.tapAt(const Offset(8, 80));
+      await t.pumpAndSettle();
+      expect(c.state.draft, beforeDeletion);
+      c.requestDelete(
+        c.state.draft.firstWhere((x) => x.payer.name == 'سامان پارسی').payer,
+      );
+      await t.pumpAndSettle();
       await tap(t, S.current.debitDeleteConfirm);
+      expect(c.state.draft.length, beforeDeletion.length - 1);
       c.updateTermsAcceptance(true);
       await t.pumpAndSettle();
       await captureLoan(t, 'debit-48342');

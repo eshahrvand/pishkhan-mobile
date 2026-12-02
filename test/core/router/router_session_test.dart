@@ -3,6 +3,7 @@ import '../../support/secure_storage_test_driver.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:pishkhan_mobile/core/security/access_token_store.dart';
+import 'package:pishkhan_mobile/core/security/customer_session_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
@@ -66,12 +67,19 @@ void main() {
   test('legacy prototype marker never restores authentication', () async {
     SharedPreferences.setMockInitialValues({
       'prototype.authenticated.v1': true,
+      'auth.customer_session.v1': 'legacy-private-customer-data',
     });
     final remembered = await RouterSession.restore();
     expect(remembered.isAuthenticated, isFalse);
     expect(
       (await SharedPreferences.getInstance()).containsKey(
         'prototype.authenticated.v1',
+      ),
+      isFalse,
+    );
+    expect(
+      (await SharedPreferences.getInstance()).containsKey(
+        'auth.customer_session.v1',
       ),
       isFalse,
     );
@@ -96,32 +104,48 @@ void main() {
   });
 
   test(
-    'Android startup resumes a saved token without a validation API',
+    'Android startup discards saved credentials and requires a fresh login',
     () async {
       final device = SecureStorageTestDriver()..install();
       addTearDown(device.uninstall);
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       await getIt.unregister<AccessTokenStore>();
-      getIt.registerLazySingleton(createAccessTokenStore);
+      getIt.registerLazySingleton(
+        () => createAccessTokenStore(
+          customerSessionStore: getIt<CustomerSessionStore>(),
+        ),
+      );
       final first = await RouterSession.restore();
       addTearDown(first.dispose);
       expect(first.isAuthenticated, isFalse);
       await getIt<AccessTokenStore>().replace('synthetic-final-token');
+      getIt<CustomerSessionStore>().replace(
+        SessionCustomer(
+          firstName: 'Sample',
+          lastName: 'Customer',
+          nationalCode: '0081234562',
+          mobile: '09120000000',
+        ),
+      );
       await first.signIn();
 
+      await getIt.resetLazySingleton<CustomerSessionStore>();
       await getIt.resetLazySingleton<AccessTokenStore>();
       final restarted = await RouterSession.restore();
       addTearDown(restarted.dispose);
-      expect(restarted.isAuthenticated, isTrue);
-      expect(getIt<AccessTokenStore>().accessToken, 'synthetic-final-token');
-      expect(device.methods, ['read', 'write', 'read']);
+      expect(restarted.isAuthenticated, isFalse);
+      expect(getIt<AccessTokenStore>().accessToken, isNull);
+      expect(getIt<CustomerSessionStore>().customer, isNull);
+      expect(device.methods, ['delete', 'write', 'delete']);
 
       await restarted.signOut();
+      await getIt.resetLazySingleton<CustomerSessionStore>();
       await getIt.resetLazySingleton<AccessTokenStore>();
       final afterLogout = await RouterSession.restore();
       addTearDown(afterLogout.dispose);
       expect(afterLogout.isAuthenticated, isFalse);
+      expect(getIt<CustomerSessionStore>().customer, isNull);
       expect(device.values, isEmpty);
     },
   );

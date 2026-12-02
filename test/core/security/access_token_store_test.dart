@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pishkhan_mobile/core/security/access_token_store.dart';
 import 'package:pishkhan_mobile/core/security/customer_session_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/secure_storage_test_driver.dart';
 
@@ -20,6 +21,7 @@ void main() {
   );
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     device = SecureStorageTestDriver()..install();
   });
   tearDown(() {
@@ -27,15 +29,15 @@ void main() {
     device.uninstall();
   });
 
-  test('Android resumes the final token from secure storage', () async {
+  test('Android restart discards the saved token and requires login', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     final first = createAccessTokenStore();
     await first.replace('synthetic-final-token');
 
     final restarted = createAccessTokenStore();
     await restarted.restore();
-    expect(restarted.accessToken, kIsWeb ? isNull : 'synthetic-final-token');
-    expect(device.methods, kIsWeb ? isEmpty : ['write', 'read']);
+    expect(restarted.accessToken, isNull);
+    expect(device.methods, kIsWeb ? isEmpty : ['write', 'delete']);
   });
 
   test('non-Android platforms never read or write persistent tokens', () async {
@@ -79,7 +81,7 @@ void main() {
   }
 
   test('unreadable storage requires login without crashing startup', () async {
-    device.failingMethod = 'read';
+    device.failingMethod = 'delete';
     final store = AccessTokenStore(storage: const FlutterSecureStorage());
     await store.restore();
     expect(store.accessToken, isNull);
@@ -179,10 +181,10 @@ void main() {
       customerSessionStore: customers,
     );
     await store.restore();
-    expect(store.accessToken, 'saved-token');
+    expect(store.accessToken, isNull);
     expect(customers.customer, isNull);
     customers.replace(customer);
-    device.failingMethod = 'read';
+    device.failingMethod = 'delete';
     await store.restore();
     expect(store.accessToken, isNull);
     expect(customers.customer, isNull);
@@ -206,4 +208,30 @@ void main() {
       expect(customers.customer, isNull);
     },
   );
+
+  test('customer and full check-sms data remain in RAM only', () async {
+    final customers = createCustomerSessionStore();
+    final data = CustomerSessionData(
+      customer: SessionCustomerProfile(
+        customerCode: '7000000',
+        firstName: 'Sample',
+        lastName: 'Customer',
+        nationalCode: '0081234562',
+      ),
+      deposits: [SessionDepositDetails(depositNumber: '10.7000000.1')],
+    );
+    final store = createAccessTokenStore(customerSessionStore: customers);
+    await store.replace('synthetic-token');
+    customers.replace(customer, data: data);
+    expect(customers.customer, customer);
+    expect(customers.data, data);
+    expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+
+    final restarted = createAccessTokenStore(customerSessionStore: customers);
+    await restarted.restore();
+    expect(restarted.accessToken, isNull);
+    expect(customers.customer, isNull);
+    expect(customers.data, isNull);
+    expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+  });
 }

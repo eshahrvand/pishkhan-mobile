@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:pishkhan_mobile/core/network/data/network_failure_mapper.dart';
 import 'package:pishkhan_mobile/core/result/failure.dart';
@@ -11,6 +13,14 @@ import '../../domain/repositories/deposit_certificates_repository.dart';
 import '../datasources/invoice_remote_data_source.dart';
 import '../mappers/invoice_request_mapper.dart';
 import '../mappers/invoice_response_mapper.dart';
+import '../models/invoice_dto.dart';
+
+// Owner-approved temporary codes (2026-12-02), pending the bank's city/province
+// catalog. Real supplied location metadata takes precedence over this fallback.
+const _temporaryInvoiceLocation = InvoiceAddressLocation(
+  province: '1',
+  city: '1',
+);
 
 class RemoteDepositCertificatesRepository
     implements DepositCertificatesRepository {
@@ -66,7 +76,14 @@ class RemoteDepositCertificatesRepository
                   mobile: customer.mobile,
                 ),
                 englishIdentity: initialData?.englishIdentity,
-                addressLocations: initialData?.addressLocations ?? const {},
+                fallbackAddressLocation:
+                    initialData?.fallbackAddressLocation ??
+                    _temporaryInvoiceLocation,
+                addressLocations: {
+                  for (final (index, _) in customer.addresses.indexed)
+                    'session-address-$index': _temporaryInvoiceLocation,
+                  ...?initialData?.addressLocations,
+                },
               ),
       ),
     );
@@ -82,7 +99,8 @@ class RemoteDepositCertificatesRepository
     }
     final customer = tokens.customerSessionStore.customer;
     // These are missing initial-service values, not repeated form validation.
-    // Never invent location IDs or English identity to make a live POST succeed.
+    // Geography currently uses the owner's temporary fallback above; English
+    // identity still requires real supplied data.
     if (customer == null ||
         request.applicant == null ||
         request.applicant!.nationalCode != customer.nationalCode ||
@@ -93,11 +111,12 @@ class RemoteDepositCertificatesRepository
       return const Err(DataFailure('invoice.data_unavailable'));
     }
     try {
-      final response = await remote.submitInvoice(
-        mapInvoiceRequest(request),
-        token,
-      );
-      return mapInvoiceReceipt(response);
+      final raw = await remote.submitInvoice(mapInvoiceRequest(request), token);
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) {
+        return const Err(DataFailure('invoice.invalid_response'));
+      }
+      return mapInvoiceReceipt(InvoiceResponseDto.fromJson(decoded));
     } on FormatException {
       return const Err(DataFailure('invoice.invalid_response'));
     } on TypeError {

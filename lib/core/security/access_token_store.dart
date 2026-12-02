@@ -4,8 +4,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'customer_session_store.dart';
 
-/// Android persists only the final login token. Other platforms use memory.
-/// Restoring a token does not verify its validity with the bank.
+/// Android securely stores the active token; other platforms use memory.
+/// A fresh launch requires login because applicant data is memory-only.
 class AccessTokenStore {
   AccessTokenStore({this.storage, CustomerSessionStore? customerSessionStore})
     : customerSessionStore = customerSessionStore ?? CustomerSessionStore();
@@ -19,15 +19,11 @@ class AccessTokenStore {
 
   Future<void> restore() async {
     _accessToken = null;
-    // Persisted tokens contain no customer profile. Never reuse an earlier one.
     customerSessionStore.clear();
     try {
-      final token = await storage?.read(key: _tokenKey);
-      if (token != null && token.trim().isNotEmpty) {
-        _accessToken = token;
-      }
+      await storage?.delete(key: _tokenKey);
     } on PlatformException {
-      // Unreadable device storage requires login, never a fabricated session.
+      // Startup stays signed out even when an obsolete token cannot be deleted.
     }
   }
 

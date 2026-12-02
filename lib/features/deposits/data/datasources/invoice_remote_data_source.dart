@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 
 import '../models/invoice_dto.dart';
@@ -11,7 +11,12 @@ abstract class InvoiceRemoteDataSource {
       _InvoiceRemoteDataSource;
 
   @POST('/v2/request/invoice')
-  Future<InvoiceResponseDto> submitInvoice(
+  @Headers({
+    'Accept': 'application/json, text/plain, */*',
+    'thirdparty': 'PWA',
+  })
+  @DioResponseType(ResponseType.plain)
+  Future<String> submitInvoice(
     @Body() InvoiceRequestDto request,
     @Header('token') String token,
   );

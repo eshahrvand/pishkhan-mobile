@@ -152,7 +152,7 @@ class _ContinuousSupportScreenState extends State<ContinuousSupportScreen> {
                                             CrossAxisAlignment.stretch,
                                         children: [
                                           AppStepper(
-                                            currentStep: state.step.index + 1,
+                                            currentStep: state.stepNumber,
                                             totalSteps: 3,
                                             title: continuousStepTitle(
                                               state.step,

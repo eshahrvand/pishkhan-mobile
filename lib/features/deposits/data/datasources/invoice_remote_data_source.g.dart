@@ -21,18 +21,24 @@ class _InvoiceRemoteDataSource implements InvoiceRemoteDataSource {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<InvoiceResponseDto> submitInvoice(
-    InvoiceRequestDto request,
-    String token,
-  ) async {
+  Future<String> submitInvoice(InvoiceRequestDto request, String token) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{r'token': token};
+    final _headers = <String, dynamic>{
+      r'Accept': 'application/json, text/plain, */*',
+      r'thirdparty': 'PWA',
+      r'token': token,
+    };
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(request.toJson());
-    final _options = _setStreamType<InvoiceResponseDto>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
+    final _options = _setStreamType<String>(
+      Options(
+            method: 'POST',
+            headers: _headers,
+            extra: _extra,
+            responseType: ResponseType.plain,
+          )
           .compose(
             _dio.options,
             '/v2/request/invoice',
@@ -41,10 +47,10 @@ class _InvoiceRemoteDataSource implements InvoiceRemoteDataSource {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late InvoiceResponseDto _value;
+    final _result = await _dio.fetch<String>(_options);
+    late String _value;
     try {
-      _value = InvoiceResponseDto.fromJson(_result.data!);
+      _value = _result.data!;
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

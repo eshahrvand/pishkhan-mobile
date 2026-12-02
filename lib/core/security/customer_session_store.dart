@@ -1,5 +1,9 @@
 import 'package:equatable/equatable.dart';
 
+import 'customer_session_data.dart';
+
+export 'customer_session_data.dart';
+
 /// Validated login identity for the current process; never persisted with tokens.
 class SessionCustomer extends Equatable {
   SessionCustomer({
@@ -55,17 +59,23 @@ class SessionAddress extends Equatable {
   List<Object?> get props => [detail, postalCode, phoneNumber, city, province];
 }
 
-/// One shared owner for customer data belonging to the active login token.
+/// One memory-only owner for customer data belonging to the active login token.
 class CustomerSessionStore {
   SessionCustomer? _customer;
+  CustomerSessionData? _data;
 
   SessionCustomer? get customer => _customer;
+  CustomerSessionData? get data => _data;
 
-  void replace(SessionCustomer customer) {
+  void replace(SessionCustomer customer, {CustomerSessionData? data}) {
     _customer = customer;
+    _data = data;
   }
 
   void clear() {
     _customer = null;
+    _data = null;
   }
 }
+
+CustomerSessionStore createCustomerSessionStore() => CustomerSessionStore();

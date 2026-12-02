@@ -256,14 +256,23 @@ local resource/modal consumers were preserved. See the command and final checks
 in [the follow-up report](../cards/virtual-card-request.md#listener-composition-follow-up-verification).
 
 
-## Memory-only invoice applicant data (2026-12-01)
+## Memory-only invoice applicant data (owner clarification, 2026-12-02)
 
-Validated OTP success retains the returned first/last name and national code plus
-the challenge mobile in the token owner's `CustomerSessionStore`, after secure
-token writing succeeds. Invoice Data reads that same owner to prefill its body;
-no new login/UI controls are introduced. No new PII is persisted. Successful
-credential replacement/deletion and token-only restore clear the profile; failed
-storage transitions retain the previous token/profile pair. This does not decode
-login deposit items or invent a profile/bootstrap request: their real schemas
-remain required. Token-only app resume therefore has no restored applicant until
-initial profile data is retrieved through a supplied contract or fresh login.
+Validated OTP success retains the mapped customer, accounts, addresses and full
+check-sms data in the token owner's `CustomerSessionStore` only in RAM. Invoice
+Data reads that same owner; the existing account/address bottom sheets remain.
+No customer PII is written to SharedPreferences or restored from disk.
+
+The owner selected a fresh login after app restart. Startup discards the saved
+Android token and clears in-memory customer data before routing to login. It
+also removes the legacy `auth.customer_session.v1` preference left by the
+uncommitted persistence implementation; a failed removal is reported rather
+than treated as successful cleanup. Android's active token still uses the
+existing secure-storage write/delete safeguards. Failed secure transitions
+retain their previous in-memory token/profile pair. After a successful write,
+the RAM-only profile replacement is synchronous and cannot fail on preference IO.
+
+Owner-approved temporary invoice geography remains province `1` and city `1`
+until the bank team supplies the actual location catalog. Data owns this fallback;
+explicit supplied location metadata takes precedence. English identity/passport
+values still require real service data and are never fabricated.

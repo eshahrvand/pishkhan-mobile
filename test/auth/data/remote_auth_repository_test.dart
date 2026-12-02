@@ -395,7 +395,8 @@ void main() {
       );
       final restarted = AccessTokenStore(storage: const FlutterSecureStorage());
       await restarted.restore();
-      expect(restarted.accessToken, 'synthetic-final-token');
+      expect(restarted.accessToken, isNull);
+      expect(restarted.customerSessionStore.customer, isNull);
     },
   );
 

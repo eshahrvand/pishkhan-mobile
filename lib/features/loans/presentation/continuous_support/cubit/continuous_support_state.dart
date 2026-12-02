@@ -26,6 +26,7 @@ abstract class ContinuousSupportState with _$ContinuousSupportState {
     @Default(RequestStatus.initial) RequestStatus submissionStatus,
     ContinuousCatalog? catalog,
     @Default(ContinuousStep.identity) ContinuousStep step,
+    @Default(1) int stepNumber,
     CreditDeposit? source,
     @Default(ContinuousRecipientKind.ordinary)
     ContinuousRecipientKind recipientKind,
@@ -57,6 +58,7 @@ abstract class ContinuousSupportState with _$ContinuousSupportState {
     @Default('') String startTimeInput,
     int? startMinutes,
     ContinuousSchedule? schedule,
+    @Default(false) bool isScheduleValid,
     @Default(false) bool isScheduleError,
     @Default('') String dateDraftInput,
     DateTime? dateDraft,

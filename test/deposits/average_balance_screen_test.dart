@@ -10,7 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pishkhan_mobile/core/flow/service_registry.dart';
 import 'package:pishkhan_mobile/features/deposits/deposits.dart';
 import 'package:pishkhan_mobile/features/deposits/presentation/average_balance/cubit/average_balance_cubit.dart';
+import 'package:pishkhan_mobile/features/deposits/presentation/average_balance/widgets/average_balance_turnover_field.dart';
 import 'package:pishkhan_mobile/shared/widgets/app_invoice.dart';
+import 'package:pishkhan_mobile/shared/widgets/app_service_result_sheet.dart';
 
 import 'certificate_test_support.dart';
 
@@ -101,10 +103,17 @@ void main() {
       await tester.tap(find.text('10.1234567.1').last);
       await tester.pumpAndSettle();
       expect(find.byType(AppSelect<CertificateLanguage>), findsOneWidget);
+      final turnoverTopBefore = tester
+          .getTopLeft(find.byType(AverageBalanceTurnoverField))
+          .dy;
       completeInvoiceInputs(cubit);
       cubit.selectLanguage(CertificateLanguage.english);
       cubit.selectTurnover(StatementTurnover.depositsAndWithdrawals);
       await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.byType(AverageBalanceTurnoverField)).dy,
+        turnoverTopBefore,
+      );
       final next = find.byWidgetPredicate(
         (w) => w is AppButton && w.label == 'مرحله بعد',
       );
@@ -125,7 +134,17 @@ void main() {
       await tester.tap(find.text('تایید و ثبت درخواست'));
       await tester.pumpAndSettle();
       expect(receipt!.isMock, isTrue);
-      expect(find.textContaining('گواهی صادر نشده'), findsOneWidget);
+      expect(find.byType(AppServiceResultSheet), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text(S.current.loanDeferralSuccess)).textAlign,
+        TextAlign.center,
+      );
+      expect(
+        tester
+            .widget<Text>(find.textContaining('گواهی صادر نشده'))
+            .textAlign,
+        TextAlign.start,
+      );
     },
   );
   testWidgets('empty accounts stay inside the original deposit bottom sheet', (

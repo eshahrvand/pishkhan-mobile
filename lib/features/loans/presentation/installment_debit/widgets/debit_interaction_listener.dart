@@ -33,7 +33,7 @@ class DebitInteractionListener
     }
     switch (state.effect!) {
       case DebitEffect.deletePayer:
-        final result = await showAppServiceSheet<bool>(
+        await showAppServiceSheet<void>(
           context,
           AppDecisionSheet(
             title: S.current.debitDeleteTitle,
@@ -43,13 +43,12 @@ class DebitInteractionListener
             ),
             confirmLabel: S.current.debitDeleteConfirm,
             cancelLabel: S.current.supporterCancel,
-            onConfirm: () =>
-                Navigator.of(context, rootNavigator: true).pop(true),
+            onConfirm: () {
+              cubit.removePayer(state.deletingPayer!);
+              Navigator.of(context, rootNavigator: true).pop();
+            },
           ),
         );
-        if (context.mounted) {
-          cubit.applyDeleteConfirmation(result);
-        }
       case DebitEffect.discard:
         final result = await showFlowExitSheet(context);
         if (context.mounted) {

@@ -109,24 +109,22 @@ class InstallmentDebitCubit extends Cubit<InstallmentDebitState> {
     emit(state.copyWith(deletingPayer: payer, effect: DebitEffect.deletePayer));
   }
 
-  void applyDeleteConfirmation(bool? confirmed) {
-    if (confirmed == true) {
-      final draft = debitPayerViews(
-        state.selectedLoan!,
-        draft: state.draft
-            .where((row) => row.payer != state.deletingPayer)
-            .map((row) => row.payer)
-            .toList(),
-      );
-      final changed = debitPriorityChanged(state.selectedLoan!, draft);
-      emit(
-        state.copyWith(
-          draft: draft,
-          hasPriorityChanges: changed,
-          canSubmit: _canSubmitPriority(changed, state.termsAccepted),
-        ),
-      );
-    }
+  void removePayer(DebitPayer payer) {
+    final draft = debitPayerViews(
+      state.selectedLoan!,
+      draft: state.draft
+          .where((row) => row.payer != payer)
+          .map((row) => row.payer)
+          .toList(),
+    );
+    final changed = debitPriorityChanged(state.selectedLoan!, draft);
+    emit(
+      state.copyWith(
+        draft: draft,
+        hasPriorityChanges: changed,
+        canSubmit: _canSubmitPriority(changed, state.termsAccepted),
+      ),
+    );
   }
 
   void requestAdd() {

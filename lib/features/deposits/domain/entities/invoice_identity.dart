@@ -5,16 +5,23 @@ class InvoiceInitialData extends Equatable {
   InvoiceInitialData({
     required this.applicant,
     this.englishIdentity,
+    this.fallbackAddressLocation,
     Map<String, InvoiceAddressLocation> addressLocations = const {},
   }) : addressLocations = Map.unmodifiable(addressLocations);
 
   final InvoiceApplicant applicant;
   final InvoiceEnglishIdentity? englishIdentity;
+  final InvoiceAddressLocation? fallbackAddressLocation;
   final Map<String, InvoiceAddressLocation> addressLocations;
   @override
   bool get stringify => false;
   @override
-  List<Object?> get props => [applicant, englishIdentity, addressLocations];
+  List<Object?> get props => [
+    applicant,
+    englishIdentity,
+    addressLocations,
+    fallbackAddressLocation,
+  ];
 }
 
 class InvoiceAddressLocation extends Equatable {

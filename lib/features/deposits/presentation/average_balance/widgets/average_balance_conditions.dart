@@ -78,15 +78,13 @@ class AverageBalanceConditions extends StatelessWidget {
                             .selectLanguage,
                       ),
                       const SizedBox(height: 20),
-                      if (state.turnover == null) ...[
-                        AverageBalanceTurnoverField(
-                          value: state.turnover,
-                          onChanged: context
-                              .read<AverageBalanceCubit>()
-                              .selectTurnover,
-                        ),
-                        const SizedBox(height: 20),
-                      ],
+                      AverageBalanceTurnoverField(
+                        value: state.turnover,
+                        onChanged: context
+                            .read<AverageBalanceCubit>()
+                            .selectTurnover,
+                      ),
+                      const SizedBox(height: 20),
                       BlocBuilder<AverageBalanceCubit, AverageBalanceState>(
                         buildWhen: (previous, current) =>
                             previous.fromDate != current.fromDate ||
@@ -124,13 +122,6 @@ class AverageBalanceConditions extends StatelessWidget {
                         },
                       ),
                       if (state.turnover != null) ...[
-                        const SizedBox(height: 20),
-                        AverageBalanceTurnoverField(
-                          value: state.turnover,
-                          onChanged: context
-                              .read<AverageBalanceCubit>()
-                              .selectTurnover,
-                        ),
                         const SizedBox(height: 12),
                         Row(
                           children: [

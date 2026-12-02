@@ -69,8 +69,9 @@ class RemoteAuthRepository implements AuthRepository {
           challenge,
           result.data,
         );
+        final sessionData = mapLoginSessionData(response);
         await tokens.replace(response.token!);
-        tokens.customerSessionStore.replace(customer);
+        tokens.customerSessionStore.replace(customer, data: sessionData);
       }
       return result;
     } catch (error) {

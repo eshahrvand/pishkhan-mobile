@@ -48,10 +48,12 @@ class InvoiceBankAdapter implements HttpClientAdapter {
       throw DioException(requestOptions: options, type: error!);
     }
     return ResponseBody.fromString(
-      jsonEncode(body),
+      body is String ? body as String : jsonEncode(body),
       status,
       headers: {
-        Headers.contentTypeHeader: ['application/json'],
+        Headers.contentTypeHeader: [
+          body is String ? 'text/html' : 'application/json',
+        ],
       },
     );
   }
@@ -180,6 +182,9 @@ void main() {
       );
       expect(options.method, 'POST');
       expect(options.headers['token'], 'session-token');
+      expect(options.headers['thirdparty'], 'PWA');
+      expect(options.headers['Accept'], 'application/json, text/plain, */*');
+      expect(options.contentType, 'application/json');
       expect(options.data, {
         'deposits': [
           {'depositNumber': '10.7654321.1'},
@@ -420,6 +425,18 @@ void main() {
     },
   );
 
+  test(
+    'non-JSON response becomes invoice.invalid_response without crash',
+    () async {
+      adapter.body = '<html>Bad Gateway</html>';
+      expect(
+        await submit(invoiceRequest()),
+        invoiceFailure('invoice.invalid_response'),
+      );
+      expect(adapter.requests, hasLength(1));
+    },
+  );
+
   test('catalog stays local and does not require a bank session', () async {
     await tokens.clear();
     expect(
@@ -432,4 +449,37 @@ void main() {
     );
     expect(adapter.requests, isEmpty);
   });
+
+  test(
+    'supplied geography overrides the approved temporary fallback',
+    () async {
+      final withLocations = RemoteDepositCertificatesRepository(
+        InvoiceRemoteDataSource(dio),
+        tokens,
+        CertificateCatalog(
+          deposits: const [],
+          addresses: const [],
+          invoiceData: InvoiceInitialData(
+            applicant: invoiceTestCatalog.invoiceData!.applicant,
+            addressLocations: const {
+              'session-address-0': InvoiceAddressLocation(
+                province: '3',
+                city: '18',
+              ),
+            },
+          ),
+        ),
+      );
+      final result = await withLocations.load() as Success<CertificateCatalog>;
+      expect(
+        result.data.invoiceData!.addressLocations['session-address-0'],
+        const InvoiceAddressLocation(province: '3', city: '18'),
+      );
+      expect(
+        result.data.invoiceData!.fallbackAddressLocation,
+        const InvoiceAddressLocation(province: '1', city: '1'),
+      );
+      expect(adapter.requests, isEmpty);
+    },
+  );
 }

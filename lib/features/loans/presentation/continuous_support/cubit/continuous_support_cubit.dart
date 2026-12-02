@@ -201,23 +201,25 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
     SupporterTransferMode mode,
     int? amount,
     int? months,
-    ContinuousSchedule? schedule,
-    DateTime bankTime,
+    bool scheduleValid,
   ) =>
       (mode == SupporterTransferMode.all || amount != null && months != null) &&
-      continuousScheduleValid(schedule, bankTime);
+      scheduleValid;
+
+  bool _hasScheduleError(ContinuousSchedule? schedule, bool valid) =>
+      schedule != null && !valid;
   void continueStep() {
     switch (state.step) {
       case ContinuousStep.identity:
         emit(
           state.copyWith(
             step: ContinuousStep.schedule,
+            stepNumber: 2,
             canContinue: _canSchedule(
               state.mode,
               state.amountRial,
               state.months,
-              state.schedule,
-              state.catalog!.bankTime,
+              state.isScheduleValid,
             ),
           ),
         );
@@ -225,6 +227,7 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
         emit(
           state.copyWith(
             step: ContinuousStep.review,
+            stepNumber: 3,
             termsAccepted: false,
             canSubmit: false,
           ),
@@ -242,8 +245,7 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
           mode,
           state.amountRial,
           state.months,
-          state.schedule,
-          state.catalog!.bankTime,
+          state.isScheduleValid,
         ),
       ),
     );
@@ -267,8 +269,7 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
           state.mode,
           valid ? parsed : null,
           state.months,
-          state.schedule,
-          state.catalog!.bankTime,
+          state.isScheduleValid,
         ),
       ),
     );
@@ -291,15 +292,11 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
           state.mode,
           state.amountRial,
           valid ? parsed : null,
-          state.schedule,
-          state.catalog!.bankTime,
+          state.isScheduleValid,
         ),
       ),
     );
   }
-
-  bool _hasScheduleError(ContinuousSchedule? schedule, DateTime bankTime) =>
-      schedule != null && !continuousScheduleValid(schedule, bankTime);
 
   void updateInterval(String input) {
     final value = normalizeBankInputDigits(input);
@@ -315,19 +312,23 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
       interval: valid ? parsed : null,
       count: state.count,
     );
+    final scheduleValid = continuousScheduleValid(
+      schedule,
+      state.catalog!.bankTime,
+    );
     emit(
       state.copyWith(
         intervalInput: value,
         intervalDays: valid ? parsed : null,
         isIntervalError: value.isNotEmpty && !valid,
         schedule: schedule,
-        isScheduleError: _hasScheduleError(schedule, state.catalog!.bankTime),
+        isScheduleValid: scheduleValid,
+        isScheduleError: _hasScheduleError(schedule, scheduleValid),
         canContinue: _canSchedule(
           state.mode,
           state.amountRial,
           state.months,
-          schedule,
-          state.catalog!.bankTime,
+          scheduleValid,
         ),
       ),
     );
@@ -347,19 +348,23 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
       interval: state.intervalDays,
       count: valid ? parsed : null,
     );
+    final scheduleValid = continuousScheduleValid(
+      schedule,
+      state.catalog!.bankTime,
+    );
     emit(
       state.copyWith(
         countInput: value,
         count: valid ? parsed : null,
         isCountError: value.isNotEmpty && !valid,
         schedule: schedule,
-        isScheduleError: _hasScheduleError(schedule, state.catalog!.bankTime),
+        isScheduleValid: scheduleValid,
+        isScheduleError: _hasScheduleError(schedule, scheduleValid),
         canContinue: _canSchedule(
           state.mode,
           state.amountRial,
           state.months,
-          schedule,
-          state.catalog!.bankTime,
+          scheduleValid,
         ),
       ),
     );
@@ -400,18 +405,22 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
       interval: state.intervalDays,
       count: state.count,
     );
+    final scheduleValid = continuousScheduleValid(
+      schedule,
+      state.catalog!.bankTime,
+    );
     emit(
       state.copyWith(
         startDateInput: state.dateDraftInput,
         startDate: state.dateDraft!,
         schedule: schedule,
-        isScheduleError: _hasScheduleError(schedule, state.catalog!.bankTime),
+        isScheduleValid: scheduleValid,
+        isScheduleError: _hasScheduleError(schedule, scheduleValid),
         canContinue: _canSchedule(
           state.mode,
           state.amountRial,
           state.months,
-          schedule,
-          state.catalog!.bankTime,
+          scheduleValid,
         ),
         effect: ContinuousEffect.closePicker,
       ),
@@ -450,18 +459,22 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
       interval: state.intervalDays,
       count: state.count,
     );
+    final scheduleValid = continuousScheduleValid(
+      schedule,
+      state.catalog!.bankTime,
+    );
     emit(
       state.copyWith(
         startTimeInput: state.timeDraftInput,
         startMinutes: state.timeDraftMinutes!,
         schedule: schedule,
-        isScheduleError: _hasScheduleError(schedule, state.catalog!.bankTime),
+        isScheduleValid: scheduleValid,
+        isScheduleError: _hasScheduleError(schedule, scheduleValid),
         canContinue: _canSchedule(
           state.mode,
           state.amountRial,
           state.months,
-          schedule,
-          state.catalog!.bankTime,
+          scheduleValid,
         ),
         effect: ContinuousEffect.closePicker,
       ),
@@ -524,6 +537,7 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
               failure: failure,
               message: getRequestErrorMessage(failure),
               step: ContinuousStep.identity,
+              stepNumber: 1,
               inquiry: null,
               recipient: null,
               canContinue: false,
@@ -585,6 +599,7 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
         emit(
           state.copyWith(
             step: ContinuousStep.identity,
+            stepNumber: 1,
             canContinue: _canIdentity(state.source, state.recipient),
           ),
         );
@@ -592,12 +607,12 @@ class ContinuousSupportCubit extends Cubit<ContinuousSupportState> {
         emit(
           state.copyWith(
             step: ContinuousStep.schedule,
+            stepNumber: 2,
             canContinue: _canSchedule(
               state.mode,
               state.amountRial,
               state.months,
-              state.schedule,
-              state.catalog!.bankTime,
+              state.isScheduleValid,
             ),
           ),
         );

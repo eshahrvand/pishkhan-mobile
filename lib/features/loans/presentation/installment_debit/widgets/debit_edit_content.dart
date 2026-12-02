@@ -91,17 +91,22 @@ class DebitEditContent extends StatelessWidget {
                   dragHandle: state.draft[index].canMove
                       ? ReorderableDragStartListener(
                           index: index,
-                          child: Semantics(
-                            label: S.current.debitDragHandle,
-                            child: const SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: Center(
-                                child: AvpImage(
-                                  image:
-                                      '${AppConstants.baseImage}installment_drag.svg',
-                                  width: 14.2083,
-                                  height: 9.625,
+                          // Keep the existing handle area draggable while its
+                          // asynchronous SVG is still showing an empty placeholder.
+                          child: ColoredBox(
+                            color: Colors.transparent,
+                            child: Semantics(
+                              label: S.current.debitDragHandle,
+                              child: const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: Center(
+                                  child: AvpImage(
+                                    image:
+                                        '${AppConstants.baseImage}installment_drag.svg',
+                                    width: 14.2083,
+                                    height: 9.625,
+                                  ),
                                 ),
                               ),
                             ),

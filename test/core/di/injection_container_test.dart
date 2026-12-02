@@ -52,6 +52,7 @@ import 'package:pishkhan_mobile/features/deposits/presentation/average_balance/c
 import 'package:pishkhan_mobile/features/deposits/presentation/financial_certificate/cubit/financial_certificate_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
 import 'package:pishkhan_mobile/features/dashboard/data/repositories/mock_dashboard_repositories.dart';
 import 'package:pishkhan_mobile/features/dashboard/domain/repositories/dashboard_repositories.dart';
@@ -62,6 +63,7 @@ void main() {
   late GetIt container;
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     container = GetIt.asNewInstance();
     configureDependencies(container: container);
     configureDependencies();
