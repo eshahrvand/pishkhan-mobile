@@ -132,6 +132,8 @@
   "dashboardIdentityServices": "اطلاعات فردی",
   "dashboardRequestServices": "درخواست‌های من",
   "dashboardAllServices": "همه خدمات",
+  "dashboardPasswordServices": "خدمات رمز",
+  "dashboardOtherRequests": "سایر درخواست‌ها",
   "dashboardViewAll": "مشاهده همه",
   "dashboardEdit": "ویرایش",
   "dashboardAddFavorites": "افزودن خدمات منتخب",

@@ -1,5 +1,6 @@
 import 'package:pishkhan_mobile/generated/l10n.dart';
 export 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/cards_tab.dart';
+export 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/dashboard_all_services_screen.dart';
 export 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/deposits_tab.dart';
 export 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/loans_tab.dart';
 export 'package:pishkhan_mobile/features/dashboard/presentation/home/widgets/dashboard_cards_carousel.dart';

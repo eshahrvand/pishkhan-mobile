@@ -106,7 +106,7 @@ void main() {
       'every category collapses independently in ${browse ? 'browse' : 'favorites'} mode',
       () {
         final cubit = create();
-        if (browse) cubit.requestAllServices();
+        if (browse) cubit.openServicesCatalogue();
         for (final category in DashboardCategory.values) {
           expect(
             cubit.state.servicePickerGroups

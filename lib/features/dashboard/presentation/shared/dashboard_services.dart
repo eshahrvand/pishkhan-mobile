@@ -231,6 +231,81 @@ enum DashboardService {
     _ => '${AppConstants.baseImage}dashboard_catalog_more.svg',
   };
 
+  String allServicesLabel() => switch (this) {
+    password => S.current.dashboardPasswordServices,
+    consolidation => S.current.depositCreditTitle,
+    _ => catalogLabel(),
+  };
+
+  String get allServicesAsset => switch (this) {
+    mobileBank => '${AppConstants.baseImage}dashboard_all_mobile.svg',
+    internetBank => '${AppConstants.baseImage}dashboard_all_internet.svg',
+    phoneBank => '${AppConstants.baseImage}dashboard_all_phone.svg',
+    cardsList => '${AppConstants.baseImage}dashboard_all_cards.svg',
+    issue => '${AppConstants.baseImage}dashboard_all_issue_card.svg',
+    virtualCard => '${AppConstants.baseImage}dashboard_all_virtual_card.svg',
+    password ||
+    forgotPassword ||
+    changePassword ||
+    mobileBankPasswordRecovery ||
+    mobileBankPasswordGuide ||
+    mobileBankDeactivation =>
+      '${AppConstants.baseImage}dashboard_all_password.svg',
+    cardDeposit ||
+    walletDeposit => '${AppConstants.baseImage}dashboard_all_card_deposit.svg',
+    expiredGift => '${AppConstants.baseImage}dashboard_all_expired_gift.svg',
+    block => '${AppConstants.baseImage}dashboard_fixed_block.svg',
+    unblockCard => '${AppConstants.baseImage}dashboard_all_unblock_card.svg',
+    issueCheque => '${AppConstants.baseImage}dashboard_all_issue_cheque.svg',
+    clearCheque => '${AppConstants.baseImage}dashboard_all_clear_cheque.svg',
+    cancelCheque => '${AppConstants.baseImage}dashboard_all_cancel_cheque.svg',
+    localTransfer || mobileBankTransferLimits =>
+      '${AppConstants.baseImage}dashboard_all_local_transfer.svg',
+    myLoans ||
+    requestLoan => '${AppConstants.baseImage}dashboard_all_loans.svg',
+    introduce => '${AppConstants.baseImage}dashboard_all_supporter.svg',
+    continuousSupport =>
+      '${AppConstants.baseImage}dashboard_all_continuous_support.svg',
+    estimate => '${AppConstants.baseImage}dashboard_all_estimate.svg',
+    consolidation =>
+      '${AppConstants.baseImage}dashboard_all_deposit_credit.svg',
+    loanDeposit =>
+      '${AppConstants.baseImage}dashboard_all_installment_deposit.svg',
+    correctInstallments =>
+      '${AppConstants.baseImage}dashboard_all_installment_correction.svg',
+    deferLoan => '${AppConstants.baseImage}dashboard_all_deferral.svg',
+    loanReport ||
+    guaranteeDocuments ||
+    continuousSupportReports ||
+    walletHistory => '${AppConstants.baseImage}dashboard_all_reports.svg',
+    depositsList => '${AppConstants.baseImage}dashboard_all_deposits.svg',
+    openCurrent => '${AppConstants.baseImage}dashboard_all_open_deposit.svg',
+    statement => '${AppConstants.baseImage}dashboard_all_statement.svg',
+    certificate => '${AppConstants.baseImage}dashboard_all_certificate.svg',
+    agent => '${AppConstants.baseImage}dashboard_all_representative.svg',
+    agentSettings =>
+      '${AppConstants.baseImage}dashboard_all_representation_settings.svg',
+    sms => '${AppConstants.baseImage}dashboard_all_sms.svg',
+    closeExtras => '${AppConstants.baseImage}dashboard_all_close_deposit.svg',
+    depositMandate =>
+      '${AppConstants.baseImage}dashboard_all_deposit_mandate.svg',
+    blockDeposit => '${AppConstants.baseImage}dashboard_all_block_deposit.svg',
+    unblockDeposit =>
+      '${AppConstants.baseImage}dashboard_all_unblock_deposit.svg',
+    walletInfo => '${AppConstants.baseImage}dashboard_all_wallet.svg',
+    walletCharge => '${AppConstants.baseImage}dashboard_all_wallet_charge.svg',
+    walletWithdraw =>
+      '${AppConstants.baseImage}dashboard_all_wallet_withdraw.svg',
+    walletTransfer =>
+      '${AppConstants.baseImage}dashboard_all_wallet_transfer.svg',
+    changePhone => '${AppConstants.baseImage}dashboard_all_change_phone.svg',
+    addresses => '${AppConstants.baseImage}dashboard_all_addresses.svg',
+    changeIdentity => '${AppConstants.baseImage}dashboard_all_identity.svg',
+    jobInformation => '${AppConstants.baseImage}dashboard_all_occupation.svg',
+    requests => '${AppConstants.baseImage}dashboard_all_requests.svg',
+    assistant => catalogAsset,
+  };
+
   String get optionAsset => switch (this) {
     mobileBank => '${AppConstants.baseImage}dashboard_sheet_modern_mobile.svg',
     internetBank =>
@@ -390,6 +465,36 @@ enum DashboardCategory {
     wallet => DashboardService.wallets,
     identity => DashboardService.identities,
     requests => DashboardService.requestServices,
+  };
+
+  List<DashboardService> get catalogueServices => switch (this) {
+    cards => const [
+      DashboardService.cardsList,
+      DashboardService.issue,
+      DashboardService.password,
+      DashboardService.virtualCard,
+      DashboardService.cardDeposit,
+      DashboardService.expiredGift,
+      DashboardService.block,
+      DashboardService.unblockCard,
+      DashboardService.forgotPassword,
+      DashboardService.changePassword,
+    ],
+    loans => const [
+      DashboardService.myLoans,
+      DashboardService.estimate,
+      DashboardService.introduce,
+      DashboardService.continuousSupport,
+      DashboardService.consolidation,
+      DashboardService.loanDeposit,
+      DashboardService.correctInstallments,
+      DashboardService.deferLoan,
+      DashboardService.loanReport,
+      DashboardService.guaranteeDocuments,
+      DashboardService.continuousSupportReports,
+      DashboardService.requestLoan,
+    ],
+    _ => services,
   };
 
   String get asset => switch (this) {

@@ -206,19 +206,18 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void requestAllServices() {
+    emit(state.copyWith(effect: const HomeAllServicesRequested()));
+  }
+
+  void openServicesCatalogue() {
     emit(
       state.copyWith(
         servicePickerMode: DashboardServicesMode.browse,
-        servicePickerQuery: '',
         servicePickerGroups: _filterServicePickerGroups(
           '',
           const {},
           DashboardServicesMode.browse,
         ),
-        servicePickerCollapsedCategories: const {},
-        isServicePickerSearching: false,
-        pickedService: null,
-        effect: const HomeAllServicesRequested(),
       ),
     );
   }
@@ -313,7 +312,10 @@ class HomeCubit extends Cubit<HomeState> {
           DashboardServiceGroup(
             category: category,
             choices: [
-              for (final service in category.services)
+              for (final service
+                  in mode == DashboardServicesMode.browse
+                      ? category.catalogueServices
+                      : category.services)
                 if (_normalizeServicePickerQuery(
                   servicePickerLabels[service] ?? service.id,
                 ).contains(normalized))

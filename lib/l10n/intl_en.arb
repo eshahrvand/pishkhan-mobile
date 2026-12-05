@@ -125,6 +125,8 @@
   "dashboardIdentityServices": "Personal information",
   "dashboardRequestServices": "My requests",
   "dashboardAllServices": "All services",
+  "dashboardPasswordServices": "Password services",
+  "dashboardOtherRequests": "Other requests",
   "dashboardViewAll": "View all",
   "dashboardEdit": "Edit",
   "dashboardAddFavorites": "Add favorite services",

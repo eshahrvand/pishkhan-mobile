@@ -125,6 +125,8 @@
   "dashboardIdentityServices": "المعلومات الشخصية",
   "dashboardRequestServices": "طلباتي",
   "dashboardAllServices": "جميع الخدمات",
+  "dashboardPasswordServices": "خدمات كلمات المرور",
+  "dashboardOtherRequests": "طلبات أخرى",
   "dashboardViewAll": "عرض الكل",
   "dashboardEdit": "تعديل",
   "dashboardAddFavorites": "إضافة خدمات مفضلة",

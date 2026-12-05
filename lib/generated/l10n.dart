@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -18,8 +19,10 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
@@ -41,8 +44,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -72,22 +77,12 @@ class S {
 
   /// `بازگشت`
   String get backLabel {
-    return Intl.message(
-      'بازگشت',
-      name: 'backLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بازگشت', name: 'backLabel', desc: '', args: []);
   }
 
   /// `بستن`
   String get closeLabel {
-    return Intl.message(
-      'بستن',
-      name: 'closeLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بستن', name: 'closeLabel', desc: '', args: []);
   }
 
   /// `فهرست خدمات`
@@ -222,12 +217,7 @@ class S {
 
   /// `وارد کردن رمز`
   String get otpHint {
-    return Intl.message(
-      'وارد کردن رمز',
-      name: 'otpHint',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وارد کردن رمز', name: 'otpHint', desc: '', args: []);
   }
 
   /// `ثبت درخواست`
@@ -252,22 +242,12 @@ class S {
 
   /// `ارسال مجدد`
   String get resendOtp {
-    return Intl.message(
-      'ارسال مجدد',
-      name: 'resendOtp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ارسال مجدد', name: 'resendOtp', desc: '', args: []);
   }
 
   /// `لیست خدمات`
   String get servicesList {
-    return Intl.message(
-      'لیست خدمات',
-      name: 'servicesList',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('لیست خدمات', name: 'servicesList', desc: '', args: []);
   }
 
   /// `خدمات بدون نیاز به لاگین`
@@ -282,12 +262,7 @@ class S {
 
   /// `گزارش تمکن`
   String get assetReport {
-    return Intl.message(
-      'گزارش تمکن',
-      name: 'assetReport',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('گزارش تمکن', name: 'assetReport', desc: '', args: []);
   }
 
   /// `تغییر تلفن همراه`
@@ -332,12 +307,7 @@ class S {
 
   /// `همراه بانک`
   String get mobileBank {
-    return Intl.message(
-      'همراه بانک',
-      name: 'mobileBank',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('همراه بانک', name: 'mobileBank', desc: '', args: []);
   }
 
   /// `اینترنت بانک`
@@ -362,12 +332,7 @@ class S {
 
   /// `ام رسالت`
   String get resalatApp {
-    return Intl.message(
-      'ام رسالت',
-      name: 'resalatApp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ام رسالت', name: 'resalatApp', desc: '', args: []);
   }
 
   /// `نکات امنیتی`
@@ -422,12 +387,7 @@ class S {
 
   /// `ریال`
   String get rialCurrency {
-    return Intl.message(
-      'ریال',
-      name: 'rialCurrency',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ریال', name: 'rialCurrency', desc: '', args: []);
   }
 
   /// `۱٬۲۰۰٬۰۰۰`
@@ -492,22 +452,12 @@ class S {
 
   /// `خدمات کارت`
   String get cardServices {
-    return Intl.message(
-      'خدمات کارت',
-      name: 'cardServices',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خدمات کارت', name: 'cardServices', desc: '', args: []);
   }
 
   /// `مسدودی کارت`
   String get blockCard {
-    return Intl.message(
-      'مسدودی کارت',
-      name: 'blockCard',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مسدودی کارت', name: 'blockCard', desc: '', args: []);
   }
 
   /// `تغییر سپرده متصل به کارت`
@@ -542,12 +492,7 @@ class S {
 
   /// `خدمات وام`
   String get loanServices {
-    return Intl.message(
-      'خدمات وام',
-      name: 'loanServices',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خدمات وام', name: 'loanServices', desc: '', args: []);
   }
 
   /// `تغییر سپرده جهت کسر اقساط`
@@ -572,22 +517,12 @@ class S {
 
   /// `معرفی وام`
   String get introduceLoan {
-    return Intl.message(
-      'معرفی وام',
-      name: 'introduceLoan',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('معرفی وام', name: 'introduceLoan', desc: '', args: []);
   }
 
   /// `برآورد وام`
   String get loanEstimate {
-    return Intl.message(
-      'برآورد وام',
-      name: 'loanEstimate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('برآورد وام', name: 'loanEstimate', desc: '', args: []);
   }
 
   /// `خدمات منتخب`
@@ -702,12 +637,7 @@ class S {
 
   /// `پروفایل`
   String get profileLabel {
-    return Intl.message(
-      'پروفایل',
-      name: 'profileLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پروفایل', name: 'profileLabel', desc: '', args: []);
   }
 
   /// `اعلان‌ها`
@@ -832,22 +762,12 @@ class S {
 
   /// `تایید`
   String get dashboardConfirm {
-    return Intl.message(
-      'تایید',
-      name: 'dashboardConfirm',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تایید', name: 'dashboardConfirm', desc: '', args: []);
   }
 
   /// `انصراف`
   String get dashboardCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'dashboardCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'dashboardCancel', desc: '', args: []);
   }
 
   /// `بازنشانی تنظیمات`
@@ -902,22 +822,12 @@ class S {
 
   /// `داشبورد`
   String get dashboardTab {
-    return Intl.message(
-      'داشبورد',
-      name: 'dashboardTab',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('داشبورد', name: 'dashboardTab', desc: '', args: []);
   }
 
   /// `کارت`
   String get dashboardCardsTab {
-    return Intl.message(
-      'کارت',
-      name: 'dashboardCardsTab',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارت', name: 'dashboardCardsTab', desc: '', args: []);
   }
 
   /// `سپرده`
@@ -932,12 +842,7 @@ class S {
 
   /// `وام`
   String get dashboardLoansTab {
-    return Intl.message(
-      'وام',
-      name: 'dashboardLoansTab',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وام', name: 'dashboardLoansTab', desc: '', args: []);
   }
 
   /// `اعلانات`
@@ -1002,12 +907,7 @@ class S {
 
   /// `امروز`
   String get notificationToday {
-    return Intl.message(
-      'امروز',
-      name: 'notificationToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'notificationToday', desc: '', args: []);
   }
 
   /// `دیروز`
@@ -1300,6 +1200,26 @@ class S {
     );
   }
 
+  /// `خدمات رمز`
+  String get dashboardPasswordServices {
+    return Intl.message(
+      'خدمات رمز',
+      name: 'dashboardPasswordServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سایر درخواست‌ها`
+  String get dashboardOtherRequests {
+    return Intl.message(
+      'سایر درخواست‌ها',
+      name: 'dashboardOtherRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `مشاهده همه`
   String get dashboardViewAll {
     return Intl.message(
@@ -1312,12 +1232,7 @@ class S {
 
   /// `ویرایش`
   String get dashboardEdit {
-    return Intl.message(
-      'ویرایش',
-      name: 'dashboardEdit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ویرایش', name: 'dashboardEdit', desc: '', args: []);
   }
 
   /// `افزودن خدمات منتخب`
@@ -1772,12 +1687,7 @@ class S {
 
   /// `کارت مجازی`
   String get cardsVirtual {
-    return Intl.message(
-      'کارت مجازی',
-      name: 'cardsVirtual',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارت مجازی', name: 'cardsVirtual', desc: '', args: []);
   }
 
   /// `رسالت کارت (جاری)`
@@ -1802,12 +1712,7 @@ class S {
 
   /// `: انقضا`
   String get cardsExpiry {
-    return Intl.message(
-      ': انقضا',
-      name: 'cardsExpiry',
-      desc: '',
-      args: [],
-    );
+    return Intl.message(': انقضا', name: 'cardsExpiry', desc: '', args: []);
   }
 
   /// `کپی شماره کارت`
@@ -2172,22 +2077,12 @@ class S {
 
   /// `وضعیت`
   String get cardFeatureStatus {
-    return Intl.message(
-      'وضعیت',
-      name: 'cardFeatureStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت', name: 'cardFeatureStatus', desc: '', args: []);
   }
 
   /// `فعال`
   String get cardFeatureActive {
-    return Intl.message(
-      'فعال',
-      name: 'cardFeatureActive',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('فعال', name: 'cardFeatureActive', desc: '', args: []);
   }
 
   /// `مسدود`
@@ -2222,12 +2117,7 @@ class S {
 
   /// `فیلتر`
   String get cardFeatureFilter {
-    return Intl.message(
-      'فیلتر',
-      name: 'cardFeatureFilter',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('فیلتر', name: 'cardFeatureFilter', desc: '', args: []);
   }
 
   /// `حذف فیلتر`
@@ -2252,12 +2142,7 @@ class S {
 
   /// `همه`
   String get cardFeatureAll {
-    return Intl.message(
-      'همه',
-      name: 'cardFeatureAll',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('همه', name: 'cardFeatureAll', desc: '', args: []);
   }
 
   /// `کارتی با این مشخصات پیدا نشد`
@@ -2372,12 +2257,7 @@ class S {
 
   /// `پایان`
   String get issuanceEnd {
-    return Intl.message(
-      'پایان',
-      name: 'issuanceEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'issuanceEnd', desc: '', args: []);
   }
 
   /// `انتخاب سپرده`
@@ -2472,22 +2352,12 @@ class S {
 
   /// `مرحله بعد`
   String get issuanceNext {
-    return Intl.message(
-      'مرحله بعد',
-      name: 'issuanceNext',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مرحله بعد', name: 'issuanceNext', desc: '', args: []);
   }
 
   /// `آدرس`
   String get issuanceAddress {
-    return Intl.message(
-      'آدرس',
-      name: 'issuanceAddress',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('آدرس', name: 'issuanceAddress', desc: '', args: []);
   }
 
   /// `انتخاب آدرس`
@@ -2812,12 +2682,7 @@ class S {
 
   /// `بازگشت`
   String get issuanceDone {
-    return Intl.message(
-      'بازگشت',
-      name: 'issuanceDone',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بازگشت', name: 'issuanceDone', desc: '', args: []);
   }
 
   /// `موجودی کیف پول کافی است`
@@ -2912,12 +2777,7 @@ class S {
 
   /// `نوع رمز`
   String get passwordType {
-    return Intl.message(
-      'نوع رمز',
-      name: 'passwordType',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع رمز', name: 'passwordType', desc: '', args: []);
   }
 
   /// `نوع رمز را انتخاب کنید`
@@ -2932,22 +2792,12 @@ class S {
 
   /// `رمز اول`
   String get passwordFirst {
-    return Intl.message(
-      'رمز اول',
-      name: 'passwordFirst',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رمز اول', name: 'passwordFirst', desc: '', args: []);
   }
 
   /// `رمز دوم`
   String get passwordSecond {
-    return Intl.message(
-      'رمز دوم',
-      name: 'passwordSecond',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رمز دوم', name: 'passwordSecond', desc: '', args: []);
   }
 
   /// `این رمز برای انجام تراکنش‌های حضوری مانند برداشت وجه از خودپرداز و خرید از فروشگاه‌ها با دستگاه پوز استفاده می‌شود.`
@@ -3322,12 +3172,7 @@ class S {
 
   /// `نمایش رمز`
   String get passwordShow {
-    return Intl.message(
-      'نمایش رمز',
-      name: 'passwordShow',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نمایش رمز', name: 'passwordShow', desc: '', args: []);
   }
 
   /// `پنهان کردن رمز`
@@ -3562,12 +3407,7 @@ class S {
 
   /// `پخش ویدئو`
   String get passwordPlay {
-    return Intl.message(
-      'پخش ویدئو',
-      name: 'passwordPlay',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پخش ویدئو', name: 'passwordPlay', desc: '', args: []);
   }
 
   /// `توقف ویدئو`
@@ -3582,12 +3422,7 @@ class S {
 
   /// `موقعیت پخش`
   String get passwordSeek {
-    return Intl.message(
-      'موقعیت پخش',
-      name: 'passwordSeek',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('موقعیت پخش', name: 'passwordSeek', desc: '', args: []);
   }
 
   /// `ویدئو در دسترس نیست`
@@ -3632,12 +3467,7 @@ class S {
 
   /// `خروج`
   String get passwordExit {
-    return Intl.message(
-      'خروج',
-      name: 'passwordExit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خروج', name: 'passwordExit', desc: '', args: []);
   }
 
   /// `ادامه عملیات`
@@ -3672,12 +3502,7 @@ class S {
 
   /// `کارت`
   String get cardServiceCard {
-    return Intl.message(
-      'کارت',
-      name: 'cardServiceCard',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارت', name: 'cardServiceCard', desc: '', args: []);
   }
 
   /// `کارت مورد نظر خود را انتخاب کنید`
@@ -3932,12 +3757,7 @@ class S {
 
   /// `پایان`
   String get giftBalanceEnd {
-    return Intl.message(
-      'پایان',
-      name: 'giftBalanceEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'giftBalanceEnd', desc: '', args: []);
   }
 
   /// `لیست کارت‌های انتخاب شده ({count})`
@@ -4002,12 +3822,7 @@ class S {
 
   /// `بسته`
   String get depositListClosed {
-    return Intl.message(
-      'بسته',
-      name: 'depositListClosed',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بسته', name: 'depositListClosed', desc: '', args: []);
   }
 
   /// `جاری حقیقی`
@@ -4082,12 +3897,7 @@ class S {
 
   /// `باز`
   String get depositListOpen {
-    return Intl.message(
-      'باز',
-      name: 'depositListOpen',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('باز', name: 'depositListOpen', desc: '', args: []);
   }
 
   /// `صاحب سپرده`
@@ -4192,12 +4002,7 @@ class S {
 
   /// `وضعیت`
   String get depositListStatus {
-    return Intl.message(
-      'وضعیت',
-      name: 'depositListStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت', name: 'depositListStatus', desc: '', args: []);
   }
 
   /// `آدرس ارسال گواهی را انتخاب کنید`
@@ -4522,12 +4327,7 @@ class S {
 
   /// `مرجع`
   String get financialAuthority {
-    return Intl.message(
-      'مرجع',
-      name: 'financialAuthority',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مرجع', name: 'financialAuthority', desc: '', args: []);
   }
 
   /// `نام دقیق مرجع را بنویسید`
@@ -4592,12 +4392,7 @@ class S {
 
   /// `سفارت`
   String get financialEmbassy {
-    return Intl.message(
-      'سفارت',
-      name: 'financialEmbassy',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سفارت', name: 'financialEmbassy', desc: '', args: []);
   }
 
   /// `سفارت مورد نظر را انتخاب کنید`
@@ -4612,12 +4407,7 @@ class S {
 
   /// `یورو`
   String get financialEur {
-    return Intl.message(
-      'یورو',
-      name: 'financialEur',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('یورو', name: 'financialEur', desc: '', args: []);
   }
 
   /// `درج نرخ برابری روز`
@@ -4662,12 +4452,7 @@ class S {
 
   /// `ریال ایران`
   String get financialIrr {
-    return Intl.message(
-      'ریال ایران',
-      name: 'financialIrr',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ریال ایران', name: 'financialIrr', desc: '', args: []);
   }
 
   /// `Address`
@@ -4722,12 +4507,7 @@ class S {
 
   /// `Name`
   String get financialLatinName {
-    return Intl.message(
-      'Name',
-      name: 'financialLatinName',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Name', name: 'financialLatinName', desc: '', args: []);
   }
 
   /// `Passport No`
@@ -5062,52 +4842,27 @@ class S {
 
   /// `حذف نماینده`
   String get agentRemove {
-    return Intl.message(
-      'حذف نماینده',
-      name: 'agentRemove',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('حذف نماینده', name: 'agentRemove', desc: '', args: []);
   }
 
   /// `نوع نمایندگی`
   String get agentKind {
-    return Intl.message(
-      'نوع نمایندگی',
-      name: 'agentKind',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع نمایندگی', name: 'agentKind', desc: '', args: []);
   }
 
   /// `سپرده`
   String get agentDepositShort {
-    return Intl.message(
-      'سپرده',
-      name: 'agentDepositShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سپرده', name: 'agentDepositShort', desc: '', args: []);
   }
 
   /// `انصراف`
   String get agentCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'agentCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'agentCancel', desc: '', args: []);
   }
 
   /// `ثبت`
   String get agentSave {
-    return Intl.message(
-      'ثبت',
-      name: 'agentSave',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'agentSave', desc: '', args: []);
   }
 
   /// `درخواست آزمایشی ثبت شد؛ هیچ نمایندگی بانکی ایجاد نشده است.`
@@ -5872,12 +5627,7 @@ class S {
 
   /// `نکات`
   String get chequeConsentNotes {
-    return Intl.message(
-      'نکات',
-      name: 'chequeConsentNotes',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نکات', name: 'chequeConsentNotes', desc: '', args: []);
   }
 
   /// `متن تنظیمی جهت رضایت نامه محضری در دفترخانه باید کاملاً مطابق با شرایط پیوست شده باشد در غیر این صورت قابل پذیرش نمی‌باشد.`
@@ -5982,12 +5732,7 @@ class S {
 
   /// `شهر*`
   String get chequeCityLabel {
-    return Intl.message(
-      'شهر*',
-      name: 'chequeCityLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شهر*', name: 'chequeCityLabel', desc: '', args: []);
   }
 
   /// `شهر مورد نظر را انتخاب کنید`
@@ -6012,12 +5757,7 @@ class S {
 
   /// `شهر`
   String get chequeCitySummary {
-    return Intl.message(
-      'شهر',
-      name: 'chequeCitySummary',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شهر', name: 'chequeCitySummary', desc: '', args: []);
   }
 
   /// `جستجو`
@@ -6642,12 +6382,7 @@ class S {
 
   /// `نوع چک`
   String get chequeCancelType {
-    return Intl.message(
-      'نوع چک',
-      name: 'chequeCancelType',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع چک', name: 'chequeCancelType', desc: '', args: []);
   }
 
   /// `نوع چک را انتخاب کنید`
@@ -6662,12 +6397,7 @@ class S {
 
   /// `کاغذی`
   String get chequeCancelPaper {
-    return Intl.message(
-      'کاغذی',
-      name: 'chequeCancelPaper',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کاغذی', name: 'chequeCancelPaper', desc: '', args: []);
   }
 
   /// `دیجیتال`
@@ -7082,12 +6812,7 @@ class S {
 
   /// `مبلغ`
   String get transferAmount {
-    return Intl.message(
-      'مبلغ',
-      name: 'transferAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مبلغ', name: 'transferAmount', desc: '', args: []);
   }
 
   /// `مبلغ (ریال)`
@@ -7152,12 +6877,7 @@ class S {
 
   /// `ساتنا`
   String get transferSatna {
-    return Intl.message(
-      'ساتنا',
-      name: 'transferSatna',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ساتنا', name: 'transferSatna', desc: '', args: []);
   }
 
   /// `شماره شبا را وارد کنید`
@@ -7182,12 +6902,7 @@ class S {
 
   /// `بابت`
   String get transferPurpose {
-    return Intl.message(
-      'بابت',
-      name: 'transferPurpose',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بابت', name: 'transferPurpose', desc: '', args: []);
   }
 
   /// `علت انتقال را انتخاب کنید`
@@ -7242,22 +6957,12 @@ class S {
 
   /// `ثبت`
   String get transferSave {
-    return Intl.message(
-      'ثبت',
-      name: 'transferSave',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'transferSave', desc: '', args: []);
   }
 
   /// `بررسی`
   String get transferReview {
-    return Intl.message(
-      'بررسی',
-      name: 'transferReview',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بررسی', name: 'transferReview', desc: '', args: []);
   }
 
   /// `تایید و مرحله بعد`
@@ -7402,22 +7107,12 @@ class S {
 
   /// `داخلی`
   String get transferInternal {
-    return Intl.message(
-      'داخلی',
-      name: 'transferInternal',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('داخلی', name: 'transferInternal', desc: '', args: []);
   }
 
   /// `پایا`
   String get transferPaya {
-    return Intl.message(
-      'پایا',
-      name: 'transferPaya',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایا', name: 'transferPaya', desc: '', args: []);
   }
 
   /// `حذف فایل`
@@ -7472,42 +7167,22 @@ class S {
 
   /// `تاریخ`
   String get reportDate {
-    return Intl.message(
-      'تاریخ',
-      name: 'reportDate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تاریخ', name: 'reportDate', desc: '', args: []);
   }
 
   /// `وضعیت`
   String get reportStatus {
-    return Intl.message(
-      'وضعیت',
-      name: 'reportStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت', name: 'reportStatus', desc: '', args: []);
   }
 
   /// `شناسه`
   String get reportIdentifier {
-    return Intl.message(
-      'شناسه',
-      name: 'reportIdentifier',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شناسه', name: 'reportIdentifier', desc: '', args: []);
   }
 
   /// `جزئیات`
   String get reportDetails {
-    return Intl.message(
-      'جزئیات',
-      name: 'reportDetails',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('جزئیات', name: 'reportDetails', desc: '', args: []);
   }
 
   /// `شناسه پرداخت`
@@ -7682,12 +7357,7 @@ class S {
 
   /// `امروز`
   String get reportDateToday {
-    return Intl.message(
-      'امروز',
-      name: 'reportDateToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'reportDateToday', desc: '', args: []);
   }
 
   /// `هفته گذشته`
@@ -7992,22 +7662,12 @@ class S {
 
   /// `خانه`
   String get profileHome {
-    return Intl.message(
-      'خانه',
-      name: 'profileHome',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خانه', name: 'profileHome', desc: '', args: []);
   }
 
   /// `محل کار`
   String get profileWork {
-    return Intl.message(
-      'محل کار',
-      name: 'profileWork',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('محل کار', name: 'profileWork', desc: '', args: []);
   }
 
   /// `شماره تلفن:`
@@ -8042,12 +7702,7 @@ class S {
 
   /// `بررسی`
   String get profileReview {
-    return Intl.message(
-      'بررسی',
-      name: 'profileReview',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بررسی', name: 'profileReview', desc: '', args: []);
   }
 
   /// `در حال استعلام ...`
@@ -8062,12 +7717,7 @@ class S {
 
   /// `معتبر`
   String get profileValid {
-    return Intl.message(
-      'معتبر',
-      name: 'profileValid',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('معتبر', name: 'profileValid', desc: '', args: []);
   }
 
   /// `فاقد اسکان و املاک`
@@ -8252,52 +7902,27 @@ class S {
 
   /// `عنوان`
   String get profileTitle {
-    return Intl.message(
-      'عنوان',
-      name: 'profileTitle',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('عنوان', name: 'profileTitle', desc: '', args: []);
   }
 
   /// `شرح`
   String get profileDescription {
-    return Intl.message(
-      'شرح',
-      name: 'profileDescription',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شرح', name: 'profileDescription', desc: '', args: []);
   }
 
   /// `طراح`
   String get profileDesigner {
-    return Intl.message(
-      'طراح',
-      name: 'profileDesigner',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('طراح', name: 'profileDesigner', desc: '', args: []);
   }
 
   /// `مدرس`
   String get profileTeacher {
-    return Intl.message(
-      'مدرس',
-      name: 'profileTeacher',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مدرس', name: 'profileTeacher', desc: '', args: []);
   }
 
   /// `استاد`
   String get profileProfessor {
-    return Intl.message(
-      'استاد',
-      name: 'profileProfessor',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('استاد', name: 'profileProfessor', desc: '', args: []);
   }
 
   /// `خانه‌دار`
@@ -8582,12 +8207,7 @@ class S {
 
   /// `ویرایش`
   String get modernEdit {
-    return Intl.message(
-      'ویرایش',
-      name: 'modernEdit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ویرایش', name: 'modernEdit', desc: '', args: []);
   }
 
   /// `مبلغی بیشتر از صفر و حداکثر تا سقف مجاز وارد کنید.`
@@ -8702,12 +8322,7 @@ class S {
 
   /// `سایر`
   String get modernOtherReason {
-    return Intl.message(
-      'سایر',
-      name: 'modernOtherReason',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سایر', name: 'modernOtherReason', desc: '', args: []);
   }
 
   /// `درخواست غیرفعالسازی در نسخهٔ آزمایشی ثبت شد؛ سرویس بانکی واقعی تغییر نکرده است.`
@@ -8822,12 +8437,7 @@ class S {
 
   /// `کیف پول`
   String get walletTitle {
-    return Intl.message(
-      'کیف پول',
-      name: 'walletTitle',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کیف پول', name: 'walletTitle', desc: '', args: []);
   }
 
   /// `عملیات کیف پول`
@@ -9232,12 +8842,7 @@ class S {
 
   /// `مبلغ`
   String get walletAmount {
-    return Intl.message(
-      'مبلغ',
-      name: 'walletAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مبلغ', name: 'walletAmount', desc: '', args: []);
   }
 
   /// `تاریخ تراکنش`
@@ -9292,22 +8897,12 @@ class S {
 
   /// `تاریخ`
   String get walletDateFilter {
-    return Intl.message(
-      'تاریخ',
-      name: 'walletDateFilter',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تاریخ', name: 'walletDateFilter', desc: '', args: []);
   }
 
   /// `مبلغ`
   String get walletAmountFilter {
-    return Intl.message(
-      'مبلغ',
-      name: 'walletAmountFilter',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مبلغ', name: 'walletAmountFilter', desc: '', args: []);
   }
 
   /// `(انتخاب همه)`
@@ -9322,22 +8917,12 @@ class S {
 
   /// `شارژ`
   String get walletCharge {
-    return Intl.message(
-      'شارژ',
-      name: 'walletCharge',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شارژ', name: 'walletCharge', desc: '', args: []);
   }
 
   /// `دشارژ`
   String get walletWithdraw {
-    return Intl.message(
-      'دشارژ',
-      name: 'walletWithdraw',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('دشارژ', name: 'walletWithdraw', desc: '', args: []);
   }
 
   /// `انتقال کیف به کیف`
@@ -9352,22 +8937,12 @@ class S {
 
   /// `خرید`
   String get walletShopping {
-    return Intl.message(
-      'خرید',
-      name: 'walletShopping',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خرید', name: 'walletShopping', desc: '', args: []);
   }
 
   /// `امروز`
   String get walletToday {
-    return Intl.message(
-      'امروز',
-      name: 'walletToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'walletToday', desc: '', args: []);
   }
 
   /// `هفته گذشته`
@@ -9412,22 +8987,12 @@ class S {
 
   /// `از تاریخ`
   String get walletFromDate {
-    return Intl.message(
-      'از تاریخ',
-      name: 'walletFromDate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('از تاریخ', name: 'walletFromDate', desc: '', args: []);
   }
 
   /// `تا تاریخ`
   String get walletToDate {
-    return Intl.message(
-      'تا تاریخ',
-      name: 'walletToDate',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تا تاریخ', name: 'walletToDate', desc: '', args: []);
   }
 
   /// `تاریخ شروع`
@@ -9452,22 +9017,12 @@ class S {
 
   /// `از مبلغ`
   String get walletMinAmount {
-    return Intl.message(
-      'از مبلغ',
-      name: 'walletMinAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('از مبلغ', name: 'walletMinAmount', desc: '', args: []);
   }
 
   /// `تا مبلغ`
   String get walletMaxAmount {
-    return Intl.message(
-      'تا مبلغ',
-      name: 'walletMaxAmount',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تا مبلغ', name: 'walletMaxAmount', desc: '', args: []);
   }
 
   /// `اعمال فیلتر`
@@ -9482,12 +9037,7 @@ class S {
 
   /// `انصراف`
   String get walletCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'walletCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'walletCancel', desc: '', args: []);
   }
 
   /// `ابتدای بازه نباید بیشتر از انتهای آن باشد.`
@@ -9512,12 +9062,7 @@ class S {
 
   /// `تلاش مجدد`
   String get walletRetry {
-    return Intl.message(
-      'تلاش مجدد',
-      name: 'walletRetry',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تلاش مجدد', name: 'walletRetry', desc: '', args: []);
   }
 
   /// `{amount} تومان`
@@ -9732,12 +9277,7 @@ class S {
 
   /// `پایان`
   String get loanRequestEnd {
-    return Intl.message(
-      'پایان',
-      name: 'loanRequestEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'loanRequestEnd', desc: '', args: []);
   }
 
   /// `مرحله بعد`
@@ -9792,12 +9332,7 @@ class S {
 
   /// `یکجا`
   String get loanRequestLumpSum {
-    return Intl.message(
-      'یکجا',
-      name: 'loanRequestLumpSum',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('یکجا', name: 'loanRequestLumpSum', desc: '', args: []);
   }
 
   /// `مبلغ وام`
@@ -10162,12 +9697,7 @@ class S {
 
   /// `بررسی`
   String get loanRequestCheck {
-    return Intl.message(
-      'بررسی',
-      name: 'loanRequestCheck',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بررسی', name: 'loanRequestCheck', desc: '', args: []);
   }
 
   /// `نام ضامن`
@@ -10392,12 +9922,7 @@ class S {
 
   /// `ثبت`
   String get loanRequestSubmit {
-    return Intl.message(
-      'ثبت',
-      name: 'loanRequestSubmit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'loanRequestSubmit', desc: '', args: []);
   }
 
   /// `ارسال مجدد`
@@ -10602,12 +10127,7 @@ class S {
 
   /// `کارمزد`
   String get loanRequestFee {
-    return Intl.message(
-      'کارمزد',
-      name: 'loanRequestFee',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('کارمزد', name: 'loanRequestFee', desc: '', args: []);
   }
 
   /// `قسط`
@@ -11302,7 +10822,11 @@ class S {
 
   /// `اینجانب [{name}] به شماره ملی [{nationalId}] به عنوان وام گیرنده در پرونده وام شماره [⁦{loanNumber}⁩] تقاضای مساعدت در خصوص امهال وام مذکور مبنی بر تجدید اقساط حداکثر در {count} قسط را دارم. ضمناً بدینوسیله حق طرح هرگونه ادعا و اعتراض نسبت به وام دریافتی ذکر شده از بانک قرض الحسنه رسالت را از خود سلب و ساقط می‌نمایم.`
   String loanDeferralConsent(
-      String name, String nationalId, String loanNumber, String count) {
+    String name,
+    String nationalId,
+    String loanNumber,
+    String count,
+  ) {
     return Intl.message(
       'اینجانب [$name] به شماره ملی [$nationalId] به عنوان وام گیرنده در پرونده وام شماره [⁦$loanNumber⁩] تقاضای مساعدت در خصوص امهال وام مذکور مبنی بر تجدید اقساط حداکثر در $count قسط را دارم. ضمناً بدینوسیله حق طرح هرگونه ادعا و اعتراض نسبت به وام دریافتی ذکر شده از بانک قرض الحسنه رسالت را از خود سلب و ساقط می‌نمایم.',
       name: 'loanDeferralConsent',
@@ -11643,12 +11167,7 @@ class S {
 
   /// `نوع سند:`
   String get guaranteeType {
-    return Intl.message(
-      'نوع سند:',
-      name: 'guaranteeType',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نوع سند:', name: 'guaranteeType', desc: '', args: []);
   }
 
   /// `چک صیادی`
@@ -11773,12 +11292,7 @@ class S {
 
   /// `وضعیت:`
   String get guaranteeStatus {
-    return Intl.message(
-      'وضعیت:',
-      name: 'guaranteeStatus',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('وضعیت:', name: 'guaranteeStatus', desc: '', args: []);
   }
 
   /// `در حال بررسی`
@@ -11823,12 +11337,7 @@ class S {
 
   /// `در جریان`
   String get guaranteeInUse {
-    return Intl.message(
-      'در جریان',
-      name: 'guaranteeInUse',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('در جریان', name: 'guaranteeInUse', desc: '', args: []);
   }
 
   /// `ویرایش سند`
@@ -12003,12 +11512,7 @@ class S {
 
   /// `پایان`
   String get depositCreditEnd {
-    return Intl.message(
-      'پایان',
-      name: 'depositCreditEnd',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پایان', name: 'depositCreditEnd', desc: '', args: []);
   }
 
   /// `فهرست سپرده‌ها و اعتبار فعلی آن‌ها در ادامه نمایش داده شده است. سپرده‌ای را که می‌خواهید اعتبارها در آن تجمیع شود، به عنوان «سپرده مقصد» انتخاب کنید.`
@@ -12233,12 +11737,7 @@ class S {
 
   /// `حامی باش`
   String get supporterTitle {
-    return Intl.message(
-      'حامی باش',
-      name: 'supporterTitle',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('حامی باش', name: 'supporterTitle', desc: '', args: []);
   }
 
   /// `انتخاب سپرده مبدا`
@@ -12303,12 +11802,7 @@ class S {
 
   /// `سپرده`
   String get supporterDeposit {
-    return Intl.message(
-      'سپرده',
-      name: 'supporterDeposit',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سپرده', name: 'supporterDeposit', desc: '', args: []);
   }
 
   /// `سپرده مورد نظر را انتخاب کنید`
@@ -12533,12 +12027,7 @@ class S {
 
   /// `ماه`
   String get supporterMonths {
-    return Intl.message(
-      'ماه',
-      name: 'supporterMonths',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ماه', name: 'supporterMonths', desc: '', args: []);
   }
 
   /// `اعتبار ۱۰ ماهه`
@@ -12553,12 +12042,7 @@ class S {
 
   /// `ثبت اولیه`
   String get supporterSave {
-    return Intl.message(
-      'ثبت اولیه',
-      name: 'supporterSave',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت اولیه', name: 'supporterSave', desc: '', args: []);
   }
 
   /// `ذخیره تغییرات`
@@ -12573,12 +12057,7 @@ class S {
 
   /// `انصراف`
   String get supporterCancel {
-    return Intl.message(
-      'انصراف',
-      name: 'supporterCancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انصراف', name: 'supporterCancel', desc: '', args: []);
   }
 
   /// `ویرایش مقصد`
@@ -12923,7 +12402,11 @@ class S {
 
   /// `با تأیید این درخواست، اعتبار {amount} ریال ({months} ماهه) که به سپرده شما ({deposit}) منتقل شده بود، به سپرده حامی («{name}») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟`
   String supportReportsReturnBody(
-      String amount, String months, String deposit, String name) {
+    String amount,
+    String months,
+    String deposit,
+    String name,
+  ) {
     return Intl.message(
       'با تأیید این درخواست، اعتبار $amount ریال ($months ماهه) که به سپرده شما ($deposit) منتقل شده بود، به سپرده حامی («$name») بازگردانده می‌شود. آیا از بازگرداندن این اعتبار اطمینان دارید؟',
       name: 'supportReportsReturnBody',
@@ -13814,12 +13297,7 @@ class S {
 
   /// `هر`
   String get continuousEvery {
-    return Intl.message(
-      'هر',
-      name: 'continuousEvery',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('هر', name: 'continuousEvery', desc: '', args: []);
   }
 
   /// `روز یک‌بار`
@@ -13944,12 +13422,7 @@ class S {
 
   /// `تایید`
   String get continuousApply {
-    return Intl.message(
-      'تایید',
-      name: 'continuousApply',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تایید', name: 'continuousApply', desc: '', args: []);
   }
 
   /// `اطلاعات ثبت‌شده را بررسی کرده و در صورت تایید، درخواست حمایت مستمر را نهایی کنید.`
@@ -14044,12 +13517,7 @@ class S {
 
   /// `بار`
   String get continuousTimes {
-    return Intl.message(
-      'بار',
-      name: 'continuousTimes',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بار', name: 'continuousTimes', desc: '', args: []);
   }
 
   /// `مایل هستم در هر نوبت انتقال اعتبار، پیامک اطلاع‌رسانی برای من و دریافت‌کننده حمایت ارسال شود.`
@@ -14304,7 +13772,11 @@ class S {
 
   /// `با تایید این درخواست، نوبت انتقال {credit} در تاریخ {date} از سپرده شما ({source}) به سپرده «{recipient}» لغو می‌شود. آیا از لغو این نوبت اطمینان دارید؟`
   String continuousCancelOneBody(
-      String credit, String date, String source, String recipient) {
+    String credit,
+    String date,
+    String source,
+    String recipient,
+  ) {
     return Intl.message(
       'با تایید این درخواست، نوبت انتقال $credit در تاریخ $date از سپرده شما ($source) به سپرده «$recipient» لغو می‌شود. آیا از لغو این نوبت اطمینان دارید؟',
       name: 'continuousCancelOneBody',
@@ -14425,42 +13897,22 @@ class S {
 
   /// `امروز`
   String get calendarToday {
-    return Intl.message(
-      'امروز',
-      name: 'calendarToday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('امروز', name: 'calendarToday', desc: '', args: []);
   }
 
   /// `پاک کردن`
   String get calendarClear {
-    return Intl.message(
-      'پاک کردن',
-      name: 'calendarClear',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پاک کردن', name: 'calendarClear', desc: '', args: []);
   }
 
   /// `ثبت`
   String get calendarConfirm {
-    return Intl.message(
-      'ثبت',
-      name: 'calendarConfirm',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ثبت', name: 'calendarConfirm', desc: '', args: []);
   }
 
   /// `انتخاب`
   String get calendarSelect {
-    return Intl.message(
-      'انتخاب',
-      name: 'calendarSelect',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انتخاب', name: 'calendarSelect', desc: '', args: []);
   }
 
   /// `انتخاب ماه`
@@ -14475,32 +13927,17 @@ class S {
 
   /// `انتخاب سال`
   String get calendarYear {
-    return Intl.message(
-      'انتخاب سال',
-      name: 'calendarYear',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('انتخاب سال', name: 'calendarYear', desc: '', args: []);
   }
 
   /// `قبلی`
   String get calendarPrevious {
-    return Intl.message(
-      'قبلی',
-      name: 'calendarPrevious',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('قبلی', name: 'calendarPrevious', desc: '', args: []);
   }
 
   /// `بعدی`
   String get calendarNext {
-    return Intl.message(
-      'بعدی',
-      name: 'calendarNext',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بعدی', name: 'calendarNext', desc: '', args: []);
   }
 
   /// `فروردین`
@@ -14525,32 +13962,17 @@ class S {
 
   /// `خرداد`
   String get calendarKhordad {
-    return Intl.message(
-      'خرداد',
-      name: 'calendarKhordad',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خرداد', name: 'calendarKhordad', desc: '', args: []);
   }
 
   /// `تیر`
   String get calendarTir {
-    return Intl.message(
-      'تیر',
-      name: 'calendarTir',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تیر', name: 'calendarTir', desc: '', args: []);
   }
 
   /// `مرداد`
   String get calendarMordad {
-    return Intl.message(
-      'مرداد',
-      name: 'calendarMordad',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مرداد', name: 'calendarMordad', desc: '', args: []);
   }
 
   /// `شهریور`
@@ -14565,142 +13987,72 @@ class S {
 
   /// `مهر`
   String get calendarMehr {
-    return Intl.message(
-      'مهر',
-      name: 'calendarMehr',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مهر', name: 'calendarMehr', desc: '', args: []);
   }
 
   /// `آبان`
   String get calendarAban {
-    return Intl.message(
-      'آبان',
-      name: 'calendarAban',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('آبان', name: 'calendarAban', desc: '', args: []);
   }
 
   /// `آذر`
   String get calendarAzar {
-    return Intl.message(
-      'آذر',
-      name: 'calendarAzar',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('آذر', name: 'calendarAzar', desc: '', args: []);
   }
 
   /// `دی`
   String get calendarDey {
-    return Intl.message(
-      'دی',
-      name: 'calendarDey',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('دی', name: 'calendarDey', desc: '', args: []);
   }
 
   /// `بهمن`
   String get calendarBahman {
-    return Intl.message(
-      'بهمن',
-      name: 'calendarBahman',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('بهمن', name: 'calendarBahman', desc: '', args: []);
   }
 
   /// `اسفند`
   String get calendarEsfand {
-    return Intl.message(
-      'اسفند',
-      name: 'calendarEsfand',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('اسفند', name: 'calendarEsfand', desc: '', args: []);
   }
 
   /// `شنبه`
   String get calendarSaturday {
-    return Intl.message(
-      'شنبه',
-      name: 'calendarSaturday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('شنبه', name: 'calendarSaturday', desc: '', args: []);
   }
 
   /// `ش`
   String get calendarSaturdayShort {
-    return Intl.message(
-      'ش',
-      name: 'calendarSaturdayShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ش', name: 'calendarSaturdayShort', desc: '', args: []);
   }
 
   /// `یکشنبه`
   String get calendarSunday {
-    return Intl.message(
-      'یکشنبه',
-      name: 'calendarSunday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('یکشنبه', name: 'calendarSunday', desc: '', args: []);
   }
 
   /// `ی`
   String get calendarSundayShort {
-    return Intl.message(
-      'ی',
-      name: 'calendarSundayShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ی', name: 'calendarSundayShort', desc: '', args: []);
   }
 
   /// `دوشنبه`
   String get calendarMonday {
-    return Intl.message(
-      'دوشنبه',
-      name: 'calendarMonday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('دوشنبه', name: 'calendarMonday', desc: '', args: []);
   }
 
   /// `د`
   String get calendarMondayShort {
-    return Intl.message(
-      'د',
-      name: 'calendarMondayShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('د', name: 'calendarMondayShort', desc: '', args: []);
   }
 
   /// `سه‌شنبه`
   String get calendarTuesday {
-    return Intl.message(
-      'سه‌شنبه',
-      name: 'calendarTuesday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('سه‌شنبه', name: 'calendarTuesday', desc: '', args: []);
   }
 
   /// `س`
   String get calendarTuesdayShort {
-    return Intl.message(
-      'س',
-      name: 'calendarTuesdayShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('س', name: 'calendarTuesdayShort', desc: '', args: []);
   }
 
   /// `چهارشنبه`
@@ -14735,32 +14087,17 @@ class S {
 
   /// `پ`
   String get calendarThursdayShort {
-    return Intl.message(
-      'پ',
-      name: 'calendarThursdayShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('پ', name: 'calendarThursdayShort', desc: '', args: []);
   }
 
   /// `جمعه`
   String get calendarFriday {
-    return Intl.message(
-      'جمعه',
-      name: 'calendarFriday',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('جمعه', name: 'calendarFriday', desc: '', args: []);
   }
 
   /// `ج`
   String get calendarFridayShort {
-    return Intl.message(
-      'ج',
-      name: 'calendarFridayShort',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('ج', name: 'calendarFridayShort', desc: '', args: []);
   }
 
   /// `اطلاعات لازم برای ثبت درخواست از سرویس‌های اولیه دریافت نشده است. اطلاعات حساب و نشانی را به‌روز کنید.`
@@ -14785,12 +14122,7 @@ class S {
 
   /// `خروج`
   String get logoutConfirmLabel {
-    return Intl.message(
-      'خروج',
-      name: 'logoutConfirmLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('خروج', name: 'logoutConfirmLabel', desc: '', args: []);
   }
 
   /// `آیا از خروج از حساب کاربری اطمینان دارید؟`

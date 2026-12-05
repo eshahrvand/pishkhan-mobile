@@ -5,6 +5,8 @@ import 'package:pishkhan_mobile/generated/l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pishkhan_mobile/core/router/card_features_navigation.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pishkhan_mobile/core/router/app_routes.dart';
 import 'package:pishkhan_mobile/core/router/dashboard_notifications_navigation.dart';
 
 import '../cubit/home_cubit.dart';
@@ -103,7 +105,10 @@ class DashboardScreen extends StatelessWidget {
       case HomeMenuRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
         FocusManager.instance.primaryFocus?.unfocus();
-      case HomeAllServicesRequested() || HomeFavoritePickerRequested():
+      case HomeAllServicesRequested():
+        context.read<HomeCubit>().consumeHomeInteraction();
+        context.push<void>(AppRoutes.allServices);
+      case HomeFavoritePickerRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
         final service = await showDashboardServicesSheet(context);
         if (context.mounted) {

@@ -618,40 +618,20 @@ void main() {
   );
 
   testWidgets(
-    'view all opens the categorized sheet and opens an already favorite service',
+    'view all restores the full catalogue and opens an already favorite service',
     (tester) async {
-      String? selected;
-      await render(
-        tester,
-        subject(
-          favorites: ['requests-list'],
-          onService: (value) => selected = value,
-        ),
-      );
+      await render(tester, subject(favorites: ['requests-list']));
       await tap(tester, dashboardButton(S.current.dashboardViewAll));
-      expect(find.byType(DashboardServicesSheet), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(DashboardServicesSheet),
-          matching: find.byType(AppServiceGridItemView),
-        ),
-        findsNothing,
-      );
-      final requestOption = find.byWidgetPredicate(
-        (widget) =>
-            widget is DashboardServiceOption &&
-            widget.service == DashboardService.requests,
-      );
-      expect(
-        tester.widget<DashboardServiceOption>(requestOption).enabled,
-        isTrue,
+      expect(find.byType(DashboardAllServicesScreen), findsOneWidget);
+      expect(find.byType(DashboardServicesSheet), findsNothing);
+      final requestOption = find.byKey(
+        const Key('app_service_grid_icon_all-requests-list'),
       );
       await tap(tester, requestOption);
-      expect(selected, 'requests-list');
       expect(find.byType(RequestReportsScreen), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(DashboardBankServices), findsOneWidget);
+      expect(find.byType(DashboardAllServicesScreen), findsOneWidget);
       expect(find.byType(DashboardServicesSheet), findsNothing);
     },
   );
@@ -759,11 +739,68 @@ void main() {
     },
   );
 
+  testWidgets(
+    'catalogue search and collapse do not replace the favorite picker',
+    (tester) async {
+      await render(tester, subject(favorites: ['card-issue']));
+      await tap(tester, dashboardButton(S.current.dashboardViewAll));
+      final search = find.descendant(
+        of: find.byType(AppSearchField),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(search, 'خدمات رمز');
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('app_service_grid_icon_all-card-password')),
+        findsOneWidget,
+      );
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is DashboardCategoryHeading &&
+              widget.category == DashboardCategory.modern,
+        ),
+        findsNothing,
+      );
+      await tester.enterText(search, '');
+      await tester.pumpAndSettle();
+      final cardsHeading = find.byWidgetPredicate(
+        (widget) =>
+            widget is DashboardCategoryHeading &&
+            widget.category == DashboardCategory.cards,
+      );
+      await tap(tester, cardsHeading);
+      expect(
+        find.byKey(const Key('app_service_grid_icon_all-card-issue')),
+        findsNothing,
+      );
+      await tap(tester, cardsHeading);
+      expect(
+        find.byKey(const Key('app_service_grid_icon_all-card-issue')),
+        findsOneWidget,
+      );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tap(tester, dashboardButton(S.current.dashboardEdit));
+      await tap(tester, dashboardSemantic(S.current.dashboardAddService));
+      expect(find.byType(DashboardServicesSheet), findsOneWidget);
+      final favorite = tester.widget<DashboardServiceOption>(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is DashboardServiceOption &&
+              widget.service == DashboardService.issue,
+        ),
+      );
+      expect(favorite.enabled, isFalse);
+    },
+  );
+
   testWidgets('every services-sheet header closes and reopens its own items', (
     tester,
   ) async {
     await render(tester, subject());
-    await tap(tester, dashboardButton(S.current.dashboardViewAll));
+    await tap(tester, dashboardButton(S.current.dashboardAddFavorites));
+    await tap(tester, dashboardSemantic(S.current.dashboardAddService));
     for (final category in DashboardCategory.values) {
       final heading = find.byWidgetPredicate(
         (widget) =>
@@ -795,7 +832,8 @@ void main() {
     'collapsed categories have equal gaps including cheque and transfers',
     (tester) async {
       await render(tester, subject());
-      await tap(tester, dashboardButton(S.current.dashboardViewAll));
+      await tap(tester, dashboardButton(S.current.dashboardAddFavorites));
+      await tap(tester, dashboardSemantic(S.current.dashboardAddService));
       for (final category in DashboardCategory.values) {
         await tap(
           tester,

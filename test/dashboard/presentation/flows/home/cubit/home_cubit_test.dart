@@ -194,7 +194,7 @@ void main() {
         ),
       );
       await cubit.fetchHome();
-      cubit.requestAllServices();
+      cubit.openServicesCatalogue();
       expect(cubit.state.servicePickerMode, DashboardServicesMode.browse);
       expect(
         cubit.state.servicePickerGroups
@@ -224,7 +224,7 @@ void main() {
         ),
       );
       await cubit.fetchHome();
-      cubit.requestAllServices();
+      cubit.openServicesCatalogue();
       cubit.updateServicePickerQuery('card-issue');
       cubit.selectPickerService(DashboardService.issue);
       cubit.openFavoritesEditing();

@@ -11,10 +11,14 @@ class DashboardCategoryHeading extends StatelessWidget {
     this.collapsed = false,
     this.onTap,
     this.search = false,
+    this.expandedAsset,
+    this.label,
   });
   final DashboardCategory category;
   final bool active, search, collapsed;
   final VoidCallback? onTap;
+  final String? expandedAsset;
+  final String? label;
   @override
   Widget build(BuildContext context) {
     final color = active && !collapsed
@@ -25,14 +29,16 @@ class DashboardCategoryHeading extends StatelessWidget {
     final heading = Row(
       children: [
         AvpImage(
-          image: collapsed ? category.asset : category.activeAsset,
+          image: collapsed
+              ? category.asset
+              : expandedAsset ?? category.activeAsset,
           color: color,
           width: 20,
           height: 20,
         ),
         const SizedBox(width: 6),
         Text(
-          category.label(),
+          label ?? category.label(),
           style: AppTypography.bodyMedium.copyWith(
             color: color,
             fontWeight: active && !collapsed

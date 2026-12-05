@@ -25,6 +25,7 @@ import 'package:pishkhan_mobile/features/cheque/presentation/book_issuance/scree
 import 'package:pishkhan_mobile/features/cheque/presentation/clearance/screens/cheque_clearance_screen.dart';
 import 'package:pishkhan_mobile/features/launch/presentation/shared/widgets/route_unavailable_screen.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/dashboard_all_services_screen.dart';
 import 'package:pishkhan_mobile/core/router/app_routes.dart';
 import 'package:pishkhan_mobile/features/launch/presentation/splash/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -224,6 +225,10 @@ GoRouter createAppRouter({
         path: AppRoutes.home,
         builder: (context, state) =>
             homeBuilder?.call(context) ?? const DashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.allServices,
+        builder: (context, state) => const DashboardAllServicesScreen(),
       ),
 
       GoRoute(

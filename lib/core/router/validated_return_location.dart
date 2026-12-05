@@ -26,6 +26,7 @@ String validatedReturnLocation(String? location) {
     AppRoutes.mobileBankTransferLimits,
     AppRoutes.mobileBankDeactivation,
     AppRoutes.home,
+    AppRoutes.allServices,
     AppRoutes.requestReports,
     AppRoutes.onSiteTransfer,
     AppRoutes.cardList,
