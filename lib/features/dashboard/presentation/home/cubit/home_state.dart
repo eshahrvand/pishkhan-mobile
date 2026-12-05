@@ -14,6 +14,8 @@ abstract class HomeState with _$HomeState {
     @Default(true) bool enableAnimations,
     @Default('') String drawerQuery,
     @Default(false) bool isDrawerOpen,
+    @Default(0.0) double drawerDragDistance,
+    @Default(false) bool hasOpenedDrawerForDrag,
     @Default(dashboardDrawerGroups) List<DashboardDrawerGroup> drawerGroups,
     DashboardDrawerSection? expandedDrawerSection,
     @Default(DashboardDrawerSection.home)

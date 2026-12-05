@@ -40,6 +40,43 @@ void main() {
   setUp(configureDependencies);
   tearDown(getIt.reset);
 
+  test('edge drag accumulates distance and opens only once per gesture', () {
+    final cubit = createHome();
+    cubit.resetDrawerDrag();
+    cubit.updateDrawerDrag(-8);
+    expect(cubit.state.isDrawerOpen, isFalse);
+    cubit.updateDrawerDrag(-8);
+    expect(cubit.state.isDrawerOpen, isTrue);
+    cubit.closeDrawer();
+    cubit.updateDrawerDrag(-30);
+    cubit.applyDrawerDragEnd(-800);
+    expect(cubit.state.isDrawerOpen, isFalse);
+
+    cubit.resetDrawerDrag();
+    cubit.updateDrawerDrag(-16);
+    expect(cubit.state.isDrawerOpen, isTrue);
+  });
+
+  test('short and rightward drags stay closed but a leftward fling opens', () {
+    final cubit = createHome();
+    cubit.resetDrawerDrag();
+    cubit.updateDrawerDrag(30);
+    cubit.applyDrawerDragEnd(800);
+    expect(cubit.state.isDrawerOpen, isFalse);
+
+    cubit.resetDrawerDrag();
+    cubit.updateDrawerDrag(-4);
+    cubit.applyDrawerDragEnd(-365);
+    expect(cubit.state.isDrawerOpen, isFalse);
+
+    // A new gesture discards the previous (including cancelled) drag distance.
+    cubit.resetDrawerDrag();
+    cubit.updateDrawerDrag(-12);
+    expect(cubit.state.isDrawerOpen, isFalse);
+    cubit.applyDrawerDragEnd(-366);
+    expect(cubit.state.isDrawerOpen, isTrue);
+  });
+
   test(
     'fresh Home scopes keep their own resolved use cases and repositories',
     () async {

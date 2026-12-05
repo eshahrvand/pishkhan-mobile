@@ -50,6 +50,8 @@ class HomeCubit extends Cubit<HomeState> {
       getIt<LoadDashboardItemsUseCase<BankLoan>>();
 
   static const maxFavorites = 8;
+  static const _minOpenDragDistance = 16.0;
+  static const _minDrawerFlingVelocity = 365.0;
 
   Future<void> fetchDashboard() async {
     await Future.wait([
@@ -79,6 +81,28 @@ class HomeCubit extends Cubit<HomeState> {
 
   void closeDrawer() {
     emit(state.copyWith(isDrawerOpen: false));
+  }
+
+  void resetDrawerDrag() {
+    emit(state.copyWith(drawerDragDistance: 0, hasOpenedDrawerForDrag: false));
+  }
+
+  void updateDrawerDrag(double delta) {
+    if (state.hasOpenedDrawerForDrag) return;
+    final distance = state.drawerDragDistance + delta;
+    emit(
+      state.copyWith(
+        drawerDragDistance: distance,
+        hasOpenedDrawerForDrag: distance <= -_minOpenDragDistance,
+      ),
+    );
+    if (state.hasOpenedDrawerForDrag) requestMenu();
+  }
+
+  void applyDrawerDragEnd(double velocity) {
+    if (!state.hasOpenedDrawerForDrag && velocity < -_minDrawerFlingVelocity) {
+      requestMenu();
+    }
   }
 
   void applyDashboardPop(bool didPop) {

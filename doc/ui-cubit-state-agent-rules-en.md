@@ -4062,6 +4062,16 @@ Text(
 - Use `const` for eligible constructors and fixed SizedBoxes.
 - Take design spacing from tokens or the screen's established pattern; do not alter Figma with numbers chosen by the agent.
 
+**Owner confirmation, 2026-12-05 — System text scaling:** the application
+intentionally limits the device's text scale to the range `1.0`–`1.15`.
+Apply this policy once at the `MaterialApp` builder using
+`MediaQuery.withClampedTextScaling`, so routes and overlays share the same
+policy. Preserve the platform `TextScaler` within that range; do not replace
+it with a fixed scale, multiply individual font sizes, or add feature-level
+overrides. Platform sizes below the default use `1.0`; sizes above `1.15`
+use `1.15`. This approved application policy does not authorize changes to
+the design system's typography roles or individual screen layouts.
+
 ### 21.4 RTL and Digits
 
 - Application layout is RTL; preserve it through routes and overlays.

@@ -24,16 +24,12 @@ class DashboardDrawer extends StatefulWidget {
 class _DashboardDrawerState extends State<DashboardDrawer> {
   static const _minEdgeDragWidth = 28.0;
   static const _edgeGesturePadding = 16.0;
-  static const _minOpenDragDistance = 16.0;
-  static const _minFlingVelocity = 365.0;
 
   late final TextEditingController _searchController;
   final _scrollController = ScrollController();
   final _focusScope = FocusScopeNode(
     traversalEdgeBehavior: TraversalEdgeBehavior.closedLoop,
   );
-  double _dragDistance = 0;
-  bool _hasOpenedForDrag = false;
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is KeyDownEvent &&
@@ -42,34 +38,6 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
-  }
-
-  void _handleEdgeDragStart(DragStartDetails details) {
-    _dragDistance = 0;
-    _hasOpenedForDrag = false;
-  }
-
-  void _handleEdgeDragUpdate(DragUpdateDetails details) {
-    if (_hasOpenedForDrag) return;
-    _dragDistance += details.primaryDelta ?? 0;
-    if (_dragDistance <= -_minOpenDragDistance) {
-      _hasOpenedForDrag = true;
-      context.read<HomeCubit>().requestMenu();
-    }
-  }
-
-  void _handleEdgeDragEnd(DragEndDetails details) {
-    if (!_hasOpenedForDrag &&
-        (details.primaryVelocity ?? 0) < -_minFlingVelocity) {
-      context.read<HomeCubit>().requestMenu();
-    }
-    _dragDistance = 0;
-    _hasOpenedForDrag = false;
-  }
-
-  void _handleEdgeDragCancel() {
-    _dragDistance = 0;
-    _hasOpenedForDrag = false;
   }
 
   void _synchronizeDrawer(BuildContext context, HomeState state) {
@@ -207,10 +175,14 @@ class _DashboardDrawerState extends State<DashboardDrawer> {
                   width: edgeWidth,
                   child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
-                    onHorizontalDragStart: _handleEdgeDragStart,
-                    onHorizontalDragUpdate: _handleEdgeDragUpdate,
-                    onHorizontalDragEnd: _handleEdgeDragEnd,
-                    onHorizontalDragCancel: _handleEdgeDragCancel,
+                    onHorizontalDragStart: (_) =>
+                        context.read<HomeCubit>().resetDrawerDrag(),
+                    onHorizontalDragUpdate: (details) => context
+                        .read<HomeCubit>()
+                        .updateDrawerDrag(details.delta.dx),
+                    onHorizontalDragEnd: (details) => context
+                        .read<HomeCubit>()
+                        .applyDrawerDragEnd(details.velocity.pixelsPerSecond.dx),
                   ),
                 ),
             ],
