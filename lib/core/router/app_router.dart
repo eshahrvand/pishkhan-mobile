@@ -29,8 +29,6 @@ import 'package:pishkhan_mobile/core/router/app_routes.dart';
 import 'package:pishkhan_mobile/features/launch/presentation/splash/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/dashboard_screen.dart';
-import 'package:pishkhan_mobile/features/dashboard/presentation/shared/dashboard_services.dart';
-import 'package:pishkhan_mobile/features/dashboard/presentation/home/screens/dashboard_all_services_screen.dart';
 import 'package:pishkhan_mobile/features/auth/presentation/login/screens/auth_screen.dart';
 import 'package:pishkhan_mobile/core/router/navigation_actions.dart';
 import 'package:pishkhan_mobile/features/cards/presentation/password_services/screens/second_password_screen.dart';
@@ -226,17 +224,6 @@ GoRouter createAppRouter({
         path: AppRoutes.home,
         builder: (context, state) =>
             homeBuilder?.call(context) ?? const DashboardScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.allServices,
-        builder: (context, state) {
-          final args = state.extra is AllServicesRouteArguments
-              ? state.extra as AllServicesRouteArguments
-              : null;
-          return DashboardAllServicesScreen(
-            onServiceRequested: args?.onServiceRequested,
-          );
-        },
       ),
 
       GoRoute(
@@ -533,11 +520,6 @@ GoRouter createAppRouter({
 
 String? globalRedirect(RouterSession session, GoRouterState state) =>
     authRedirect(session, state);
-
-class AllServicesRouteArguments {
-  const AllServicesRouteArguments(this.onServiceRequested);
-  final ValueChanged<DashboardService>? onServiceRequested;
-}
 
 class LoanEstimateRouteArguments {
   const LoanEstimateRouteArguments({this.initialDepositNumber});

@@ -143,7 +143,7 @@ class DashboardBankServices extends StatelessWidget {
             else
               CustomPaint(
                 painter: const DashboardDashedBorder(
-                  color: AppDashboardColors.favoritesBorder,
+                  color: AppPalette.blueGray300,
                   radius: 10,
                   dash: 8,
                   gap: 8,
@@ -151,16 +151,17 @@ class DashboardBankServices extends StatelessWidget {
                 child: Container(
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppDashboardColors.favoritesSurface,
+                    color: AppPalette.blueGray100,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: AppButton(
                     onPressed: onEdit,
                     label: S.current.dashboardAddFavorites,
-                    foregroundColor: AppDashboardColors.favoritesAction,
+                    foregroundColor: AppPalette.blueGray500,
                     leadingIcon: AvpImage(
                       image:
                           '${AppConstants.baseImage}dashboard_add_favorites.svg',
+                      color: AppPalette.blueGray500,
                       width: 20,
                       height: 20,
                     ),

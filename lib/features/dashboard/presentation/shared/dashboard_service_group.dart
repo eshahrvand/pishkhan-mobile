@@ -2,6 +2,8 @@ import 'package:equatable/equatable.dart';
 
 import 'dashboard_services.dart';
 
+enum DashboardServicesMode { browse, favorites }
+
 class DashboardServiceChoice extends Equatable {
   const DashboardServiceChoice({
     required this.service,

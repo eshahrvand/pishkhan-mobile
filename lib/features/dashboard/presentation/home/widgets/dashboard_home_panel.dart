@@ -1,5 +1,8 @@
 import 'package:pishkhan_mobile/features/dashboard/presentation/shared/dashboard_services.dart';
+
 import '../../shared/dashboard_tab.dart';
+import '../../shared/widgets/dashboard_navigation_layout.dart';
+
 import 'package:pishkhan_mobile/core/config/constant.dart';
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -97,17 +100,14 @@ class _DashboardHomePanelState extends State<DashboardHomePanel> {
                           Expanded(
                             child: DashboardAsyncView(
                               loading:
-                                  state.homeStatus ==
-                                      RequestStatus.initial ||
+                                  state.homeStatus == RequestStatus.initial ||
                                   state.homeStatus == RequestStatus.loading,
                               emptyMessage:
-                                  state.homeStatus ==
-                                          RequestStatus.success &&
+                                  state.homeStatus == RequestStatus.success &&
                                       state.homeData == null
                                   ? S.current.dashboardEmpty
                                   : null,
-                              onRetry:
-                                  state.homeStatus == RequestStatus.failure
+                              onRetry: state.homeStatus == RequestStatus.failure
                                   ? context.read<HomeCubit>().fetchHome
                                   : null,
                             ),
@@ -137,107 +137,107 @@ class _DashboardHomePanelState extends State<DashboardHomePanel> {
                             child: SingleChildScrollView(
                               keyboardDismissBehavior:
                                   ScrollViewKeyboardDismissBehavior.onDrag,
-                                  child: Stack(
-                                    children: [
-                                      Positioned(
-                                        top: 0,
-                                        left: 0,
-                                        right: 0,
-                                        height: 122,
-                                        child: AvpImage(
-                                          image:
-                                              '${AppConstants.baseImage}dashboard_pattern_up.svg',
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      Positioned(
-                                        top: 1141,
-                                        left: 0,
-                                        right: 0,
-                                        height: 122,
-                                        child: AvpImage(
-                                          image:
-                                              '${AppConstants.baseImage}dashboard_pattern_down.svg',
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                          16,
-                                          16,
-                                          16,
-                                          126,
-                                        ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.stretch,
-                                          children: [
-                                            AppWalletCard(
-                                              onTap: () => context
-                                                  .read<HomeCubit>()
-                                                  .requestService(
-                                                    DashboardService.walletInfo,
-                                                  ),
-                                              title:
-                                                  S.current.walletBalanceTitle,
-                                              balance:
-                                                  state.homeData!.walletBalance,
-                                              currencyLabel:
-                                                  S.current.rialCurrency,
-                                            ),
-                                            const SizedBox(height: 16),
-                                            DashboardResoBanner(
-                                              focusNode: _promptFocus,
-                                              enableAnimations:
-                                                  state.enableAnimations,
-                                            ),
-                                            const SizedBox(height: 16),
-                                            DashboardBankServices(
-                                              onEdit: () => context
-                                                  .read<HomeCubit>()
-                                                  .openFavoritesEditing(),
-                                              onAllServices: context
-                                                  .read<HomeCubit>()
-                                                  .requestAllServices,
-                                              onReset: () {
-                                                context
-                                                    .read<HomeCubit>()
-                                                    .requestFavoritesReset();
-                                              },
-                                              onAdd: () {
-                                                context
-                                                    .read<HomeCubit>()
-                                                    .requestFavoritePicker();
-                                              },
-                                              onRemove: context
-                                                  .read<HomeCubit>()
-                                                  .removeFavorite,
-                                              onConfirm: () {
-                                                context
-                                                    .read<HomeCubit>()
-                                                    .applyFavorites();
-                                              },
-                                              onCancel: context
-                                                  .read<HomeCubit>()
-                                                  .cancelFavorites,
-                                              onService: (service) {
-                                                context
-                                                    .read<HomeCubit>()
-                                                    .requestService(service);
-                                              },
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                              child: Stack(
+                                children: [
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    height: 122,
+                                    child: AvpImage(
+                                      image:
+                                          '${AppConstants.baseImage}dashboard_pattern_up.svg',
+                                      fit: BoxFit.fill,
+                                    ),
                                   ),
-                                ),
+                                  Positioned(
+                                    top: 1141,
+                                    left: 0,
+                                    right: 0,
+                                    height: 122,
+                                    child: AvpImage(
+                                      image:
+                                          '${AppConstants.baseImage}dashboard_pattern_down.svg',
+                                      fit: BoxFit.fill,
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.fromLTRB(
+                                      16,
+                                      16,
+                                      16,
+                                      DashboardNavigationLayout.contentBottomPaddingOf(
+                                        context,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        AppWalletCard(
+                                          onTap: () => context
+                                              .read<HomeCubit>()
+                                              .requestService(
+                                                DashboardService.walletInfo,
+                                              ),
+                                          title: S.current.walletBalanceTitle,
+                                          balance:
+                                              state.homeData!.walletBalance,
+                                          currencyLabel: S.current.rialCurrency,
+                                        ),
+                                        const SizedBox(height: 16),
+                                        DashboardResoBanner(
+                                          focusNode: _promptFocus,
+                                          enableAnimations:
+                                              state.enableAnimations,
+                                        ),
+                                        const SizedBox(height: 16),
+                                        DashboardBankServices(
+                                          onEdit: () => context
+                                              .read<HomeCubit>()
+                                              .openFavoritesEditing(),
+                                          onAllServices: context
+                                              .read<HomeCubit>()
+                                              .requestAllServices,
+                                          onReset: () {
+                                            context
+                                                .read<HomeCubit>()
+                                                .requestFavoritesReset();
+                                          },
+                                          onAdd: () {
+                                            context
+                                                .read<HomeCubit>()
+                                                .requestFavoritePicker();
+                                          },
+                                          onRemove: context
+                                              .read<HomeCubit>()
+                                              .removeFavorite,
+                                          onConfirm: () {
+                                            context
+                                                .read<HomeCubit>()
+                                                .applyFavorites();
+                                          },
+                                          onCancel: context
+                                              .read<HomeCubit>()
+                                              .cancelFavorites,
+                                          onService: (service) {
+                                            context
+                                                .read<HomeCubit>()
+                                                .requestService(service);
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-              );
+                    ),
+                  ),
+          );
         },
       ),
     );

@@ -118,11 +118,7 @@ class DashboardServicesSheet extends StatelessWidget {
                                     if (group !=
                                         state.servicePickerGroups.first)
                                       SizedBox(
-                                        height:
-                                            group.category ==
-                                                DashboardCategory.transfers
-                                            ? 32
-                                            : 16,
+                                        height: group.isCollapsed ? 20 : 16,
                                       ),
                                     DashboardServiceGroupSection(
                                       group: group,

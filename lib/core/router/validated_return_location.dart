@@ -28,7 +28,6 @@ String validatedReturnLocation(String? location) {
     AppRoutes.home,
     AppRoutes.requestReports,
     AppRoutes.onSiteTransfer,
-    AppRoutes.allServices,
     AppRoutes.cardList,
     AppRoutes.depositList,
     AppRoutes.averageBalance,

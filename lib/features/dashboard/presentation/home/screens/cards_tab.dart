@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pishkhan_mobile/features/dashboard/presentation/shared/widgets/dashboard_async_view.dart';
 
 import '../cubit/home_cubit.dart';
+import '../../shared/widgets/dashboard_navigation_layout.dart';
 
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
@@ -47,15 +48,21 @@ class CardsTab extends StatelessWidget {
                     const DashboardCardsCarousel(),
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112),
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        16,
+                        16,
+                        DashboardNavigationLayout.contentBottomPaddingOf(
+                          context,
+                        ),
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (state.cardsStatus == RequestStatus.initial ||
                               state.cardsStatus == RequestStatus.loading)
                             const DashboardAsyncView(loading: true)
-                          else if (state.cardsStatus ==
-                              RequestStatus.failure)
+                          else if (state.cardsStatus == RequestStatus.failure)
                             DashboardAsyncView(
                               onRetry: context.read<HomeCubit>().fetchCards,
                             )

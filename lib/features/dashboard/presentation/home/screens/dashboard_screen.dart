@@ -5,9 +5,6 @@ import 'package:pishkhan_mobile/generated/l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pishkhan_mobile/core/router/card_features_navigation.dart';
-import 'package:go_router/go_router.dart';
-import 'package:pishkhan_mobile/core/router/app_router.dart';
-import 'package:pishkhan_mobile/core/router/app_routes.dart';
 import 'package:pishkhan_mobile/core/router/dashboard_notifications_navigation.dart';
 
 import '../cubit/home_cubit.dart';
@@ -22,6 +19,7 @@ import 'deposits_tab.dart';
 import 'loans_tab.dart';
 import '../../shared/widgets/app_primary_navigation.dart';
 import '../../shared/widgets/dashboard_navigation_container.dart';
+import '../../shared/widgets/dashboard_navigation_layout.dart';
 
 import 'package:pishkhan_mobile/shared/widgets/app_assistant_button.dart';
 
@@ -63,14 +61,6 @@ class DashboardScreen extends StatelessWidget {
 
   Future<void> _handleHomeEffect(BuildContext context, HomeState state) async {
     switch (state.effect) {
-      case HomeAllServicesRequested():
-        context.read<HomeCubit>().consumeHomeInteraction();
-        context.push<void>(
-          AppRoutes.allServices,
-          extra: AllServicesRouteArguments(
-            context.read<HomeCubit>().requestService,
-          ),
-        );
       case HomeServiceRequested(:final serviceId):
         context.read<HomeCubit>().consumeHomeInteraction();
         _openService(context, serviceId);
@@ -113,11 +103,11 @@ class DashboardScreen extends StatelessWidget {
       case HomeMenuRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
         FocusManager.instance.primaryFocus?.unfocus();
-      case HomeFavoritePickerRequested():
+      case HomeAllServicesRequested() || HomeFavoritePickerRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
         final service = await showDashboardServicesSheet(context);
         if (context.mounted) {
-          context.read<HomeCubit>().applyFavoriteSelection(service);
+          context.read<HomeCubit>().applyPickerSelection(service);
         }
       case HomeFavoritesResetRequested():
         context.read<HomeCubit>().consumeHomeInteraction();
@@ -245,7 +235,9 @@ class DashboardScreen extends StatelessWidget {
                     ),
                     Positioned(
                       left: 16,
-                      bottom: MediaQuery.paddingOf(context).bottom + 82,
+                      bottom: DashboardNavigationLayout.contentBottomPaddingOf(
+                        context,
+                      ),
                       child: AppAssistantButton(
                         onPressed: () {
                           context.read<HomeCubit>().requestAssistant();
@@ -257,10 +249,6 @@ class DashboardScreen extends StatelessWidget {
                       right: 0,
                       bottom: 0,
                       child: DashboardNavigationContainer(
-                        bottomOffset:
-                            state.selectedTab == AppPrimaryTab.dashboard
-                            ? 14
-                            : 16,
                         child: AppPrimaryNavigation(
                           selectedTab: state.selectedTab,
                           onSelected: (tab) {

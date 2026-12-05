@@ -206,7 +206,21 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void requestAllServices() {
-    emit(state.copyWith(effect: const HomeAllServicesRequested()));
+    emit(
+      state.copyWith(
+        servicePickerMode: DashboardServicesMode.browse,
+        servicePickerQuery: '',
+        servicePickerGroups: _filterServicePickerGroups(
+          '',
+          const {},
+          DashboardServicesMode.browse,
+        ),
+        servicePickerCollapsedCategories: const {},
+        isServicePickerSearching: false,
+        pickedService: null,
+        effect: const HomeAllServicesRequested(),
+      ),
+    );
   }
 
   void requestProfile() {
@@ -229,8 +243,13 @@ class HomeCubit extends Cubit<HomeState> {
   void requestFavoritePicker() {
     emit(
       state.copyWith(
+        servicePickerMode: DashboardServicesMode.favorites,
         servicePickerQuery: '',
-        servicePickerGroups: _filterServicePickerGroups('', const {}),
+        servicePickerGroups: _filterServicePickerGroups(
+          '',
+          const {},
+          DashboardServicesMode.favorites,
+        ),
         servicePickerCollapsedCategories: const {},
         isServicePickerSearching: false,
         pickedService: null,
@@ -246,6 +265,7 @@ class HomeCubit extends Cubit<HomeState> {
         servicePickerGroups: _filterServicePickerGroups(
           value,
           state.servicePickerCollapsedCategories,
+          state.servicePickerMode,
         ),
         isServicePickerSearching: _normalizeServicePickerQuery(value)
             .isNotEmpty,
@@ -264,6 +284,7 @@ class HomeCubit extends Cubit<HomeState> {
         servicePickerGroups: _filterServicePickerGroups(
           state.servicePickerQuery,
           collapsed,
+          state.servicePickerMode,
         ),
       ),
     );
@@ -276,6 +297,7 @@ class HomeCubit extends Cubit<HomeState> {
   List<DashboardServiceGroup> _filterServicePickerGroups(
     String query,
     Set<DashboardCategory> collapsed,
+    DashboardServicesMode mode,
   ) {
     final normalized = _normalizeServicePickerQuery(query);
     final excluded = state.favoriteServices
@@ -297,12 +319,13 @@ class HomeCubit extends Cubit<HomeState> {
                 ).contains(normalized))
                   DashboardServiceChoice(
                     service: service,
-                    canSelect: !excluded.contains(service.id),
+                    canSelect:
+                        mode == DashboardServicesMode.browse ||
+                        !excluded.contains(service.id),
                   ),
             ],
             isCollapsed: normalized.isEmpty && collapsed.contains(category),
-            canToggle:
-                normalized.isEmpty && category == DashboardCategory.cards,
+            canToggle: normalized.isEmpty,
           ),
     ];
   }
@@ -316,8 +339,14 @@ class HomeCubit extends Cubit<HomeState> {
     emit(state.copyWith(effect: const HomeFavoritesResetRequested()));
   }
 
-  void applyFavoriteSelection(DashboardService? service) {
-    if (service != null) addFavorite(service);
+  void applyPickerSelection(DashboardService? service) {
+    if (service == null) return;
+    switch (state.servicePickerMode) {
+      case DashboardServicesMode.browse:
+        requestService(service);
+      case DashboardServicesMode.favorites:
+        addFavorite(service);
+    }
   }
 
   void applyResetConfirmation(bool? confirmed) {

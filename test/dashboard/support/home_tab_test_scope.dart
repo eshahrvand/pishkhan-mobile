@@ -224,7 +224,6 @@ class _HomeTabTestScopeState extends State<HomeTabTestScope> {
                 right: 0,
                 bottom: 0,
                 child: DashboardNavigationContainer(
-                  bottomOffset: 16,
                   child: AppPrimaryNavigation(
                     selectedTab: _cubit.state.selectedTab,
                     onSelected: (tab) {

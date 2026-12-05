@@ -232,13 +232,75 @@ enum DashboardService {
   };
 
   String get optionAsset => switch (this) {
-    issue => '${AppConstants.baseImage}dashboard_option_issue.svg',
+    mobileBank => '${AppConstants.baseImage}dashboard_sheet_modern_mobile.svg',
+    internetBank =>
+      '${AppConstants.baseImage}dashboard_sheet_modern_internet.svg',
+    phoneBank => '${AppConstants.baseImage}dashboard_sheet_modern_phone.svg',
+    issue => '${AppConstants.baseImage}dashboard_sheet_card_issue.svg',
+    cardsList => '${AppConstants.baseImage}dashboard_sheet_card_list.svg',
+    virtualCard => '${AppConstants.baseImage}dashboard_sheet_card_virtual.svg',
     password ||
     forgotPassword ||
-    changePassword => '${AppConstants.baseImage}dashboard_option_password.svg',
-    cardDeposit => '${AppConstants.baseImage}dashboard_option_card_deposit.svg',
-    block => '${AppConstants.baseImage}dashboard_option_block.svg',
-    _ => '${AppConstants.baseImage}dashboard_option_more.svg',
+    changePassword ||
+    mobileBankPasswordRecovery ||
+    mobileBankPasswordGuide ||
+    mobileBankDeactivation =>
+      '${AppConstants.baseImage}dashboard_sheet_card_password.svg',
+    cardDeposit => '${AppConstants.baseImage}dashboard_sheet_card_deposit.svg',
+    block => '${AppConstants.baseImage}dashboard_sheet_card_block.svg',
+    unblockCard => '${AppConstants.baseImage}dashboard_sheet_card_unblock.svg',
+    expiredGift =>
+      '${AppConstants.baseImage}dashboard_sheet_card_expired_gift.svg',
+    issueCheque => '${AppConstants.baseImage}dashboard_sheet_cheque_issue.svg',
+    clearCheque => '${AppConstants.baseImage}dashboard_sheet_cheque_clear.svg',
+    cancelCheque =>
+      '${AppConstants.baseImage}dashboard_sheet_cheque_cancel.svg',
+    localTransfer || mobileBankTransferLimits =>
+      '${AppConstants.baseImage}dashboard_sheet_local_transfer.svg',
+    requestLoan ||
+    myLoans ||
+    consolidation => '${AppConstants.baseImage}dashboard_sheet_coins.svg',
+    estimate => '${AppConstants.baseImage}dashboard_sheet_estimate.svg',
+    loanDeposit =>
+      '${AppConstants.baseImage}dashboard_sheet_installment_deposit.svg',
+    correctInstallments =>
+      '${AppConstants.baseImage}dashboard_sheet_installment_correction.svg',
+    deferLoan => '${AppConstants.baseImage}dashboard_sheet_deferral.svg',
+    guaranteeDocuments ||
+    loanReport ||
+    continuousSupportReports ||
+    walletHistory ||
+    requests => '${AppConstants.baseImage}dashboard_sheet_reports.svg',
+    introduce ||
+    continuousSupport ||
+    closeExtras ||
+    walletDeposit => '${AppConstants.baseImage}dashboard_sheet_more.svg',
+    depositsList => '${AppConstants.baseImage}dashboard_sheet_deposit_list.svg',
+    openCurrent => '${AppConstants.baseImage}dashboard_sheet_deposit_open.svg',
+    statement => '${AppConstants.baseImage}dashboard_sheet_statement.svg',
+    certificate => '${AppConstants.baseImage}dashboard_sheet_certificate.svg',
+    agent => '${AppConstants.baseImage}dashboard_sheet_representative.svg',
+    agentSettings =>
+      '${AppConstants.baseImage}dashboard_sheet_representation_settings.svg',
+    sms => '${AppConstants.baseImage}dashboard_sheet_sms.svg',
+    depositMandate =>
+      '${AppConstants.baseImage}dashboard_sheet_deposit_mandate.svg',
+    blockDeposit =>
+      '${AppConstants.baseImage}dashboard_sheet_deposit_block.svg',
+    unblockDeposit =>
+      '${AppConstants.baseImage}dashboard_sheet_deposit_unblock.svg',
+    walletInfo => '${AppConstants.baseImage}dashboard_sheet_wallet_info.svg',
+    walletCharge =>
+      '${AppConstants.baseImage}dashboard_sheet_wallet_charge.svg',
+    walletWithdraw =>
+      '${AppConstants.baseImage}dashboard_sheet_wallet_withdraw.svg',
+    walletTransfer =>
+      '${AppConstants.baseImage}dashboard_sheet_wallet_transfer.svg',
+    changePhone => '${AppConstants.baseImage}dashboard_sheet_change_phone.svg',
+    addresses => '${AppConstants.baseImage}dashboard_sheet_addresses.svg',
+    jobInformation => '${AppConstants.baseImage}dashboard_sheet_occupation.svg',
+    changeIdentity => '${AppConstants.baseImage}dashboard_sheet_identity.svg',
+    assistant => '${AppConstants.baseImage}dashboard_assistant_star.svg',
   };
 
   String get fixedAsset => switch (this) {
@@ -335,18 +397,40 @@ enum DashboardCategory {
     cards => '${AppConstants.baseImage}dashboard_catalog_category_card.svg',
     cheque => '${AppConstants.baseImage}dashboard_catalog_category_cheque.svg',
     transfers =>
-      '${AppConstants.baseImage}dashboard_catalog_category_transfer.svg',
+      '${AppConstants.baseImage}dashboard_sheet_category_transfers_closed.svg',
     loans => '${AppConstants.baseImage}dashboard_catalog_category_loan.svg',
     deposits =>
-      '${AppConstants.baseImage}dashboard_catalog_category_deposit.svg',
+      '${AppConstants.baseImage}dashboard_sheet_category_deposits_closed.svg',
     wallet => '${AppConstants.baseImage}dashboard_catalog_category_wallet.svg',
     identity =>
-      '${AppConstants.baseImage}dashboard_catalog_category_identity.svg',
+      '${AppConstants.baseImage}dashboard_sheet_category_identity_closed.svg',
     requests =>
       '${AppConstants.baseImage}dashboard_catalog_category_requests.svg',
   };
 
-  String get activeAsset => this == cards
-      ? '${AppConstants.baseImage}dashboard_category_card_active.svg'
-      : asset;
+  String get activeAsset => switch (this) {
+    modern => '${AppConstants.baseImage}dashboard_sheet_category_modern.svg',
+    cards ||
+    loans => '${AppConstants.baseImage}dashboard_sheet_category_cards.svg',
+    cheque => '${AppConstants.baseImage}dashboard_sheet_category_cheque.svg',
+    transfers =>
+      '${AppConstants.baseImage}dashboard_sheet_category_transfers.svg',
+    deposits ||
+    wallet => '${AppConstants.baseImage}dashboard_sheet_category_deposits.svg',
+    identity || requests =>
+      '${AppConstants.baseImage}dashboard_sheet_category_identity.svg',
+  };
+
+  String get dividerAsset => switch (this) {
+    modern => '${AppConstants.baseImage}dashboard_sheet_divider_modern.svg',
+    cards => '${AppConstants.baseImage}dashboard_sheet_divider_cards.svg',
+    cheque => '${AppConstants.baseImage}dashboard_sheet_divider_cheque.svg',
+    transfers =>
+      '${AppConstants.baseImage}dashboard_sheet_divider_transfers.svg',
+    loans => '${AppConstants.baseImage}dashboard_sheet_divider_loans.svg',
+    deposits => '${AppConstants.baseImage}dashboard_sheet_divider_deposits.svg',
+    wallet => '${AppConstants.baseImage}dashboard_sheet_divider_wallet.svg',
+    identity => '${AppConstants.baseImage}dashboard_sheet_divider_identity.svg',
+    requests => '${AppConstants.baseImage}dashboard_sheet_divider_requests.svg',
+  };
 }

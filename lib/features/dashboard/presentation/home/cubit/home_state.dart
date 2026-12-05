@@ -5,6 +5,8 @@ abstract class HomeState with _$HomeState {
   const factory HomeState.initial({
     @Default(AppPrimaryTab.dashboard) AppPrimaryTab selectedTab,
     @Default('') String servicePickerQuery,
+    @Default(DashboardServicesMode.favorites)
+    DashboardServicesMode servicePickerMode,
     @Default(<DashboardCategory>{})
     Set<DashboardCategory> servicePickerCollapsedCategories,
     @Default(<DashboardServiceGroup>[])

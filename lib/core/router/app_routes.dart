@@ -17,7 +17,6 @@ abstract final class AppRoutes {
   static const loanEstimate = '/loans/estimate';
 
   static const home = '/dashboard/home';
-  static const allServices = '/dashboard/services';
   static const requestReports = '/requests/reports';
 
   static const walletOverview = '/wallet/overview';

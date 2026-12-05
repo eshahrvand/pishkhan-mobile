@@ -33,12 +33,9 @@ class DashboardFavoritesCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(15.2),
       decoration: BoxDecoration(
-        color: AppDashboardColors.favoritesSurface,
+        color: AppPalette.blueGray100,
         borderRadius: AppRadius.borderLg,
-        border: Border.all(
-          color: AppDashboardColors.favoritesBorder,
-          width: .8,
-        ),
+        border: Border.all(color: AppPalette.blueGray300, width: .8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -64,6 +61,7 @@ class DashboardFavoritesCard extends StatelessWidget {
                     onPressed: onReset,
                     icon: AvpImage(
                       image: '${AppConstants.baseImage}dashboard_reset.svg',
+                      color: AppPalette.blueGray500,
                       width: 20,
                       height: 20,
                     ),
@@ -78,9 +76,10 @@ class DashboardFavoritesCard extends StatelessWidget {
                   child: AppButton(
                     onPressed: onEdit,
                     label: S.current.dashboardEdit,
-                    foregroundColor: AppDashboardColors.favoritesAction,
+                    foregroundColor: AppPalette.blueGray500,
                     leadingIcon: AvpImage(
                       image: '${AppConstants.baseImage}dashboard_edit.svg',
+                      color: AppPalette.blueGray500,
                       width: 20,
                       height: 20,
                     ),

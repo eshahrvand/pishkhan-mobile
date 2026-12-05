@@ -15,6 +15,15 @@ class DashboardServiceOption extends StatelessWidget {
   final bool enabled;
   final ValueChanged<DashboardService> onSelected;
   final bool plain;
+
+  static const horizontalPadding = 12.0;
+  static const iconSize = 16.0;
+  static const iconSpacing = 4.0;
+  static const borderWidth = .8;
+  static final labelStyle = AppTypography.bodySmall.copyWith(
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+  );
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -33,30 +42,53 @@ class DashboardServiceOption extends StatelessWidget {
               constraints: BoxConstraints(minHeight: plain ? 20 : 40),
               padding: plain
                   ? EdgeInsets.zero
-                  : const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  : const EdgeInsets.symmetric(
+                      horizontal: horizontalPadding,
+                      vertical: 10,
+                    ),
               decoration: plain
                   ? null
                   : BoxDecoration(
                       border: Border.all(
                         color: context.colors.border,
-                        width: .8,
+                        width: borderWidth,
                       ),
                       borderRadius: AppRadius.borderMd,
                     ),
               child: Row(
                 children: [
-                  AvpImage(image: service.optionAsset),
-                  const SizedBox(width: 4),
+                  SizedBox.square(
+                    dimension: iconSize,
+                    child: Padding(
+                      // These two exported groups have insets in their 16px
+                      // Figma frames; preserve them rather than enlarging paths.
+                      padding: switch (service) {
+                        DashboardService.issueCheque =>
+                          const EdgeInsets.fromLTRB(
+                            1.3376,
+                            3.3328,
+                            2.2912,
+                            2.032,
+                          ),
+                        DashboardService.sms => const EdgeInsets.fromLTRB(
+                          .6672,
+                          .6672,
+                          1.0048,
+                          1.0032,
+                        ),
+                        _ => EdgeInsets.zero,
+                      },
+                      child: AvpImage(image: service.optionAsset),
+                    ),
+                  ),
+                  const SizedBox(width: iconSpacing),
                   Expanded(
                     child: Text(
                       service.catalogLabel(),
-                      style: AppTypography.bodySmall.copyWith(
+                      style: labelStyle.copyWith(
                         color: plain
                             ? context.colors.textPrimary
                             : AppDashboardColors.optionText,
-                        fontWeight: FontWeight.w500,
-
-                        letterSpacing: 0,
                       ),
                     ),
                   ),

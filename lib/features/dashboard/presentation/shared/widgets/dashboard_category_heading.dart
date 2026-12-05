@@ -9,16 +9,15 @@ class DashboardCategoryHeading extends StatelessWidget {
     required this.category,
     this.active = false,
     this.collapsed = false,
-    this.compact = false,
     this.onTap,
     this.search = false,
   });
   final DashboardCategory category;
-  final bool active, search, collapsed, compact;
+  final bool active, search, collapsed;
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
-    final color = active
+    final color = active && !collapsed
         ? context.colors.primary
         : search
         ? AppDashboardColors.categorySearch
@@ -26,19 +25,8 @@ class DashboardCategoryHeading extends StatelessWidget {
     final heading = Row(
       children: [
         AvpImage(
-          image: search
-              ? switch (category) {
-                  DashboardCategory.cards =>
-                    '${AppConstants.baseImage}dashboard_search_card.svg',
-                  DashboardCategory.wallet =>
-                    '${AppConstants.baseImage}dashboard_search_wallet.svg',
-                  DashboardCategory.identity =>
-                    '${AppConstants.baseImage}dashboard_search_identity.svg',
-                  _ => category.asset,
-                }
-              : active
-              ? category.activeAsset
-              : category.asset,
+          image: collapsed ? category.asset : category.activeAsset,
+          color: color,
           width: 20,
           height: 20,
         ),
@@ -47,7 +35,9 @@ class DashboardCategoryHeading extends StatelessWidget {
           category.label(),
           style: AppTypography.bodyMedium.copyWith(
             color: color,
-            fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+            fontWeight: active && !collapsed
+                ? FontWeight.w600
+                : FontWeight.w500,
 
             letterSpacing: 0,
           ),
@@ -58,44 +48,20 @@ class DashboardCategoryHeading extends StatelessWidget {
             child: SizedBox(
               height: 1,
               child: AvpImage(
-                image: switch (category) {
-                  DashboardCategory.modern =>
-                    compact
-                        ? '${AppConstants.baseImage}dashboard_divider_sheet_modern.svg'
-                        : '${AppConstants.baseImage}dashboard_divider_modern.svg',
-                  DashboardCategory.cards =>
-                    compact
-                        ? '${AppConstants.baseImage}dashboard_divider_sheet_card.svg'
-                        : '${AppConstants.baseImage}dashboard_divider_card.svg',
-                  DashboardCategory.cheque =>
-                    compact
-                        ? '${AppConstants.baseImage}dashboard_divider_sheet_cheque.svg'
-                        : '${AppConstants.baseImage}dashboard_divider_cheque.svg',
-                  DashboardCategory.transfers =>
-                    '${AppConstants.baseImage}dashboard_divider_transfer.svg',
-                  DashboardCategory.loans =>
-                    '${AppConstants.baseImage}dashboard_divider_loan.svg',
-                  DashboardCategory.deposits =>
-                    '${AppConstants.baseImage}dashboard_divider_deposit.svg',
-                  DashboardCategory.wallet =>
-                    '${AppConstants.baseImage}dashboard_divider_wallet.svg',
-                  DashboardCategory.identity =>
-                    '${AppConstants.baseImage}dashboard_divider_identity.svg',
-                  DashboardCategory.requests =>
-                    '${AppConstants.baseImage}dashboard_divider_requests.svg',
-                },
+                image: category.dividerAsset,
+                color: collapsed ? context.colors.borderSubtle : null,
                 fit: BoxFit.fill,
               ),
             ),
           ),
           if (active) ...[
-            const SizedBox(width: 20),
-            Transform.rotate(
-              angle: collapsed ? 3.141592653589793 : 0,
-              child: AvpImage(
-                image:
-                    '${AppConstants.baseImage}dashboard_category_collapse.svg',
-              ),
+            const SizedBox(width: 12),
+            AvpImage(
+              image: collapsed
+                  ? '${AppConstants.baseImage}dashboard_sheet_category_closed_arrow.svg'
+                  : '${AppConstants.baseImage}dashboard_category_collapse.svg',
+              width: 24,
+              height: 24,
             ),
           ],
         ],
@@ -103,6 +69,8 @@ class DashboardCategoryHeading extends StatelessWidget {
     );
     return InkWell(
       onTap: onTap,
+      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+      splashFactory: NoSplash.splashFactory,
       child: Container(
         constraints: BoxConstraints(minHeight: search ? 28 : 20),
         decoration: search

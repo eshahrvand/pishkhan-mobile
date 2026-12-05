@@ -15,6 +15,7 @@ import 'package:pishkhan_mobile/features/dashboard/domain/repositories/dashboard
 import 'package:pishkhan_mobile/features/dashboard/presentation/home/cubit/home_cubit.dart';
 import 'package:pishkhan_mobile/features/dashboard/presentation/home/cubit/home_effect.dart';
 import 'package:pishkhan_mobile/features/dashboard/presentation/shared/dashboard_services.dart';
+import 'package:pishkhan_mobile/features/dashboard/presentation/shared/dashboard_service_group.dart';
 import 'package:pishkhan_mobile/features/dashboard/presentation/shared/dashboard_tab.dart';
 
 import '../../../../../support/registered_dependency.dart';
@@ -185,6 +186,67 @@ void main() {
   });
 
   test(
+    'browsing opens even a favorite service without changing favorites',
+    () async {
+      final cubit = createHome(
+        repository: const MockDashboardHomeRepository(
+          favorites: ['card-issue'],
+        ),
+      );
+      await cubit.fetchHome();
+      cubit.requestAllServices();
+      expect(cubit.state.servicePickerMode, DashboardServicesMode.browse);
+      expect(
+        cubit.state.servicePickerGroups
+            .expand((g) => g.choices)
+            .every((choice) => choice.canSelect),
+        isTrue,
+      );
+      cubit.updateServicePickerQuery('card-issue');
+      expect(
+        cubit.state.servicePickerGroups.single.choices.single.canSelect,
+        isTrue,
+      );
+      cubit.consumeHomeInteraction();
+      cubit.applyPickerSelection(DashboardService.issue);
+      expect(cubit.state.effect, const HomeServiceRequested('card-issue'));
+      expect(cubit.state.favoriteServices, [DashboardService.issue]);
+      expect(cubit.state.homeData!.favorites, ['card-issue']);
+    },
+  );
+
+  test(
+    'switching picker purpose resets search and retains favorite gating',
+    () async {
+      final cubit = createHome(
+        repository: const MockDashboardHomeRepository(
+          favorites: ['card-issue'],
+        ),
+      );
+      await cubit.fetchHome();
+      cubit.requestAllServices();
+      cubit.updateServicePickerQuery('card-issue');
+      cubit.selectPickerService(DashboardService.issue);
+      cubit.openFavoritesEditing();
+      cubit.requestFavoritePicker();
+      expect(cubit.state.servicePickerMode, DashboardServicesMode.favorites);
+      expect(cubit.state.servicePickerQuery, isEmpty);
+      expect(cubit.state.pickedService, isNull);
+      expect(
+        cubit.state.servicePickerGroups
+            .expand((g) => g.choices)
+            .singleWhere((choice) => choice.service == DashboardService.issue)
+            .canSelect,
+        isFalse,
+      );
+      cubit.consumeHomeInteraction();
+      cubit.applyPickerSelection(null);
+      expect(cubit.state.effect, isNull);
+      expect(cubit.state.favoriteServices, [DashboardService.issue]);
+    },
+  );
+
+  test(
     'picker cancellation preserves the draft and reset requires confirmation',
     () async {
       final cubit = createHome(
@@ -203,9 +265,9 @@ void main() {
             .canSelect,
         isFalse,
       );
-      cubit.applyFavoriteSelection(null);
+      cubit.applyPickerSelection(null);
       expect(cubit.state.favoriteServices, [DashboardService.issue]);
-      cubit.applyFavoriteSelection(DashboardService.cardDeposit);
+      cubit.applyPickerSelection(DashboardService.cardDeposit);
       expect(cubit.state.homeData!.favorites, ['card-issue']);
       cubit.requestFavoritesReset();
       cubit.applyResetConfirmation(false);

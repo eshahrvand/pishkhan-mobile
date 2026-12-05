@@ -3,18 +3,15 @@ import 'dart:ui' as ui;
 import 'package:avp_ui/avp_ui.dart';
 import 'package:flutter/material.dart';
 
+import 'dashboard_navigation_layout.dart';
+
 /// Glass container wrapping the dashboard bottom navigation.
 /// The navigation attaches to the top of this container, and the container
 /// extends all the way down to the bottom of the screen with a glass decoration.
 class DashboardNavigationContainer extends StatelessWidget {
-  const DashboardNavigationContainer({
-    super.key,
-    required this.child,
-    this.bottomOffset = 14,
-  });
+  const DashboardNavigationContainer({super.key, required this.child});
 
   final Widget child;
-  final double bottomOffset;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +38,12 @@ class DashboardNavigationContainer extends StatelessWidget {
           child: SafeArea(
             top: false,
             child: Padding(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, bottomOffset),
+              padding: const EdgeInsets.fromLTRB(
+                16,
+                0,
+                16,
+                DashboardNavigationLayout.bottomOffset,
+              ),
               child: child,
             ),
           ),

@@ -1,5 +1,4 @@
 import 'package:pishkhan_mobile/shared/widgets/app_service_grid_card.dart';
-import 'package:pishkhan_mobile/core/config/constant.dart';
 import 'package:pishkhan_mobile/shared/widgets/app_top_bar.dart';
 import 'package:pishkhan_mobile/shared/widgets/app_drawer.dart';
 import 'package:pishkhan_mobile/core/di/injection_container.dart';
@@ -619,39 +618,41 @@ void main() {
   );
 
   testWidgets(
-    'all services opens a separate route and forwards the last service',
+    'view all opens the categorized sheet and opens an already favorite service',
     (tester) async {
       String? selected;
-      await render(tester, subject(onService: (value) => selected = value));
+      await render(
+        tester,
+        subject(
+          favorites: ['requests-list'],
+          onService: (value) => selected = value,
+        ),
+      );
       await tap(tester, dashboardButton(S.current.dashboardViewAll));
+      expect(find.byType(DashboardServicesSheet), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(DashboardAllServicesScreen),
-          matching: find.byType(SingleChildScrollView),
+          of: find.byType(DashboardServicesSheet),
+          matching: find.byType(AppServiceGridItemView),
         ),
-        findsOneWidget,
+        findsNothing,
       );
-      expect(find.byType(DashboardServicesSheet), findsNothing);
-      await tap(
-        tester,
-        find.byKey(Key('app_service_grid_icon_all-requests-list')),
+      final requestOption = find.byWidgetPredicate(
+        (widget) =>
+            widget is DashboardServiceOption &&
+            widget.service == DashboardService.requests,
       );
+      expect(
+        tester.widget<DashboardServiceOption>(requestOption).enabled,
+        isTrue,
+      );
+      await tap(tester, requestOption);
       expect(selected, 'requests-list');
       expect(find.byType(RequestReportsScreen), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(DashboardAllServicesScreen), findsOneWidget);
-      await tap(
-        tester,
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is AppButton &&
-              widget.icon is AvpImage &&
-              (widget.icon as AvpImage).image ==
-                  '${AppConstants.baseImage}dashboard_catalog_back.svg',
-        ),
-      );
       expect(find.byType(DashboardBankServices), findsOneWidget);
+      expect(find.byType(DashboardServicesSheet), findsNothing);
     },
   );
   testWidgets(
@@ -758,41 +759,166 @@ void main() {
     },
   );
 
-  testWidgets(
-    'drawer opens by dragging left from the right edge',
-    (tester) async {
-      await render(tester, subject(), size: const Size(375, 800));
-      expect(find.byType(AppDrawer), findsNothing);
-
-      // A tiny drag below the threshold leaves the drawer closed.
-      await tester.dragFrom(const Offset(368, 350), const Offset(-8, 0));
-      await tester.pumpAndSettle();
-      expect(find.byType(AppDrawer), findsNothing);
-
-      // Dragging left from the right edge opens the drawer.
-      await tester.dragFrom(const Offset(368, 350), const Offset(-60, 0));
-      await tester.pumpAndSettle();
-      expect(find.byType(AppDrawer), findsOneWidget);
+  testWidgets('every services-sheet header closes and reopens its own items', (
+    tester,
+  ) async {
+    await render(tester, subject());
+    await tap(tester, dashboardButton(S.current.dashboardViewAll));
+    for (final category in DashboardCategory.values) {
+      final heading = find.byWidgetPredicate(
+        (widget) =>
+            widget is DashboardCategoryHeading && widget.category == category,
+      );
+      expect(tester.widget<DashboardCategoryHeading>(heading).active, isTrue);
+      await tap(tester, heading);
       expect(
-        tester.getTopRight(find.byKey(const Key('app_drawer_panel'))).dx,
-        375,
+        tester.widget<DashboardCategoryHeading>(heading).collapsed,
+        isTrue,
       );
-
-      await tester.tap(find.byKey(const Key('app_drawer_close')));
-      await tester.pumpAndSettle();
-      expect(find.byType(AppDrawer), findsNothing);
-
-      // A fast leftward fling from the right edge also opens the drawer.
-      await tester.flingFrom(
-        const Offset(368, 350),
-        const Offset(-40, 0),
-        800,
+      final firstOption = find.byWidgetPredicate(
+        (widget) =>
+            widget is DashboardServiceOption &&
+            widget.service == category.services.first,
       );
-      await tester.pumpAndSettle();
-      expect(find.byType(AppDrawer), findsOneWidget);
+      expect(firstOption, findsNothing);
+      await tap(tester, heading);
+      expect(
+        tester.widget<DashboardCategoryHeading>(heading).collapsed,
+        isFalse,
+      );
+      expect(firstOption, findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'collapsed categories have equal gaps including cheque and transfers',
+    (tester) async {
+      await render(tester, subject());
+      await tap(tester, dashboardButton(S.current.dashboardViewAll));
+      for (final category in DashboardCategory.values) {
+        await tap(
+          tester,
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is DashboardCategoryHeading &&
+                widget.category == category,
+          ),
+        );
+      }
+      Rect? previous;
+      for (final category in DashboardCategory.values) {
+        final rect = tester.getRect(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is DashboardCategoryHeading &&
+                widget.category == category,
+          ),
+        );
+        if (previous != null) {
+          expect(
+            rect.top - previous.bottom,
+            closeTo(20, .01),
+            reason: category.name,
+          );
+        }
+        previous = rect;
+      }
       expect(tester.takeException(), isNull);
     },
   );
+
+  for (final config in [
+    (width: 375.0, scale: 1.0, inset: 0.0),
+    (width: 320.0, scale: 1.15, inset: 34.0),
+  ]) {
+    testWidgets(
+      'all primary tabs end 16px above a stable navigation at ${config.width}/${config.scale}/${config.inset}',
+      (tester) async {
+        tester.view.padding = FakeViewPadding(bottom: config.inset);
+        tester.view.viewPadding = FakeViewPadding(bottom: config.inset);
+        addTearDown(tester.view.resetPadding);
+        addTearDown(tester.view.resetViewPadding);
+        await render(
+          tester,
+          subject(textScale: config.scale, favorites: ['card-issue']),
+          size: Size(config.width, 640),
+        );
+        Rect? navigationRect;
+        Size? selectedSize;
+        for (final tab in AppPrimaryTab.values) {
+          final navigation = find.byType(AppPrimaryNavigation);
+          final button = find
+              .descendant(of: navigation, matching: find.byType(InkWell))
+              .at(tab.index);
+          await tester.tap(button);
+          await tester.pumpAndSettle();
+          final scroll = tester
+              .stateList<ScrollableState>(
+                find.descendant(
+                  of: find.byType(SingleChildScrollView),
+                  matching: find.byType(Scrollable),
+                ),
+              )
+              .where((state) => state.position.axis == Axis.vertical)
+              .single;
+          expect(
+            scroll.position.maxScrollExtent,
+            greaterThan(0),
+            reason: tab.name,
+          );
+          scroll.position.jumpTo(scroll.position.maxScrollExtent);
+          await tester.pumpAndSettle();
+          final last = tab == AppPrimaryTab.dashboard
+              ? find.byType(DashboardBankServices)
+              : find.byType(AppServiceGridCard).last;
+          final currentRect = tester.getRect(navigation);
+          expect(
+            currentRect.top - tester.getRect(last).bottom,
+            closeTo(16, .01),
+            reason: tab.name,
+          );
+          navigationRect ??= currentRect;
+          expect(currentRect, navigationRect, reason: tab.name);
+          final currentSize = tester.getSize(button);
+          selectedSize ??= currentSize;
+          expect(currentSize, selectedSize, reason: tab.name);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('drawer opens by dragging left from the right edge', (
+    tester,
+  ) async {
+    await render(tester, subject(), size: const Size(375, 800));
+    expect(find.byType(AppDrawer), findsNothing);
+
+    // A tiny drag below the threshold leaves the drawer closed.
+    await tester.dragFrom(const Offset(368, 350), const Offset(-8, 0));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppDrawer), findsNothing);
+
+    // Dragging left from the right edge opens the drawer.
+    await tester.dragFrom(const Offset(368, 350), const Offset(-60, 0));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppDrawer), findsOneWidget);
+    expect(
+      tester.getTopRight(find.byKey(const Key('app_drawer_panel'))).dx,
+      375,
+    );
+
+    await tester.tap(find.byKey(const Key('app_drawer_close')));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppDrawer), findsNothing);
+
+    // A fast leftward fling from the right edge also opens the drawer.
+    await tester.flingFrom(const Offset(368, 350), const Offset(-40, 0), 800);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppDrawer), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'right-edge drag opens drawer on cards tab without blocking carousel swipes',

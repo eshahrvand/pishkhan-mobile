@@ -100,4 +100,44 @@ void main() {
     expect(cubit.state.isServicePickerSearching, isFalse);
     expect(cubit.state.servicePickerCollapsedCategories, isEmpty);
   });
+
+  for (final browse in [false, true]) {
+    test(
+      'every category collapses independently in ${browse ? 'browse' : 'favorites'} mode',
+      () {
+        final cubit = create();
+        if (browse) cubit.requestAllServices();
+        for (final category in DashboardCategory.values) {
+          expect(
+            cubit.state.servicePickerGroups
+                .singleWhere((group) => group.category == category)
+                .canToggle,
+            isTrue,
+          );
+          cubit.toggleServicePickerCategory(category);
+          expect(
+            cubit.state.servicePickerGroups
+                .singleWhere((group) => group.category == category)
+                .isCollapsed,
+            isTrue,
+          );
+        }
+        cubit.toggleServicePickerCategory(DashboardCategory.modern);
+        expect(
+          cubit.state.servicePickerGroups
+              .singleWhere(
+                (group) => group.category == DashboardCategory.modern,
+              )
+              .isCollapsed,
+          isFalse,
+        );
+        expect(
+          cubit.state.servicePickerGroups
+              .where((group) => group.category != DashboardCategory.modern)
+              .every((group) => group.isCollapsed),
+          isTrue,
+        );
+      },
+    );
+  }
 }

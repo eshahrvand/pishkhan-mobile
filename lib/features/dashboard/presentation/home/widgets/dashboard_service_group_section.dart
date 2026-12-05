@@ -6,6 +6,7 @@ import '../../shared/dashboard_service_group.dart';
 import '../../shared/dashboard_services.dart';
 import '../../shared/widgets/dashboard_category_heading.dart';
 import '../../shared/widgets/dashboard_service_option.dart';
+import 'dashboard_service_options_layout.dart';
 
 class DashboardServiceGroupSection extends StatelessWidget {
   const DashboardServiceGroupSection({
@@ -26,7 +27,6 @@ class DashboardServiceGroupSection extends StatelessWidget {
       children: [
         DashboardCategoryHeading(
           category: group.category,
-          compact: true,
           collapsed: group.isCollapsed,
           active: group.canToggle,
           search: isSearching,
@@ -51,30 +51,9 @@ class DashboardServiceGroupSection extends StatelessWidget {
           ],
         ] else if (!group.isCollapsed) ...[
           const SizedBox(height: 16),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              return Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final choice in group.choices)
-                    SizedBox(
-                      width:
-                          choice.service == DashboardService.cardDeposit ||
-                              choice.service == DashboardService.expiredGift ||
-                              (group.choices.length.isOdd &&
-                                  choice == group.choices.last)
-                          ? constraints.maxWidth
-                          : (constraints.maxWidth - 8) / 2,
-                      child: DashboardServiceOption(
-                        service: choice.service,
-                        enabled: choice.canSelect,
-                        onSelected: onSelected,
-                      ),
-                    ),
-                ],
-              );
-            },
+          DashboardServiceOptionsLayout(
+            choices: group.choices,
+            onSelected: onSelected,
           ),
         ],
       ],
